@@ -1,0 +1,14 @@
+import type { Metadata } from 'next';
+import { PasskeyGate } from '@/ui/agent/PasskeyGate';
+import { ButtonLink, PageHeader } from '@/ui/kit';
+import { AtelierCodexConsent } from '@/ui/parents/reglages/AtelierCodexConsent';
+
+export const metadata: Metadata = { title: 'Accès à l’Atelier Codex' };
+
+export default function Page() {
+  return <div className="mx-auto max-w-3xl space-y-5">
+    <PageHeader eyebrow="Espace Parents · Réglages" title="Atelier Codex" />
+    <PasskeyGate><AtelierCodexConsent /></PasskeyGate>
+    <ButtonLink href="/parents/reglages#atelier-codex" variant="ghost">Retour aux réglages</ButtonLink>
+  </div>;
+}

@@ -1,0 +1,6 @@
+import { AgentScreen } from "@/ui/agent/AgentScreen";
+import { draftFilterOf } from "@/ui/agent/draft-filter";
+export default async function Page({ searchParams }: { searchParams: Promise<{ filtre?: string | string[] }> }) {
+  const { filtre } = await searchParams;
+  return <AgentScreen filter={draftFilterOf(filtre)} />;
+}

@@ -1,0 +1,159 @@
+/* Une seule zone de défilement dans la fenêtre. La barre d’action reste
+   visible tant que le clavier et la taille du texte le permettent. */
+@media screen {
+  [data-sheet-overlay][popover] {
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    margin:0;
+    border:0;
+    color:inherit;
+    background:transparent;
+    overflow:hidden;
+  }
+  [data-sheet-overlay]::backdrop {background:transparent;}
+  /* Les cartes des autres matières restent en retrait pendant une révision. */
+  [data-sheet-overlay]:has([data-revision-sheet]) > .contents > .bg-scrim {
+    background-color:rgb(10 26 45 / 74%);
+  }
+  .sheet-panel {
+    --sheet-edge:clamp(14px,4vw,1.5rem);
+    background-color:var(--page-sheet);
+    overflow-wrap:anywhere;
+  }
+  .sheet-heading {
+    flex:none;
+    align-items:center;
+    padding:.8rem var(--sheet-edge);
+    gap:.55rem;
+    background:var(--page-paper);
+    border-bottom:1px solid var(--page-rule);
+  }
+  .sheet-heading h2 {
+    font-size:clamp(1.13rem, 3.5vw, 1.36rem);
+    line-height:1.22;
+    text-wrap:balance;
+    min-width:0;
+  }
+  .sheet-heading > button {
+    margin:0;
+    flex:none;
+    background:var(--page-sheet);
+    border:1px solid var(--c-line);
+    color:var(--c-ink);
+  }
+  .sheet-heading > button:is(:hover,:focus-visible) {background:var(--c-accent-soft);}
+  .sheet-frame {display:contents;}
+  .sheet-content {
+    min-height:0;
+    padding:1rem var(--sheet-edge) max(1.25rem, env(safe-area-inset-bottom));
+    scroll-padding-block:.65rem;
+    container: sheet / inline-size;
+  }
+  .sheet-footer {
+    flex:none;
+    padding:.75rem var(--sheet-edge) max(.75rem, env(safe-area-inset-bottom));
+    background:var(--page-paper);
+  }
+  .sheet-panel:has(.sheet-footer) .sheet-content {padding-bottom:1rem;}
+  .sheet-content :is(input:not([type="checkbox"],[type="radio"]), select, textarea) {max-width:100%;}
+  .sheet-content :is(.kit-action,summary) {overflow-wrap:anywhere;}
+  .sheet-content :is(button,input,textarea,select,summary,a):focus-visible {outline-offset:2px;}
+  .exam-actions {gap:.4rem 1rem;}
+  .exam-actions > div {flex:1 1 11rem;min-width:0;}
+  .exam-actions > .kit-action {flex:1 1 auto;}
+  .exam-actions > div > button {line-height:1.3;text-align:start;}
+  .exam-actions > div > p {font-size:.87rem;}
+  .exam-form > :is(fieldset,div) {margin:0;}
+  .exam-form > div {margin-top:.65rem;padding-top:.65rem;border-top:1px solid var(--page-rule);}
+  .subject-picker {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));
+    gap:.45rem;
+  }
+  .subject-picker button {min-width:0;padding:.4rem .55rem;gap:.45rem;overflow-wrap:anywhere;}
+  .subject-picker button[aria-checked="true"] {box-shadow:inset 0 0 0 1px var(--c-accent);}
+  .homework-subjects button {min-width:0;gap:.4rem;padding:.7rem .45rem;}
+  .homework-subjects button > span {max-width:100%;overflow-wrap:anywhere;}
+}
+@container sheet (max-width:21rem) {
+  .subject-picker {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .subject-picker button {flex-direction:column;text-align:center;justify-content:center;gap:.25rem;}
+  .subject-picker button > span:last-child {font-size:.9rem;}
+  .exam-form input[type="date"] {padding-inline:.4rem;}
+}
+@container sheet (max-width:15rem) {
+  .subject-picker, .homework-subjects {grid-template-columns:minmax(0,1fr);}
+  .sheet-panel :is(.subject-picker,.homework-subjects) button {
+    flex-direction:row;
+    justify-content:flex-start;
+    text-align:start;
+    gap:.55rem;
+    padding:.4rem;
+  }
+  .homework-subjects button > span:first-child {max-width:40px;max-height:40px;}
+  .homework-subjects button > span.font-display {font-size:.93rem;}
+}
+@media screen and (max-width:39.99rem) {
+  .sheet-heading {padding-block:.55rem;}
+  .sheet-content {padding-top:.8rem;}
+  .sheet-footer {padding-top:.55rem;}
+  .exam-actions > div > p {line-height:1.28;}
+}
+@media screen and (max-height:36rem), screen and (max-width:23rem) {
+  .sheet-frame {
+    display:block;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scroll-padding-block:.65rem;
+  }
+  .sheet-frame .sheet-content {overflow:visible;}
+  .sheet-heading {padding-block:.4rem;}
+}
+@media screen {
+  .sheet-panel[data-small-viewport] .sheet-frame {
+    display:block;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scroll-padding-block:.65rem;
+  }
+  .sheet-panel[data-small-viewport] .sheet-content {overflow:visible;}
+  .sheet-panel[data-small-viewport] .sheet-heading {padding-block:.4rem;}
+}
+
+/* Sur les longues listes, retrouver la recherche sans remonter tous les résultats. */
+@media screen and (min-height:38rem) and (min-width:24rem) {
+  .sheet-panel:not([data-small-viewport]) .sheet-search {
+    position:sticky;
+    top:-1rem;
+    z-index:2;
+    margin:-1rem calc(-1 * var(--sheet-edge)) .65rem;
+    padding:.8rem var(--sheet-edge) .55rem;
+    background:var(--page-sheet);
+    border-bottom:1px solid var(--page-rule);
+  }
+  .sheet-panel .sheet-search .finder-field {margin-bottom:.25rem;}
+  .sheet-panel:not([data-small-viewport]) .sheet-content:has(.sheet-search) {scroll-padding-top:8.5rem;}
+}
+
+/* Sur un écran large, garder la feuille à côté de ses annotations. */
+@container sheet (min-width:32rem) {
+  .paper-comparison {grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);}
+}
+
+/* Le téléphone laisse les deux choix de correction à portée du pouce.
+   Garder un seul défilement en paysage et quand le clavier est ouvert. */
+@media screen and (min-height:31rem) and (max-width:23rem) {
+  .sheet-panel:not([data-small-viewport]) .sheet-frame:has(.paper-actions, .paper-send) {
+    display:contents;
+  }
+  .sheet-panel:not([data-small-viewport]) .sheet-frame:has(.paper-actions, .paper-send) .sheet-content {
+    overflow-y:auto;
+  }
+}
+@media screen and (max-width:39.99rem) {
+  .paper-actions .kit-action {min-width:0;flex:1 1 7rem;padding-inline:.35rem;font-size:.94rem;}
+  .paper-actions .paper-qualifier {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .sheet-footer .paper-send {font-size:.94rem;padding-inline:.35rem;}
+  .paper-comparison .paper-advice {gap:.5rem;}
+}

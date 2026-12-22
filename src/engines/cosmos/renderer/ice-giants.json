@@ -1,0 +1,38 @@
+{
+  "spectrum": "Karkoschka 1995, PDS ESO-J/S/N/U-SPECTROPHOTOMETER-4-V2.0 (1995low.tab). CIE 1931 2 degree and D65 display white.",
+  "uranus": [
+    0.336779,
+    0.545954,
+    0.592938
+  ],
+  "neptune": [
+    0.252172,
+    0.47586,
+    0.593429
+  ],
+  "band550": 0.501061,
+  "band889": 0.016177,
+  "windSource": "NASA Neptune-GRAM 2026, Fig. 2, Sromovsky et al. Voyager 2 tracking. Mirrored across the equator; 1-bar level.",
+  "latitudeStep": 5,
+  "eastMS": [
+    -405,
+    -397,
+    -378,
+    -352,
+    -316,
+    -270,
+    -221,
+    -174,
+    -126,
+    -81,
+    -36,
+    21,
+    98,
+    180,
+    251,
+    262,
+    186,
+    53,
+    0
+  ]
+}

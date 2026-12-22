@@ -1,0 +1,17 @@
+{
+  "id": "/famille",
+  "name": "Précepteur Parents",
+  "short_name": "Précepteur Parents",
+  "description": "L’espace des adultes invités à accompagner les devoirs.",
+  "start_url": "/famille",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf7f0",
+  "theme_color": "#faf7f0",
+  "lang": "fr-FR",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "cosmos-manifest/1.0",
+  "datasetVersion": "2026.05.de441.v2",
+  "entries": [
+    {
+      "id": "lunation-2026-05-de441",
+      "kind": "ephemeris",
+      "path": "/cosmos/ephemeris/lunation-2026-05-de441.v1.json",
+      "version": "2026.05.de441.v2",
+      "bytes": 310223,
+      "sha256": "29893a72e38fbfd5f4434261b8ac625f12b4ae341d7e1dda9b50302f0e4b4c21",
+      "requiredForCoreLunation": true,
+      "source": "JPL Horizons DE441 + IERS finals2000A (Bulletin B) + IAU 2006/2000A (SOFA/ERFA)",
+      "sourceKind": "ephemeris",
+      "frame": "ICRF-SSB",
+      "units": "SI (m, m/s, s, rad)",
+      "validWindowUtc": [
+        "2026-05-15T23:58:50.815Z",
+        "2026-06-15T23:58:50.815Z"
+      ],
+      "query": "CENTER=500@0; VEC_CORR=NONE; REF_SYSTEM=ICRF; REF_PLANE=FRAME; OUT_UNITS=KM-S; STEP=6h; BODIES=10,399,301",
+      "license": "Public domain (NASA/JPL)"
+    },
+    {
+      "id": "lunation-2026-05-hourly-verify",
+      "kind": "verification-fixture",
+      "path": "/cosmos/ephemeris/fixtures/lunation-2026-05-hourly-verify.v1.json",
+      "version": "2026.05.de441.v2",
+      "bytes": 578826,
+      "sha256": "2fd8306a2b9543f122828fe95d4bdc6e779c4668e9c29c99015646c21517780a",
+      "requiredForCoreLunation": false,
+      "source": "NASA/JPL Horizons DE441 (620 intermediate hourly points)",
+      "sourceKind": "ephemeris",
+      "frame": "ICRF-SSB",
+      "units": "SI (m, m/s, s)",
+      "validWindowUtc": [
+        "2026-05-16T00:58:50.815Z",
+        "2026-06-15T22:58:50.815Z"
+      ],
+      "query": "CENTER=500@0; VEC_CORR=NONE; REF_SYSTEM=ICRF; REF_PLANE=FRAME; OUT_UNITS=KM-S; STEP=1h (excluding 6h nodes)",
+      "license": "Public domain (NASA/JPL)"
+    },
+    {
+      "id": "aug-2026-verify",
+      "kind": "verification-fixture",
+      "path": "/cosmos/ephemeris/fixtures/aug-2026-verify.v1.json",
+      "version": "2026.05.de441.v2",
+      "bytes": 111812,
+      "sha256": "c87727a056aa7403b7474767370349ad7eafca10ab63ebf1abbe726937bb2c18",
+      "requiredForCoreLunation": false,
+      "source": "JPL Horizons DE441 + IERS finals2000A (Bulletin B) + IAU 2006/2000A (SOFA/ERFA), August verification",
+      "sourceKind": "ephemeris",
+      "frame": "ICRF-SSB",
+      "units": "SI (m, m/s, s, rad)",
+      "validWindowUtc": [
+        "2026-08-10T23:58:50.817Z",
+        "2026-08-21T23:58:50.817Z"
+      ],
+      "query": "CENTER=500@0; VEC_CORR=NONE; REF_SYSTEM=ICRF; REF_PLANE=FRAME; OUT_UNITS=KM-S; STEP=6h; BODIES=10,399,301",
+      "license": "Public domain (NASA/JPL)"
+    },
+    {
+      "id": "observer-checks-2026",
+      "kind": "observer-reference",
+      "path": "/cosmos/ephemeris/fixtures/observer-checks-2026.v1.json",
+      "version": "2026.05.de441.v2",
+      "bytes": 9385,
+      "sha256": "2d14eee76e32e5abd4be285d51cae1b2499f48b9180f8064b5e9fcc5bec71472",
+      "requiredForCoreLunation": false,
+      "source": "NASA/JPL Horizons OBSERVER AIRLESS + USNO 2026 Moon Phases",
+      "sourceKind": "ephemeris",
+      "frame": "WGS84 topocentric AIRLESS / Geocentric ecliptic-of-date",
+      "units": "deg, %, UTC ISO-8601",
+      "validWindowUtc": [
+        "2026-01-01T00:00:00Z",
+        "2026-12-31T23:59:59Z"
+      ],
+      "query": "QUANTITIES=4,10,16; APPARENT=AIRLESS; USNO /api/moon/phases/year?year=2026",
+      "license": "Public domain (NASA/JPL & USNO)"
+    },
+    {
+      "id": "eclipse-solar-2026-08-12-de441",
+      "kind": "ephemeris",
+      "path": "/cosmos/ephemeris/eclipse-solar-2026-08-12-de441.v1.json",
+      "version": "2026.08.de441.v1",
+      "bytes": 44243,
+      "sha256": "a1ed751b7e9aacb9f5523b7f4f089bb05ba83461b0ca678bcb5a4d36eefa967a",
+      "requiredForCoreLunation": false,
+      "packId": "eclipses-j2",
+      "source": "JPL Horizons DE441 + IERS finals2000A (Bulletin B) + IAU 2006/2000A (SOFA/ERFA)",
+      "sourceKind": "ephemeris",
+      "frame": "ICRF-SSB",
+      "units": "SI (m, m/s, s, rad)",
+      "validWindowUtc": [
+        "2026-08-11T11:58:50.817Z",
+        "2026-08-13T05:58:50.817Z"
+      ],
+      "query": "CENTER=500@0; VEC_CORR=NONE; REF_SYSTEM=ICRF; REF_PLANE=FRAME; OUT_UNITS=KM-S; STEP=2h; BODIES=10,399,301; 2026-08-11 12:00..2026-08-13 06:00",
+      "license": "Public domain (NASA/JPL)"
+    },
+    {
+      "id": "eclipse-lunar-2025-03-14-de441",
+      "kind": "ephemeris",
+      "path": "/cosmos/ephemeris/eclipse-lunar-2025-03-14-de441.v1.json",
+      "version": "2025.03.de441.v1",
+      "bytes": 26707,
+      "sha256": "54d13597ab913d1766388ca644735f337989ce9151aa751ff11d6b45f8cefbe4",
+      "requiredForCoreLunation": false,
+      "packId": "eclipses-j2",
+      "source": "JPL Horizons DE441 + IERS finals2000A (Bulletin B) + IAU 2006/2000A (SOFA/ERFA)",
+      "sourceKind": "ephemeris",
+      "frame": "ICRF-SSB",
+      "units": "SI (m, m/s, s, rad)",
+      "validWindowUtc": [
+        "2025-03-13T17:58:50.814Z",
+        "2025-03-14T17:58:50.814Z"
+      ],
+      "query": "CENTER=500@0; VEC_CORR=NONE; REF_SYSTEM=ICRF; REF_PLANE=FRAME; OUT_UNITS=KM-S; STEP=2h; BODIES=10,399,301; 2025-03-13 18:00..2025-03-14 18:00",
+      "license": "Public domain (NASA/JPL)"
+    },
+    {
+      "id": "eclipse-e2e-verify",
+      "kind": "verification-fixture",
+      "path": "/cosmos/ephemeris/fixtures/eclipse-e2e-verify.v1.json",
+      "version": "2026.08.de441.v1",
+      "bytes": 16645,
+      "sha256": "3b2354a7db6e9dfa64da1cc392f0b89d135b06875c8a5e92e95daacf7bed8aec",
+      "requiredForCoreLunation": false,
+      "source": "NASA/JPL Horizons DE441 (disjoint 30 min eclipse verification points)",
+      "sourceKind": "ephemeris",
+      "frame": "ICRF-SSB",
+      "units": "SI (m, m/s, s)",
+      "query": "STEP=30m excluding 2h nodes around 2026-08-12 and 2025-03-14",
+      "license": "Public domain (NASA/JPL)"
+    },
+    {
+      "id": "eclipse-solar-2026-08-12-usno",
+      "kind": "eclipse-reference",
+      "path": "/cosmos/ephemeris/fixtures/eclipse-solar-2026-08-12-usno.v1.json",
+      "version": "2026.08.de441.v1",
+      "bytes": 5320,
+      "sha256": "dccef4f1079b3d85c30bb98ae47b8302ee647981fdcdc0e8f3cab49f959c954b",
+      "requiredForCoreLunation": false,
+      "source": "U.S. Naval Observatory Solar Eclipse API v4.0.1 (León & Paris, 12 Aug 2026)",
+      "sourceKind": "ephemeris",
+      "frame": "WGS84 topocentric (UT1, ΔT=74.0s)",
+      "units": "UT1 ISO-8601, s, %, deg",
+      "validWindowUtc": [
+        "2026-08-12T17:00:00Z",
+        "2026-08-12T20:00:00Z"
+      ],
+      "query": "USNO /api/eclipses/solar/date?date=2026-08-12 for León (42.60,-5.57,840m) and Paris (48.86,2.35,35m)",
+      "license": "Public domain (USNO)"
+    },
+    {
+      "id": "eclipse-lunar-2025-03-14-nasa",
+      "kind": "eclipse-reference",
+      "path": "/cosmos/ephemeris/fixtures/eclipse-lunar-2025-03-14-nasa.v1.json",
+      "version": "2025.03.de441.v1",
+      "bytes": 1055,
+      "sha256": "56d1526cbad956f7e2f343aec68498cbfa4845d9c7c39d38f388d7148c344d95",
+      "requiredForCoreLunation": false,
+      "source": "NASA GSFC Five Millennium Canon of Lunar Eclipses (LE2025Mar14T.pdf)",
+      "sourceKind": "ephemeris",
+      "frame": "Geocentric Earth shadow (UT)",
+      "units": "UT ISO-8601, s, magnitude",
+      "validWindowUtc": [
+        "2025-03-14T03:30:00Z",
+        "2025-03-14T10:30:00Z"
+      ],
+      "query": "NASA GSFC LE2025Mar14T",
+      "license": "Public domain (NASA GSFC)"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "cosmos-lunar-eclipse-reference/1.0",
+  "version": "2025.03.de441.v1",
+  "eventDate": "2025-03-14",
+  "source": "NASA GSFC Five Millennium Canon of Lunar Eclipses (Fred Espenak and Jean Meeus)",
+  "sourceUrl": "https://eclipse.gsfc.nasa.gov/LEplot/LEplot2001/LE2025Mar14T.pdf",
+  "timeScaleConvention": "UT as printed on the NASA plate (predicted using Delta T = 75 s); compared to model UTC.",
+  "iersDeltaTSecAtEvent": 69.14071725131872,
+  "shadowModelNotes": "Danjon (CdT): shadow radii are 1.01 times lunar equatorial horizontal parallax, plus solar equatorial horizontal parallax, minus/plus the solar semidiameter for umbra/penumbra.",
+  "contactsUtIso": {
+    "P1": "2025-03-14T03:57:24Z",
+    "U1": "2025-03-14T05:09:33Z",
+    "U2": "2025-03-14T06:25:59Z",
+    "MAX": "2025-03-14T06:58:41.7Z",
+    "U3": "2025-03-14T07:31:23Z",
+    "U4": "2025-03-14T08:47:48Z",
+    "P4": "2025-03-14T10:00:01Z"
+  },
+  "umbralMagnitude": 1.1784,
+  "penumbralMagnitude": 2.2595,
+  "totalityDurationSec": 3924,
+  "acceptanceToleranceSec": 120
+}

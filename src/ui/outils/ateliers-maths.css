@@ -1,0 +1,58 @@
+.maths-entete { display:grid; gap:1rem; align-items:center; }
+.maths-tableau { aspect-ratio:3; background-size:cover; background-position:center; border-radius:1rem; box-shadow:inset 0 0 0 1px #8f794c66; }
+.maths-tableau { background-image:var(--planche-jour); }
+[data-theme="soir"] .maths-tableau { background-image:var(--planche-soir); }
+@media (min-width:60rem) { .maths-entete { grid-template-columns:minmax(0,1fr) minmax(15rem,30%); } }
+@media (max-width:59.99rem) { .maths-tableau { max-width:28rem; width:100%; } }
+.maths-cahier { background-image:repeating-linear-gradient(0deg,transparent 0 calc(1.5rem - 1px),color-mix(in srgb,var(--c-cap) 13%, transparent) calc(1.5rem - 1px) 1.5rem); }
+/* Les intitulés des retenues restent lisibles. Seul le cahier défile si la grille est trop large. */
+.maths-cahier th[scope="row"] { min-width: 4.2rem; overflow-wrap: normal; }
+.maths-cahier [data-cell] { scroll-margin-inline: .35rem; scroll-margin-block: .5rem; }
+.maths-cahier td[data-facteur-actif] { border-radius:.4rem; background:var(--c-wax-soft); box-shadow:inset 0 -3px var(--c-wax); }
+.maths-echange { max-width:27rem; margin-inline:auto; padding:.4rem .65rem; color:var(--c-ink); }
+.maths-echange summary { cursor:pointer; padding:.5rem 0; font-weight:600; }
+.maths-echange[open] .maths-chevron { transform: rotate(90deg); }
+.maths-plateau-echange {
+  position: relative;
+  margin: .35rem 0 .65rem;
+  padding-block: .45rem .15rem;
+  border: 1px solid var(--c-line);
+  border-radius: .75rem;
+  background: linear-gradient(to right, var(--c-surface) calc(50% - 1px), var(--c-line) calc(50% - 1px) 50%, var(--c-raised) 50%);
+}
+.maths-colonnes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center; }
+.maths-colonnes strong, .maths-colonnes span { display: block; line-height: 1.3; }
+.maths-colonnes strong { padding-inline: .2rem; font-size: .86rem; overflow-wrap: anywhere; }
+.maths-colonnes span { font-weight: 700; font-variant-numeric: tabular-nums; }
+.maths-jetons-echange { display: block; width: 100%; }
+.maths-boite { fill: var(--c-wax-soft); stroke: var(--c-accent-deep); stroke-width: 1.5; transition: opacity .32s ease; }
+.maths-table-marge { display:grid; width:max-content; min-width:100%; box-sizing:border-box; padding-inline:1.25rem; }
+.maths-table-marge > [role="table"] { width:100%; }
+.maths-glissiere { position:relative; height:2.5rem; margin-top:.22rem; background-image:linear-gradient(to left,var(--c-line) 1px,transparent 1px); background-repeat:repeat-x; border-top:2px solid var(--c-line); }
+.maths-trajet,.maths-depart { pointer-events:none; position:absolute; top:-2px; height:3px; background:var(--c-kelp); }
+.maths-depart { background:var(--c-wax); width:.42rem; height:.42rem; border-radius:50%; transform:translate(-50%,-30%); }
+.maths-curseur { pointer-events:none; position:absolute; top:-2px; transform:translateX(-50%); width:2.25rem; aspect-ratio:180/169; background:url('/illustrations/gouache-v1/maths-curseur.webp') center/contain no-repeat; }
+.maths-curseur span { position:absolute; left:0; right:0; top:26%; text-align:center; font:900 1.45rem/.8 Georgia,serif; color:#fff5cb; }
+/* Éviter un changement d’échelle au premier tracé avec les barres de défilement classiques. */
+@media screen {
+  html:has(.maths-feuille):not(:has([data-study] > [data-barre="bas"])) { scrollbar-gutter: stable; }
+}
+[data-theme="soir"] .maths-feuille { --maths-encre:var(--c-ink); }
+
+.fraction-preuve { padding: .9rem; border: 1px solid var(--c-line); border-radius: .9rem; background: var(--c-surface); }
+.fraction-grille { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .75rem; margin-top: .8rem; }
+.fraction-ligne { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.fraction-legende { display: grid; justify-items: center; gap: .25rem; font-size: .8rem; color: var(--c-ink-soft); }
+.fraction-dessin { position: relative; }
+.fraction-fil { position: absolute; top: -.25rem; bottom: -.25rem; width: 0; border-left: 2px dashed var(--c-ink); transform: translateX(-50%); }
+.fraction-ligne:has(+ .fraction-ligne) .fraction-fil { bottom: calc(-.75rem - 50%); }
+.fraction-nouvelle-coupe { animation: fraction-couper .55s ease-out both; }
+.fraction-coupe-effacee { animation: fraction-couper .45s ease-in reverse both; }
+@keyframes fraction-couper { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+.fraction-pas { stroke-dasharray: 1; animation: dessiner-pas .35s ease-out backwards; }
+@keyframes dessiner-pas { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.duree-lecture { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid var(--c-line); border-radius: .9rem; background: var(--c-surface); color: var(--c-ink); }
+.duree-lecture figcaption { flex: 1 1 13rem; }
+.duree-cadran { width: min(100%, 8.5rem); height: auto; margin-inline: auto; }
+.duree-valeur { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }

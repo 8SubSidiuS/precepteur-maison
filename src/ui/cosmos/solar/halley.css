@@ -1,0 +1,158 @@
+.halley-workbench {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.8rem;
+  scroll-margin-top:8px;
+}
+.halley-view {display:grid;grid-template-rows:auto 1fr auto;gap:.45rem;min-width:0}
+.halley-view > figure {
+  background:#081628;
+  display:grid;
+  align-content:start;
+  border-radius:.7rem;
+  overflow:hidden;
+}
+.halley-view h3, .halley-zoom, .halley-buttons, .wind-title, .wind-options, .wind-actions {
+  display:flex;
+  align-items:center;
+  gap:.42rem;
+}
+.halley-view h3 {justify-content:space-between;flex-wrap:wrap;min-height:44px}
+.halley-view h3 small {font:500 .8rem/1.2 system-ui;color:#bed3e3}
+.halley-view svg:not(.lucide) {display:block;width:100%;height:auto;max-height:none}
+.halley-view figcaption, .halley-compare figcaption {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:.15rem .8rem;
+  padding:.38rem;
+  font-size:clamp(14px,1.3vw,18px);
+  text-align:center;
+  line-height:1.28;
+  color:#e7f2fe;
+}
+.comet-passage .comet-gas {border-top-color:#6ad7ff}
+.comet-passage .comet-ion-key[data-absent=true] {color:#b4c6d6}
+.comet-ion-key[data-absent=true] .comet-gas {border-top-style:dashed;opacity:.5}.comet-ion-key[data-absent=true] {text-decoration:line-through}
+.halley-story .wind-open, .wind-actions button:first-child {
+  background:#ffd184;
+  border-color:#ffd184;
+  color:#112139;
+  font-weight:700;
+}
+.halley-story .wind-open {margin-top:.55rem;font-size:.9rem}
+.halley-zoom > svg {color:#a7e7e5;flex:none}
+.halley-buttons button, .halley-zoom button, .wind-options button {
+  flex:1;
+  min-width:0;
+  font-size:clamp(14px,1.45vw,19px);
+  font-weight:650;
+  padding:.35rem .15rem;
+  line-height:1.24;
+}
+.halley-buttons button:disabled {opacity:1}
+.halley-story [role=status] {min-height:3em;line-height:1.45}
+.halley-story .sky-playback {margin:0}
+@media (max-width:699px) {
+  .halley-workbench {grid-template-columns:minmax(0,1fr);gap:.65rem}
+  .halley-view {gap:.22rem}
+  .halley-story .halley-view h3 {font-size:clamp(17px,5vw,22px);min-height:1.6em}
+  .halley-view h3 small {font-size:14px}
+  .halley-story .halley-view > figure > svg {max-height:clamp(130px,24dvh,245px)}
+  .halley-view figcaption {min-height:3.4em;font-size:14px;padding:.2rem;gap:.12rem .45rem}
+  .halley-buttons, .halley-zoom {gap:.2rem}
+  .halley-view .comet-passage figcaption span {gap:.2rem}
+  .halley-story [role=status] {font-size:.9rem}
+}
+@media (max-width:365px) {
+  .halley-view h3 small {font-size:13px}
+  .halley-view figcaption {font-size:13px}
+  .halley-buttons button {font-size:13px}
+  .halley-workbench {gap:.4rem}
+}
+dialog.wind-dialog {
+  color:#f4f6fb;
+  background:#0b1c31;
+  border:1px solid #7693aa;
+  border-radius:1rem;
+  padding:clamp(.65rem,2vw,1.1rem);
+  margin:auto;
+  width:min(42rem,96vw);
+  max-width:none;
+  max-height:96dvh;
+  overscroll-behavior:contain;
+  font-size:clamp(16px,4.5vw,20px);
+  line-height:1.35;
+}
+.wind-dialog::backdrop {background:#020a17c9}
+.wind-title {justify-content:space-between}
+.wind-title button {display:grid;place-items:center;min-width:44px;padding:.2rem}
+.wind-dialog h4 {color:#9ce3d8;font-weight:700;margin:.3rem 0}
+.wind-trial {position:relative;width:min(100%,86dvh);margin:.7rem auto}
+.wind-trial .comet-passage svg, .wind-trial > svg {display:block;width:100%;height:auto;max-height:none}
+.wind-trial > svg {position:absolute;inset:0;pointer-events:none}
+.wind-trial figcaption {display:none}
+.wind-options button {display:flex;align-items:center;justify-content:center;gap:.32rem;flex-wrap:wrap}
+.wind-options button[aria-disabled=true] {cursor:default}
+.wind-options button[data-correct=true] {background:#abe3ff;border-color:#abe3ff;color:#081a2e}
+.wind-note {min-height:4.15em;padding:.6rem .8rem;margin:.5rem 0;border-radius:.55rem;background:#142c40}
+.wind-note strong {color:#ffe49d}
+.wind-actions {justify-content:center}
+.wind-actions button {flex:1;min-width:0;font-weight:650;font-size:inherit}
+@media(max-width:640px) {
+  .wind-options button {flex-direction:column;gap:.15rem;min-height:56px}
+  .wind-note {min-height:6.5em;padding:.45rem}
+  .wind-title h3 {font-size:clamp(20px,6.1vw,25px)}
+}
+@media(min-width:641px) and (max-height:820px) {
+  dialog.wind-dialog {padding:.6rem 1rem;font-size:18px}
+  .wind-trial {margin:.45rem auto;width:min(100%,78dvh)}
+}
+@media(min-width:641px) and (max-height:650px) {
+  dialog.wind-dialog[open] {
+    display:grid;
+    grid-template-columns:1.16fr 1fr;
+    column-gap:.6rem;
+    align-items:center;
+    padding:.35rem .55rem;
+    font-size:16px;
+  }
+  .wind-title {grid-column:1/-1}
+  .wind-title h3 {font-size:22px}
+  .wind-trial {grid-column:1;grid-row:2/7;width:100%}
+  .wind-options button {flex-direction:column;gap:.08rem}
+  .wind-note {padding:.35rem;min-height:5em}
+  .wind-actions button {padding:.12rem}
+}
+@media (max-width:380px) {
+  .discovery-compare:has(.halley-compare) :is(h3,button,.first-look-graphic > figcaption) {font-size:16px}
+  .discovery-compare:has(.halley-compare) header {padding-block:.35rem}
+  .discovery-compare:has(.halley-compare) .discovery-switch {margin-bottom:.4rem}
+  .discovery-snapshots .first-look-graphic:has(.halley-compare) {padding:.4rem}
+}
+.halley-journey input {cursor:ew-resize}
+.halley-journey .halley-buttons {align-items:stretch}
+.halley-view:nth-child(2) figcaption {min-height:3.4em}
+@media(min-width:700px) {
+  .halley-view:nth-child(2) figcaption {min-height:calc(44px + 2.1em)}
+  .halley-view .comet-passage figcaption {gap:.22rem .55rem}
+  .halley-view h3 {font-size:clamp(18px,2.4vw,27px)}
+  .halley-view h3 small {font-size:clamp(14px,1.3vw,17px)}
+}
+@media(max-width:699px) {
+  .halley-view .comet-passage figcaption {min-height:2.1em}
+  .halley-view h3 {gap:.1rem}
+  .halley-journey input {margin-block:-.16rem}
+}
+@media(max-width:365px) {
+  .halley-story .halley-view > figure > svg {max-height:106px}
+  .halley-story .halley-view h3 {font-size:16px}
+}
+@media(min-width:700px) and (max-height:520px) {
+  .halley-view {gap:.15rem}
+  .halley-view > figure > svg:not(.lucide) {max-height:31dvh}
+  .halley-view figcaption {padding:.18rem}
+  .halley-view:nth-child(2) figcaption {min-height:calc(44px + 1.65em)}
+  .halley-journey input {margin-block:-.16rem}
+}

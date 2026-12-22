@@ -1,0 +1,9 @@
+Précepteur — Écoute instrumentale
+
+Les trois notes proviennent des University of Iowa Musical Instrument Samples, créés et dirigés par Lawrence Fritts. La collection autorise leur téléchargement et leur utilisation pour tout projet. Présentation et conditions par l’université : https://theremin.music.uiowa.edu/MIS.html
+
+Flûte, Sonja Feig : Flute.vib.mf.C5B5.aiff, https://theremin.music.uiowa.edu/MISflute.html
+Violon à l’archet, Josue Jean-Francois : Violin.arco.mf.sulD.Bb4C6.aiff, https://theremin.music.uiowa.edu/MISviolin.html
+Clarinette en si bémol, Christine Bellomy : BbClar.mf.C5B5.aiff, https://theremin.music.uiowa.edu/MISBbclarinet.html
+
+Précepteur a isolé un do de concert dans chaque enregistrement, ajusté le niveau et converti les notes en WAV mono à 22 050 Hz. L’extrait de l’Hymne à la joie de Ludwig van Beethoven est un arrangement pédagogique du début du thème, produit avec cette note de flûte. Les deux phrases commencent à 0 et 8 secondes.

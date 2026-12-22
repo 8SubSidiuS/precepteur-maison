@@ -1,0 +1,338 @@
+/* Le texte reste dans une seule zone de défilement, entre les deux barres.
+   Sur écran bas ou à l'impression on garde le défilement de la page. */
+@media screen and (min-width: 64rem) {
+  [data-study] > [data-barre="haut"] > div { max-width: 84rem; }
+  [data-study] > main { container: study / inline-size; }
+  [data-study] [data-reading-passage] { overflow-wrap: anywhere; }
+}
+@media screen and (min-height: 38rem) {
+  [data-study]:has(> [data-barre="bas"]) { height: 100dvh; }
+  [data-study]:has(> [data-barre="bas"]) > :is(header, [data-route-below]) { flex-shrink: 0; }
+  [data-study]:has(> [data-barre="bas"]) > main {
+    position: relative;
+    min-height: 0;
+    overflow-y: auto;
+    /* Sur PC, le premier retour peut faire apparaître la barre de défilement. */
+    scrollbar-gutter: stable;
+    scroll-padding-block: .6rem;
+    padding-bottom: 1.5rem;
+    --study-top: .5rem;
+  }
+  [data-study] > [data-barre="bas"] {
+    position: relative;
+    flex-shrink: 0;
+    padding-top: .4rem;
+    border-top: 1px solid var(--c-line);
+    background-color: var(--c-bg);
+  }
+}
+
+/* En paysage, les deux barres prendraient presque toute la hauteur. */
+@media screen and (max-height: 37.99rem) {
+  [data-study]:has(> [data-barre="bas"]) > main { padding-bottom: 1.25rem; }
+  [data-study] > [data-barre="bas"] { position: relative; }
+}
+
+/* Ordre de lecture au clavier et sur mobile : consigne, document, réponse.
+   La carte peut être bien plus haute que la consigne. Elle ne sépare jamais
+   la question de la réponse dans la colonne de droite. */
+@container study (min-width: 51rem) {
+  .mission-columns {
+    grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr);
+    grid-template-rows: max-content 1fr;
+    column-gap: 1.25rem;
+  }
+  .mission-columns > * { min-width: 0; }
+  .mission-document { grid-column: 1; grid-row: 1 / span 2; }
+  .mission-columns > .mission-answer { grid-column: 2; }
+  .mission-document .mission-to-answer {display:none;}
+  .mission-columns > .mission-answer[data-pinned],
+  .lesson-layout:not(.lesson-expanded) .lesson-menu[data-pinned],
+  .fiche-index[data-pinned] {
+    position: sticky;
+    top: var(--study-top, var(--chrome-top));
+  }
+}
+
+.lesson-layout, .lesson-spread { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+.lesson-menu { display: contents; }
+.lesson-stops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+/* Le bouton précède la leçon dans le DOM mais suit le texte sur mobile.
+   L'ancrer pendant la mise en page de la règle de lecture masque le début du résumé. */
+.lesson-forward { order: 2; overflow-anchor: none; }
+@media screen {
+  .lesson-page, .fiche-chapter { container: lesson / inline-size; }
+}
+.lesson-spread { align-items: start; }
+.lesson-spread:has(.lesson-copy:empty):not(:has(.lesson-document)) { display: none; }
+.lesson-copy:empty { display: none; }
+
+@container study (min-width: 51rem) {
+  .lesson-layout:not(.lesson-expanded), .fiche-layout {
+    display: grid;
+    grid-template-columns: clamp(16rem, 26%, 19rem) minmax(0, 1fr);
+    gap: clamp(1rem, 2cqi, 2rem);
+    align-items: start;
+  }
+  .lesson-layout:not(.lesson-expanded) .lesson-menu, .fiche-index {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+  .lesson-menu > header { display: contents; }
+  .lesson-expanded .lesson-menu > header { display: flex; }
+  .lesson-stops { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .lesson-stops > span { display: block; width: 0; height: .5rem; margin-left: 1.65rem; border-width: 0 0 0 2px; }
+  .lesson-forward { justify-content: center; gap: .35rem; }
+  .lesson-forward button { width: 100%; padding: .5rem; gap: .45rem; }
+  .lesson-expanded .lesson-forward { justify-content: space-between; }
+  .lesson-expanded .lesson-forward button { width: auto; padding-inline: 1.2rem; }
+  .lesson-expanded .lesson-page { max-width: 64rem; margin-inline: auto; width: 100%; }
+}
+
+@container lesson (min-width: 42rem) {
+  .lesson-pair { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 1.25rem; }
+  .lesson-with-document { grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); }
+  .lesson-with-document .lesson-document { grid-area: 1 / 2 / span 2; }
+  .lesson-with-document .lesson-copy { grid-area: 1 / 1; }
+  .lesson-with-document .lesson-aside { grid-area: 2 / 1; }
+}
+
+@media screen {
+  .fiche-index { display: flex; flex-direction: column; gap: .55rem; }
+  .fiche-index > div:empty { display: none; }
+  .fiche-index > a { margin-bottom: .75rem; }
+  .fiche-links { display: none; }
+  .fiche-links[data-open] { display:block; }
+  .fiche-links a[aria-current] { font-weight:600; }
+  .fiche-chapter:focus-visible { outline-color:var(--c-accent); }
+  [data-depart] { background-color:var(--page-sheet); box-shadow:0 1px 5px var(--c-shadow); }
+  .fiche-index > .fiche-show { justify-content:center; font-size:.94rem; }
+}
+@container study (min-width: 51rem) {
+  .fiche-links { display: block; }
+  .fiche-index > .fiche-show { display:none; }
+  .lesson-page > [data-fiche-objective] {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .lesson-page > [data-fiche-objective] > p:first-child { flex: 0 0 9rem; }
+  .lesson-document > [data-study-document] {
+    border: none;
+    padding: 0;
+    background: transparent;
+  }
+  .mission-document .geography > .geo-content .geo-stage { max-height: max(290px, 40dvh); }
+}
+
+@media screen {
+  [data-follow-active] {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: .25rem;
+    background-color: var(--c-accent-soft);
+    box-decoration-break: clone;
+  }
+}
+
+/* Trois commandes sur une rangée. Seule l’action « Annuler » occupe une rangée entière. */
+@media screen and (max-width:39.99rem) {
+  [data-study] > [data-barre="bas"] {container: controls / inline-size;}
+  [data-study] [data-barre="bas"] nav:not([data-compact]) [data-touche-clavier] {display:none;}
+}
+@container controls (max-width:18rem) {
+  [data-study] [data-barre="bas"] nav:not([data-compact]) button svg {width:17px;height:17px;}
+}
+@media screen and (max-width:39.99rem) {
+  .focus-shell[data-study]:has(> [data-route-below]) > header > div {
+    padding-inline:5px;
+    gap:2px;
+  }
+  .focus-shell[data-study]:has(> [data-route-below]) > header > div > a {
+    gap:2px;
+    padding-inline:4px;
+    font-size:.84rem;
+  }
+  .focus-shell[data-study]:has(> [data-route-below]) > header > div > a svg {
+    width:14px;
+  }
+  .focus-shell[data-study] main:has(.mission-helpers) {padding-top:.6rem;}
+  .focus-shell .mission-helpers {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:stretch;
+    gap:.35rem;
+    margin-bottom:.65rem;
+  }
+  .focus-shell .mission-helpers .kit-action {
+    font-size:.78rem;
+    padding:4px;
+    background:var(--page-sheet);
+    line-height:1.28;
+  }
+  .focus-shell .mission-helpers .kit-action > span:first-child.shrink-0 {display:none;}
+  .focus-shell .mission-helpers .kit-action[aria-pressed] {grid-column:1/-1;}
+  .focus-shell .mission-helpers:not(:has([aria-pressed])) > .kit-action:last-child:nth-child(odd) {grid-column:1/-1;}
+  .focus-shell .mission-helpers .kit-action[aria-pressed="true"] {background:var(--c-accent-soft);}
+
+}
+@container controls (max-width:15rem) {
+  [data-study] [data-barre="bas"] nav:not([data-compact]) button:has(.font-semibold) .font-semibold {
+    font-size:max(.66rem, 14px);
+  }
+}
+
+/* Quand le sommaire n'a pas la place à côté de la leçon, la première
+   information à lire reste l'objectif. L'enfant déplie les noms à la demande. */
+.lesson-choose {display:none;}
+@media screen {
+  .lesson-choose {
+    display:flex;
+    align-items:center;
+    gap:.55rem;
+    border-radius:var(--r-btn);
+    background-color:var(--c-accent-soft);
+    color:var(--c-ink);
+    text-align:left;
+    padding:.3rem .7rem;
+    font-weight:600;
+    font-size:.94rem;
+    line-height:1.28;
+  }
+  .lesson-choose > svg {flex:none;}
+  .lesson-choose[aria-expanded=true] > svg {transform:rotate(180deg);}
+  .lesson-choose:hover {box-shadow:inset 0 0 0 1px var(--c-accent);}
+  .stop-marks {margin-inline-start:auto;display:flex;gap:.32rem;}
+  .stop-marks > span {
+    display:block;
+    width:11px;
+    height:11px;
+    border-radius:100%;
+    border:1px dashed var(--c-ink-soft);
+  }
+  .stop-marks [data-mark="current"] {background:var(--c-accent);border:none;}
+  .stop-marks [data-mark="done"] {border:3px solid var(--c-kelp);}
+  :is(.lesson-choices, [data-escale-intro]):not([data-open]) {display:none;}
+  .lesson-page:focus-visible {outline-offset:3px;}
+  .lesson-layout {gap:.55rem;}
+  .lesson-preferences {gap:.15rem .5rem;}
+  .lesson-menu > header > div + div {gap:.4rem;}
+  .lesson-menu > header > div + div:has(.lesson-choose) {width:100%;}
+  .lesson-menu .lesson-choose {flex:1 1 7.6rem;}
+  .lesson-menu > header > div + div:has(.lesson-choose) > button:not(.lesson-choose) {
+    flex:1 1 7.3rem;
+    min-width:0;
+    line-height:1.25;
+  }
+}
+@container study (min-width:51rem) {
+  .lesson-layout:not(.lesson-expanded) {gap:clamp(1rem, 2cqi, 2rem);}
+  .lesson-choose {display:none;}
+  :is(.lesson-choices, [data-escale-intro]):not([data-open]) {display:block;}
+}
+@media screen and (max-width:63.99rem) {
+  [data-study] > main:has(.lesson-layout,.fiche-layout) {container: study / inline-size;}
+}
+@container study (width < 32rem) {
+  .lesson-layout {gap:.4rem;}
+  .lesson-menu > header {gap:.18rem;}
+  .lesson-menu > header > div:first-child {gap:.16rem .35rem;}
+  .lesson-menu > header h2 {font-size:1.13rem;}
+  .lesson-preferences > div:last-child {margin:0;}
+  .lesson-preferences {margin-bottom:.27rem;}
+  .lesson-preferences > div:first-child > p {line-height:1.35;}
+  .lesson-page > div > [data-card] {padding:.62rem;}
+  .stop-title > div:first-child {flex-basis:7.55rem;}
+  .stop-title h3 {font-size:1.16rem;}
+  .lesson-menu > header > div + div {width:100%;justify-content:space-between;}
+  .lesson-menu .stop-marks {display:none;}
+  .lesson-menu .lesson-choose {justify-content:space-between;gap:.22rem;}
+  .lesson-menu > header > div + div button {font-size:.81rem;gap:.22rem;padding-inline:.18rem;}
+  .lesson-preferences button {
+    padding-inline:.35rem;
+    font-size:.86rem;
+    line-height:1.28;
+  }
+  .lesson-page > [data-fiche-objective] {padding:.37rem .65rem;}
+  .lesson-page > [data-fiche-objective] p:first-child {text-transform:none;letter-spacing:normal;}
+  #fiche-imprimable > header > div:last-child {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:100%;
+  }
+  #fiche-imprimable > header .kit-action {padding-inline:.25rem;font-size:.86rem;gap:.3rem;}
+}
+@container study (width < 18rem) {
+  .lesson-choose {justify-content:space-between;padding-inline:.45rem;}
+  .stop-marks {display:none;}
+  .lesson-menu > header .kit-action > span:first-child.shrink-0 {display:none;}
+  [data-escale-intro] {font-size:.82rem;}
+  .lesson-menu > header .page-kicker {font-size:.76rem;}
+  .lesson-menu > header > div + div button {font-size:.75rem;line-height:1.2;padding-inline:.1rem;}
+  .lesson-menu > header > div + div .kit-action {max-width:53%;}
+  #fiche-imprimable > header > div:last-child {grid-template-columns:1fr;}
+}
+@container (width < 34rem) {
+  .focus-shell > header [data-read-label] {padding:2px;gap:3px;flex-direction:column;}
+  .focus-shell > header [data-read-label]::after {
+    content:attr(data-read-label);
+    font-size:12px;
+    font-weight:550;
+    letter-spacing:normal;
+    line-height:1.15;
+  }
+}
+@container controls (width < 20rem) {
+  .focus-shell[data-study] [data-barre="bas"] nav[data-compact] button:only-child {
+    flex-direction:row;
+    font-size:.8rem;
+    padding-block:.2rem;
+    gap:.4rem;
+  }
+}
+
+/* Garder la pleine largeur des manipulations et des documents sur tablette. */
+@container study (35rem <= width < 51rem) {
+  .lesson-layout:not(.lesson-expanded,.lesson-practical) {grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr);gap:.8rem;align-items:start;}
+  .lesson-layout:not(.lesson-expanded,.lesson-practical) .lesson-menu {display:flex;flex-direction:column;gap:.4rem;}
+  .lesson-layout:not(.lesson-expanded,.lesson-practical) .lesson-menu > header {display:contents;}
+  .lesson-layout:not(.lesson-expanded,.lesson-practical) .lesson-menu > header > div + div {gap:.4rem;}
+  .lesson-layout:not(.lesson-expanded,.lesson-practical) .lesson-menu > header > div + div button {font-size:.81rem;padding-inline:.15rem;}
+  .lesson-layout:not(.lesson-practical) .lesson-choose {display:none;}
+  .lesson-layout:not(.lesson-practical) :is(.lesson-choices, [data-escale-intro]):not([data-open]) {display:block;}
+  .lesson-layout:not(.lesson-practical) .lesson-forward button {width:100%;padding:.4rem .3rem;gap:.25rem;}
+  .lesson-layout:not(.lesson-practical) .lesson-forward button kbd {display:none;}
+  .lesson-menu .lesson-stops button {padding:.27rem;gap:.32rem;}
+  .lesson-page > div > [data-card] {padding:.7rem;}
+  .stop-title > div:first-child {flex-basis:9rem;}
+  .stop-title h3 {font-size:1.15rem;}
+}
+
+.child-options.map-numbers {max-width:100%;margin-inline-start:auto;border-top:none;}
+.child-options.map-numbers[open] {flex-basis:100%;}
+
+/* Le défi final peut aussi être ouvert hors de la vue d'étude.
+   La largeur disponible pour les deux colonnes dépend du texte agrandi. */
+.role-work {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  column-gap: 1.5rem;
+}
+
+/* Le numéro reste à la même place pendant la relecture. Le conseil complet
+   est toujours lisible dans la carte de la réponse sélectionnée. */
+.review-choices { container: answers / inline-size; }
+.review-choices > button { flex-basis: 44px; }
+/* À 320 px et texte à 125 %, garder cinq cibles de 52 px sur la même ligne. */
+@media (max-width: 340px) {
+  .review-choices { column-gap: 3px; }
+}
+.review-number { display: inline-flex; }
+.review-label { display: none; }
+@container answers (min-width: 43rem) {
+  .review-number { display: none; }
+  .review-label { display: inline; }
+}

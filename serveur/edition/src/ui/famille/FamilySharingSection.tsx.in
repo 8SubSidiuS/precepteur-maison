@@ -1,0 +1,15 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { ButtonLink } from '@/ui/kit';
+import { Section } from '@/ui/parents/blocks';
+import { fetchFamilyMe, type FamilyMe } from './client';
+
+export function FamilySharingSection() {
+  const [me, setMe] = useState<FamilyMe | null>(null);
+  useEffect(() => { let alive = true; void fetchFamilyMe().then(value => { if (alive) setMe(value); }); return () => { alive = false; }; }, []);
+  if (!me?.identity || (!me.adult && !me.canClaim)) return null;
+  return <Section id="adultes" title="Comptes de la famille"
+    lead="Le responsable peut relier un compte à chaque enfant.">
+    <ButtonLink href="/parents/famille" variant="secondary">Gérer les profils et les accès</ButtonLink>
+  </Section>;
+}

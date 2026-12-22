@@ -1,0 +1,274 @@
+/*
+ * Palette d'atelier des illustrations (Tome 13, bible v1) : des RÔLES (ciel, brume, mer, roche, lueur, pelage…) dérivés des
+ * jetons du kit par `color-mix`. Une définition pour le jour (Doux, Jour), une pour la nuit (Soir). Aucune couleur en dur :
+ * changer de thème ou d'accent (`--c-accent`) recolore tout. Les rôles de décor (mer, ciel, roche, soleil, murs) ne dépendent PAS de
+ * l'univers (une vignette de leçon est la même dans les cinq univers) ; seuls `--il-u-1…4` donnent la palette de l'univers.
+ *
+ * Les illustrateurs ne parlent QUE de rôles (`var(--il-brume)`), jamais de jetons bruts mélangés à la main : voir
+ * `palette.ts` (`R`, la liste typée de ces rôles) et `specs/13_illustrations_bible.md`.
+ *
+ * `--il-nuit` vaut 0 le jour et 1 la nuit : il pilote l'opacité de ce qui n'existe que de nuit (étoiles, lueurs, faisceaux).
+ * Les classes `il-j` (jour seul) et `il-n` (nuit seule) montrent ou cachent un groupe ; `il-fin` marque un détail fin
+ * (voir « niveaux de détail » en bas de ce fichier).
+ */
+
+:root,
+.il,
+.il-roles {
+  --il-nuit: 0;
+
+  /* ---- papier, feuille de cahier ---- */
+  --il-papier: color-mix(in oklab, var(--c-raised) 72%, var(--c-bg));
+  --il-feuille: color-mix(in oklab, white 72%, var(--c-raised));
+  --il-feuille-ombre: color-mix(in oklab, black 13%, var(--il-feuille));
+  /* le papier CHAUD des bulles, des cartes postales et des pages de livre : la feuille, un souffle de la lumière de la lampe. Sans ce souffle,
+     la feuille de Soir tourne au gris bleuté sale : un papier de nuit se lit crème, pas gris (inventaire § 9). */
+  --il-papier-chaud: color-mix(in oklab, var(--il-lumiere) 14%, var(--il-feuille));
+  --il-papier-chaud-ombre: color-mix(in oklab, var(--il-lumiere) 10%, var(--il-feuille-ombre));
+  --il-quadrillage: color-mix(in oklab, var(--c-cap) 34%, var(--il-feuille));
+  /* le trait de stylo sur la feuille : foncé de jour comme de nuit */
+  --il-trait: var(--c-accent-deep);
+  --il-trait-vert: color-mix(in oklab, black 8%, var(--c-kelp));
+  --il-stylo: color-mix(in oklab, var(--c-ink) 86%, var(--c-cap));
+  --il-surligneur: color-mix(in oklab, var(--c-wax) 62%, var(--il-feuille));
+
+  /* ---- la palette de l'UNIVERS (Horizon, Traversée, Falaise, Orbite, Circuit) : seulement pour les scènes propres à un univers
+          (relief de Falaise, espace d'Orbite…). Les décors de tous les univers (mer, ciel, roche, soleil) n'en dépendent pas. ---- */
+  --il-u-1: var(--u-1);
+  --il-u-2: var(--u-2);
+  --il-u-3: var(--u-3);
+  --il-u-4: var(--u-4);
+
+  /* ---- ciel, brume, lointain ---- */
+  --il-ciel-haut: color-mix(in oklab, var(--c-sea) 74%, var(--c-cap));
+  --il-ciel-zenith: color-mix(in oklab, var(--c-cap) 15%, var(--il-ciel-haut));
+  --il-ciel-bas: color-mix(in oklab, var(--c-wax) 30%, var(--c-bg));
+  --il-horizon: color-mix(in oklab, var(--c-wax) 22%, var(--il-ciel-bas));
+  --il-brume: color-mix(in oklab, var(--c-bg) 58%, var(--c-sea));
+  --il-loin: color-mix(in oklab, var(--c-cap) 26%, var(--il-brume));
+  --il-cote: color-mix(in oklab, var(--c-cap) 44%, var(--il-brume));
+  --il-nuage: color-mix(in oklab, white 70%, var(--c-raised));
+  --il-nuage-ombre: color-mix(in oklab, color-mix(in oklab, var(--c-cap) 40%, var(--c-lilac)) 24%, var(--il-ciel-bas));
+
+  /* ---- mer : de l'horizon (1) au premier plan (4) ---- */
+  --il-mer-1: color-mix(in oklab, var(--c-cap) 30%, var(--c-sea));
+  --il-mer-2: color-mix(in oklab, var(--c-cap) 52%, var(--c-sea));
+  --il-mer-3: color-mix(in oklab, color-mix(in oklab, var(--c-cap) 78%, var(--c-kelp)) 86%, var(--c-sea));
+  --il-mer-4: color-mix(in oklab, black 38%, var(--il-mer-3));
+  --il-ecume: color-mix(in oklab, white 78%, var(--il-brume));
+
+  /* ---- lumière ---- */
+  --il-lumiere: var(--c-wax);
+  --il-lueur: color-mix(in oklab, white 48%, var(--c-wax));
+
+  /* ---- murs blancs (phare, temple, maisons) et rouges ---- */
+  --il-mur: color-mix(in oklab, white 52%, var(--c-raised));
+  --il-mur-mi: color-mix(in oklab, var(--c-bg) 80%, var(--c-sea));
+  --il-mur-ombre: color-mix(in oklab, color-mix(in oklab, var(--c-cap) 62%, var(--c-lilac)) 36%, var(--c-bg));
+  --il-rouge: color-mix(in oklab, var(--c-buoy) 88%, var(--c-wax));
+  --il-rouge-clair: color-mix(in oklab, var(--c-wax) 22%, var(--il-rouge));
+  --il-rouge-ombre: color-mix(in oklab, black 30%, var(--il-rouge));
+
+  /* ---- roche, métal, encre ---- */
+  --il-roche: color-mix(in oklab, var(--c-ink-soft) 66%, var(--c-buoy));
+  --il-roche-clair: color-mix(in oklab, var(--c-wax) 24%, color-mix(in oklab, var(--il-roche) 64%, var(--c-bg)));
+  --il-roche-ombre: color-mix(in oklab, black 38%, var(--il-roche));
+  --il-metal: color-mix(in oklab, black 34%, var(--c-cap));
+  --il-encre: color-mix(in oklab, var(--c-ink) 86%, var(--c-cap));
+
+  /* ---- végétation et terre (Horizon, Falaise, olivaies) ---- */
+  --il-vert: color-mix(in oklab, var(--c-kelp) 70%, var(--il-cote));
+  --il-vert-ombre: color-mix(in oklab, black 26%, var(--il-vert));
+  --il-terre: color-mix(in oklab, var(--c-wax) 40%, color-mix(in oklab, var(--il-roche) 40%, var(--c-bg)));
+
+  /* la matière d'une vignette (jaune de l'Histoire-Géo, vert des SVT…) : `--il-mat` est posé sur le `<svg>` du dessin
+     (`style={{ '--il-mat': subject.color }}`) ; la pierre et ses nuances en dérivent (calculées sur l'élément qui porte `--il-mat`) */
+  --il-mat: var(--c-wax);
+  --il-pierre: color-mix(in oklab, var(--il-mat) 42%, color-mix(in oklab, var(--il-roche) 26%, var(--c-bg)));
+  --il-pierre-clair: color-mix(in oklab, white 30%, var(--il-pierre));
+  --il-pierre-ombre: color-mix(in oklab, var(--il-roche-ombre) 34%, var(--il-pierre));
+
+  /* ---- l'accent de l'enfant : ce qui est à lui ou en mouvement (route faite, pion, anneau, fanion, écharpe, crayon) ---- */
+  --il-acc: var(--c-accent);
+  --il-acc-clair: color-mix(in oklab, white 34%, var(--c-accent));
+  --il-acc-ombre: var(--c-accent-deep);
+  /* le liseré clair qui cerne l'accent sur la mer, pour que les cinq accents se lisent partout */
+  --il-lisere: var(--il-ecume);
+
+  /* ---- objets de bureau (outils) ---- */
+  --il-bois: color-mix(in oklab, white 40%, var(--c-wax));
+  --il-gomme: color-mix(in oklab, white 34%, color-mix(in oklab, var(--c-buoy) 62%, var(--c-wax)));
+  --il-metal-clair: color-mix(in oklab, white 52%, color-mix(in oklab, var(--c-cap) 18%, var(--c-ink-faint)));
+  /* le vert d'un cahier et le bleu d'une équerre : les jetons de teinte du site, déjà réglés pour chaque thème (profond le jour, clair la nuit).
+     Les rôles de scène (`vert`, `mer-*`) deviennent une NUIT EN MER, trop sombre pour un objet posé sur une carte sombre. */
+  --il-objet-vert: var(--c-kelp);
+  --il-objet-bleu: var(--c-cap);
+
+  /* ---- les encres d'un tampon du carnet (registre C) : une teinte du site par encre ; l'orange est dérivé de la bouée et du jaune (jamais le rouge d'alerte) ---- */
+  --il-encre-kelp: var(--c-kelp);
+  --il-encre-cap: var(--c-cap);
+  --il-encre-lilac: var(--c-lilac);
+  --il-encre-buoy: color-mix(in oklab, var(--c-buoy) 55%, var(--c-wax));
+  --il-encre-wax: var(--c-wax);
+  /* le jaune est trop clair pour un texte (1,5 : 1 sur le papier clair) : l'arc passe à l'ambre des textes */
+  --il-encre-wax-texte: var(--c-hint);
+
+  /* ---- Cap : pelage NATUREL de loutre (brun doré), plus jamais la couleur choisie par l'enfant ---- */
+  --il-pelage-base: color-mix(in oklab, var(--c-buoy) 38%, var(--c-wax));
+  --il-pelage: color-mix(in oklab, black 8%, var(--il-pelage-base));
+  --il-pelage-clair: color-mix(in oklab, white 32%, var(--il-pelage));
+  --il-pelage-ombre: color-mix(in oklab, black 24%, color-mix(in oklab, var(--c-buoy) 28%, var(--il-pelage)));
+  --il-pelage-creux: color-mix(in oklab, black 50%, color-mix(in oklab, var(--c-buoy) 30%, var(--il-pelage)));
+  --il-pelage-visage: color-mix(in oklab, white 58%, var(--il-pelage-base));
+  --il-pelage-museau: color-mix(in oklab, white 84%, var(--il-pelage-base));
+  --il-cap-encre: color-mix(in oklab, black 80%, var(--c-cap));
+  --il-galet: color-mix(in oklab, white 46%, color-mix(in oklab, var(--c-cap) 26%, black));
+  --il-galet-clair: color-mix(in oklab, white 40%, var(--il-galet));
+  --il-galet-ombre: color-mix(in oklab, black 34%, var(--il-galet));
+  --il-langue: color-mix(in oklab, var(--c-buoy) 58%, white);
+  --il-vibrisse: color-mix(in oklab, var(--c-ink) 62%, transparent);
+  --il-sol-ombre: color-mix(in oklab, black 22%, transparent);
+
+  /* ---- le bord sombre d'une carte (l'ombre intérieure d'un papier qui a vécu) : l'ombre du thème, qui change toute seule avec lui ---- */
+  --il-ombre-bord: var(--c-shadow);
+}
+
+/* La nuit en mer : lune, phares allumés, valeurs profondes. Jamais de soleil (classe `il-j`). */
+:root[data-theme="soir"],
+[data-theme="soir"] .il,
+[data-theme="soir"] .il-roles {
+  --il-nuit: 1;
+  --il-papier: color-mix(in oklab, var(--c-surface) 82%, var(--c-bg));
+  --il-feuille: color-mix(in oklab, var(--c-ink) 80%, var(--c-surface));
+  --il-trait: color-mix(in oklab, black 44%, var(--c-accent));
+  --il-trait-vert: color-mix(in oklab, black 42%, var(--c-kelp));
+  --il-stylo: color-mix(in oklab, black 62%, var(--c-cap));
+
+  --il-ciel-haut: color-mix(in oklab, black 34%, var(--c-bg));
+  --il-ciel-zenith: var(--il-ciel-haut);
+  --il-ciel-bas: color-mix(in oklab, var(--c-cap) 26%, var(--c-sea));
+  --il-horizon: color-mix(in oklab, var(--c-cap) 30%, var(--c-sea));
+  --il-brume: color-mix(in oklab, var(--c-cap) 17%, var(--c-sea));
+  --il-loin: color-mix(in oklab, black 22%, color-mix(in oklab, var(--c-cap) 12%, var(--c-sea)));
+  --il-cote: color-mix(in oklab, black 38%, var(--c-sea));
+  --il-nuage: color-mix(in oklab, var(--c-cap) 24%, var(--c-sea));
+  --il-nuage-ombre: color-mix(in oklab, black 30%, var(--c-sea));
+
+  --il-mer-1: color-mix(in oklab, var(--c-cap) 24%, var(--c-sea));
+  --il-mer-2: color-mix(in oklab, black 14%, var(--c-sea));
+  --il-mer-3: color-mix(in oklab, black 38%, var(--c-sea));
+  --il-mer-4: color-mix(in oklab, black 62%, var(--c-sea));
+  --il-ecume: color-mix(in oklab, var(--c-cap) 52%, white);
+
+  --il-lueur: color-mix(in oklab, white 40%, var(--c-wax));
+
+  --il-mur: color-mix(in oklab, var(--c-ink) 74%, var(--c-cap));
+  --il-mur-mi: color-mix(in oklab, var(--c-ink) 40%, var(--c-cap));
+  --il-mur-ombre: color-mix(in oklab, var(--c-sea) 66%, var(--c-cap));
+  --il-rouge: color-mix(in oklab, var(--c-bg) 14%, color-mix(in oklab, var(--c-buoy) 88%, var(--c-wax)));
+  --il-rouge-clair: color-mix(in oklab, var(--c-wax) 18%, var(--il-rouge));
+  --il-rouge-ombre: color-mix(in oklab, black 46%, var(--il-rouge));
+
+  --il-roche: color-mix(in oklab, var(--c-ink-soft) 30%, var(--c-sea));
+  --il-roche-clair: color-mix(in oklab, var(--c-cap) 40%, var(--il-roche));
+  --il-roche-ombre: color-mix(in oklab, black 55%, var(--c-sea));
+  --il-metal: color-mix(in oklab, black 42%, var(--c-sea));
+  --il-encre: var(--c-ink);
+
+  --il-vert: color-mix(in oklab, var(--c-kelp) 40%, var(--il-cote));
+  --il-terre: color-mix(in oklab, var(--c-wax) 18%, color-mix(in oklab, var(--c-cap) 24%, var(--c-sea)));
+  --il-pierre: color-mix(in oklab, var(--il-mat) 12%, color-mix(in oklab, var(--c-cap) 26%, var(--c-sea)));
+  --il-pierre-clair: color-mix(in oklab, var(--c-cap) 24%, var(--il-pierre));
+  --il-pierre-ombre: color-mix(in oklab, black 38%, var(--il-pierre));
+
+  --il-acc-clair: color-mix(in oklab, white 20%, var(--c-accent));
+  --il-acc-ombre: color-mix(in oklab, black 34%, var(--c-accent));
+
+  --il-bois: color-mix(in oklab, var(--c-wax) 80%, var(--c-surface));
+  --il-gomme: color-mix(in oklab, var(--c-buoy) 70%, var(--c-surface));
+  --il-metal-clair: color-mix(in oklab, var(--c-ink) 60%, var(--c-cap));
+  --il-surligneur: color-mix(in oklab, var(--c-wax) 70%, var(--il-feuille));
+  /* un papier de nuit CRÈME : la cire (jaune) mêlée à l'encre claire du thème, jamais le gris bleuté de la feuille */
+  --il-papier-chaud: color-mix(in oklab, var(--c-wax) 22%, var(--c-ink));
+  --il-papier-chaud-ombre: color-mix(in oklab, black 13%, var(--il-papier-chaud));
+
+  /* le pelage reste celui de la loutre ; un cran plus profond pour le fond sombre */
+  --il-pelage: color-mix(in oklab, black 14%, var(--il-pelage-base));
+  --il-sol-ombre: color-mix(in oklab, black 40%, transparent);
+}
+
+[data-theme="soir"] .lecon-planche-unique {
+  filter: brightness(.88);
+}
+
+/* Jour seul / nuit seule : un seul dessin pour les deux, jamais de soleil la nuit. */
+.il-n {
+  display: none;
+}
+[data-theme="soir"] .il-n {
+  display: inline;
+}
+[data-theme="soir"] .il-j {
+  display: none;
+}
+
+/*
+ * Niveaux de détail (bible § 5) : `data-detail` sur le `<svg>` (`complet` ≥ 90 px, `reduit` 54-90 px, `silhouette` ≤ 44 px).
+ * `il-fin` : détails fins (étoiles, crêtes, moustaches, poils, pores) masqués dès `reduit` et au palier 6-8 ans.
+ * `il-fin2` : détails moyens (hachures, plis) masqués en `silhouette`.
+ */
+.il[data-detail="reduit"] .il-fin,
+.il[data-detail="silhouette"] .il-fin,
+.il[data-detail="silhouette"] .il-fin2,
+[data-age="explorateur"] .il:not(.il-cap) .il-fin {
+  display: none;
+}
+
+.permis-baie {
+  background-image: url('/illustrations/gouache-v1/permis-baie-jour.webp');
+  background-size: cover;
+  background-position: left top;
+}
+[data-theme="soir"] .permis-baie {
+  background-image: url('/illustrations/gouache-v1/permis-baie-nuit.webp');
+}
+
+/* Planches imprimées, paysages et clavier du Dojo. L'encre reste sombre sur les touches ivoire dans les trois thèmes. */
+:root {
+  --dojo-encre-touche: color-mix(in srgb, black 87%, var(--c-cap));
+}
+.dojo-planche { background-image: var(--jour); }
+[data-theme="soir"] .dojo-planche { background-image: var(--soir); }
+.dojo-case-recits .dojo-planche { transition: filter 260ms ease-out; }
+.dojo-case-recits[data-action-trouvee="false"] .dojo-planche { filter: saturate(.34) contrast(.83); }
+[data-motion="reduced"] .dojo-case-recits .dojo-planche { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .dojo-case-recits .dojo-planche { transition: none; }
+}
+.dojo-feuille-vague {
+  background-color: var(--il-papier-chaud);
+  background-image: linear-gradient(color-mix(in srgb, wheat 84%, transparent), color-mix(in srgb, wheat 74%, transparent)), url('/illustrations/gouache-v1/papier.webp');
+  background-size: cover;
+  border-color: color-mix(in srgb, sienna 60%, wheat);
+  color: var(--dojo-encre-touche);
+}
+
+.dojo-carnet-citations {
+  line-height: 1.65;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 calc(1.65em - 1px), var(--c-line) calc(1.65em - 1px) 1.65em);
+  background-position: 0 .65rem;
+}
+.dojo-fiche-nommee[data-rangee="true"] {
+  border-color: var(--c-kelp);
+  box-shadow: inset .35rem 0 var(--c-kelp);
+}
+
+/* La passerelle garde ses proportions. Seul le plancher s’allonge si les voitures occupent une troisième rangée. */
+.dojo-coque {
+  background-image: none;
+  border-image: var(--jour) 30% 8% 8% fill / 20cqw 8% 5.33cqw / 0 stretch;
+}
+[data-theme="soir"] .dojo-coque {
+  background-image: none;
+  border-image-source: var(--soir);
+}

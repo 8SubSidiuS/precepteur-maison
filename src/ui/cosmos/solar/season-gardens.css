@@ -1,0 +1,173 @@
+.season-stage {
+  display:grid;
+  min-width:0;
+  gap:.6rem;
+}
+/* The page already accounts for the sticky header in scroll-padding-top. */
+.season-stage, .season-story .first-look-pair {scroll-margin-top:8px}
+.season-tools, .season-tools > div, .season-stops, .season-moves, .shadow-heading, .shadow-actions {
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  flex-wrap:wrap;
+}
+.season-tools h3 {margin-inline-end:auto; font-variant-numeric:tabular-nums}
+.season-tools > div {gap:.22rem}
+.season-tools button, .season-stops button {font-size:.9rem; font-weight:650}
+.season-tools .shadow-open, .shadow-actions button:first-child {
+  background:#ffd184;
+  border-color:#ffd184;
+  color:#112139;
+  font-weight:700;
+}
+.season-story .season-views {background:#0b192c;padding:.75rem;align-items:center;gap:1rem}
+.season-story .season-views .first-look-pair figure {min-width:0}
+.season-story .first-look-pair p {text-align:center;font-size:1rem}
+.season-story .first-look-pair figcaption {color:#b6edeb}
+.season-story .season-views > figure > figcaption {color:#d5e0ec; text-align:center}
+.season-story .season-day-strip {border-radius:.5rem}
+.season-story .season-key {font-size:.9rem;color:#dbe7f2;line-height:1.35}
+.season-stops {gap:.3rem}
+.season-stops button {flex:1 1 4.8rem}
+.season-moves {justify-content:space-between}
+.season-moves .sky-playback {flex:1 1 24rem;min-width:0}
+@media(min-width:950px) {
+  .season-story .season-views {grid-template-columns:minmax(0,.52fr) minmax(0,1fr)}
+  .season-story .season-orbit { max-height:13rem }
+}
+@media(max-width:949px) {
+  .season-story .season-views {display:contents}
+  .season-story .season-views > figure {order:4;justify-items:center;gap:.22rem}
+  .season-story .season-views > figure svg {max-width:20rem;max-height:10rem}
+  .season-key {order:3}
+  .season-story .season-views .first-look-pair {gap:.5rem}
+}
+@media(max-width:640px) {
+  .season-story .season-tools {display:grid;grid-template-columns:1fr auto;gap:.32rem}
+  .season-tools h3 {grid-column:1/-1}
+  .season-story .season-tools button, .season-story .season-stops button {
+    font-size:clamp(14px,3.8vw,16px);
+    line-height:1.15;
+    padding:.3rem .28rem;
+  }
+  .season-story .season-stops {display:grid;grid-template-columns:repeat(6, minmax(0,1fr));gap:.22rem}
+  .season-story .season-stops button {grid-column:span 2;width:100%}
+  .season-story .season-stops button:nth-last-child(-n+2) {grid-column:span 3}
+  .season-story .first-look-pair figcaption, .season-story .first-look-pair p {font-size:clamp(14px,4.4vw,16px);margin:0}
+  .season-story .season-day-strip {height:.64rem;margin:.12rem 0}
+  .season-story .season-views .first-look-pair figure {gap:.2rem}
+  .season-story .season-key {font-size:.84rem}
+}
+@media(max-width:365px) {
+  .season-story .shadow-open span {display:none}
+  .season-story .season-tools button {flex:1}
+  .season-story .season-tools .shadow-open {min-width:60px}
+  .season-story .season-stops button {font-size:13px;padding:.18rem .05rem}
+  .season-story .season-stops {grid-template-columns:repeat(12,minmax(0,1fr))}
+  .season-story .season-stops button:first-child {grid-column:span 5}
+  .season-story .season-stops button:nth-child(2) {grid-column:span 4}
+  .season-story .season-stops button:nth-child(3) {grid-column:span 3}
+  .season-story .season-stops button:nth-last-child(-n+2) {grid-column:span 6}
+  .season-story .season-views .first-look-pair svg {max-height:max(106px,16dvh)}
+  .season-story .season-stage {gap:.32rem}
+}
+@media(min-width:641px) and (max-height:540px) {
+  .season-story .first-look-pair figcaption, .season-story .first-look-pair p {font-size:15px;margin-bottom:0}
+  .season-story .season-day-strip {height:.6rem;margin:.2rem}
+  .season-story .season-views .first-look-pair svg {max-height:37dvh}
+  .season-story .season-stops button {font-size:14px;padding:.2rem;flex:1}
+  .season-stage {gap:.35rem}
+}
+
+/* In the guided comparison the question concerns hours, not centimetres. */
+.discovery-snapshots .garden-measure {display:none}
+@media(max-width:380px) {
+  .discovery-compare:has(.season-views) :is(h3,button,.first-look-graphic > figcaption) {font-size:16px}
+  .discovery-compare:has(.season-views) header {padding-block:.35rem}
+  .discovery-compare:has(.season-views) .discovery-switch {margin-bottom:.4rem}
+  .discovery-snapshots .first-look-graphic:has(.season-views) {padding:.4rem}
+  .discovery-snapshots .season-views .first-look-pair :is(figcaption,p) {font-size:14px}
+}
+dialog.shadow-dialog {
+  color:#f4f6fb;
+  background:#081a2e;
+  border:1px solid #7693aa;
+  border-radius:1rem;
+  padding:clamp(.65rem,2vw,1.3rem);
+  margin:auto;
+  width:min(46rem,96vw);
+  max-width:none;
+  max-height:96dvh;
+  overscroll-behavior:contain;
+  line-height:1.38;
+}
+.shadow-dialog::backdrop {background:#020a17c9}
+.shadow-heading {justify-content:space-between;flex-wrap:nowrap}
+.shadow-heading button {display:grid;place-items:center;min-width:44px;padding:.2rem}
+.shadow-dialog h4 {font-size:1.05rem;color:#96e6dd;font-weight:700;margin:.3rem 0}
+.shadow-puzzle {margin:.7rem auto;width:min(100%,93dvh)}
+.shadow-puzzle svg {display:block;width:100%;height:auto;border-radius:.75rem}
+.shadow-puzzle [role=group] {height:46px;position:relative;margin-top:3px}
+.shadow-puzzle button {
+  position:absolute;
+  min-width:44px;
+  min-height:44px;
+  border-radius:50%;
+  font-size:1.15rem;
+  font-weight:700;
+  padding:.2rem;
+  transform:translateX(-50%);
+}
+/* A and B are 12% of the scene apart. Keep both touch targets distinct. */
+.shadow-puzzle button:first-child {margin-left:min(0px,5.9% - 24px)}
+.shadow-puzzle button:nth-child(2) {margin-left:max(0px,24px - 5.9%)}
+.shadow-puzzle button[aria-disabled=true] {cursor:default}
+.shadow-puzzle button[data-solution=true] {
+  background:#ffdf8a;
+  border-color:#ffdf8a;
+  color:#0a1a31;
+  box-shadow:0 0 0 3px #ffdf8a42;
+}
+.shadow-note {
+  padding:.65rem .8rem;
+  min-height:4.15em;
+  border-radius:.55rem;
+  background:#142c40;
+}
+.shadow-note strong {color:#ffe49d}
+.shadow-actions {margin-top:.65rem;justify-content:center}
+.shadow-actions button { min-width:min(10rem,100%) }
+@media(prefers-reduced-motion:no-preference) {
+  .shadow-puzzle:not([data-pace=steps]) .noon-result {animation:noon-light .45s ease-out both}
+  .shadow-puzzle[data-pace=slow] .noon-result {animation-duration:.9s}
+}
+@keyframes noon-light {from{opacity:0}to{opacity:1}}
+@media(max-width:640px) {
+  .shadow-dialog .shadow-heading h3 {font-size:clamp(20px,6.1vw,25px)}
+  .shadow-dialog, .shadow-dialog h4 {font-size:clamp(16px,4.5vw,19px)}
+  .shadow-dialog .shadow-actions button {font-size:clamp(16px,4.5vw,19px);flex:1;min-width:0;padding:.28rem}
+  .shadow-puzzle {margin:.5rem auto}
+  .shadow-note {min-height:6.8em;padding:.5rem}
+}
+@media(min-width:641px) and (max-height:820px) {
+  dialog.shadow-dialog {padding:.6rem 1rem;font-size:18px}
+  .shadow-puzzle {margin:.4rem auto;width:min(100%,85dvh)}
+  .shadow-dialog h4 {font-size:19px}
+}
+@media(min-width:641px) and (max-height:650px) {
+  dialog.shadow-dialog[open] {
+    display:grid;
+    grid-template-columns:1.35fr 1fr;
+    column-gap:.7rem;
+    align-items:center;
+    padding:.4rem .65rem;
+    font-size:16px;
+  }
+  .shadow-heading {grid-column:1/-1}
+  .shadow-heading h3 {font-size:22px}
+  .shadow-puzzle {grid-column:1;grid-row:2/6;align-self:start;margin:.32rem auto}
+  .shadow-dialog h4 {font-size:16px;margin:.2rem 0}
+  .shadow-dialog .shadow-note {padding:.35rem;min-height:6.3em}
+  .shadow-actions {margin-top:.2rem;flex-wrap:nowrap}
+  .shadow-actions button {flex:1;min-width:0;font-size:15px;padding:.14rem}
+}

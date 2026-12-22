@@ -1,0 +1,135 @@
+/* Guided observations: the pair and its question share the same column. */
+.guided-sky-pair {
+  display:flex;
+  align-items:center;
+  gap:.35rem 1rem;
+  flex-wrap:wrap;
+  min-width:0;
+}
+.guided-sky-frames {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.55rem;
+  width:100%;
+}
+.guided-heights {width:100%;text-align:center}
+.guided-heights figcaption {padding:.4rem;font-size:.84rem;line-height:1.3}
+.guided-heights svg {display:block;width:100%;max-height:9rem}
+.guided-sky-frames figure, .guided-closeup, .guided-heights {
+  margin:0;
+  color:#f3f6fa;
+  background:#102036;
+  border-radius:.85rem;
+  overflow:hidden;
+}
+.guided-sky-frames figure {
+  display:grid;
+  grid-template-rows:subgrid;
+  grid-row:span 3;
+  text-align:center;
+}
+.guided-sky-frames figcaption,.guided-sky-reading {
+  display:grid;
+  align-content:center;
+  padding:.55rem .25rem;
+  line-height:1.32;
+}
+.guided-sky-frames time, .guided-closeup time, .guided-sky-reading span {
+  color:#d5e0eb;
+  font-size:.8rem;
+  font-variant-numeric:tabular-nums;
+}
+.guided-disc {display:block;width:100%;height:auto;background:#040812}
+.guided-sky-reading {font-size:.92rem;font-weight:650;color:#ffdf9a}
+.guided-sky-reading span {font-weight:500;margin-top:.18rem}
+.guided-zoom-frame {text-align:center;align-self:start}
+.guided-zoom-frame .guided-disc {max-height:60dvh;border-radius:.65rem}
+.guided-zoom-frame p {padding-top:.45rem;color:#ffe1ab}
+.guided-sky-measures {font-size:.85rem;max-width:100%;overflow-wrap:anywhere}
+.guided-sky-measures summary {display:flex;align-items:center;min-height:44px;cursor:pointer;text-decoration:underline}
+.guided-sky-measures[open] {flex-basis:100%}
+.guided-sky-pair .discovery-compare-trigger {font-size:.9rem;line-height:1.35}
+.guided-closeup {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+}
+.guided-closeup figcaption {display:grid;gap:.45rem;padding:.7rem;font-size:.88rem;line-height:1.4}
+.guided-closeup strong {font-size:1.05rem;color:#ffdf9a}
+.guided-reveal {margin-bottom:.55rem}
+.guided-note summary {display:flex;align-items:center;min-height:44px;text-decoration:underline}
+.guided-response, [data-guided-stage] > *, .guided-instruments > * {min-width:0}
+.guided-response [data-testid="guided-lab-panel"] {min-width:0;overflow-wrap:break-word}
+.guided-response .discovery-compare header button {flex:none;white-space:nowrap}
+.guided-response [data-testid="guided-lab-panel"] :is(button,input) {
+  min-width:0;max-width:100%;white-space:normal;
+}
+.guided-response [data-testid="lab2-lunar-eclipse-replay"] > div:first-of-type > * {max-width:100%;white-space:normal}
+.guided-response [data-testid="lab2-lunar-eclipse-replay"] [role=group],
+.guided-response [aria-label="Phases principales de la lunaison"] {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));
+}
+.guided-response button[data-testid^="lab-eclipse-contact-"] {
+  padding-inline:.35rem;font-size:.82rem;line-height:1.25;
+}
+.guided-response button[data-testid^="lab-eclipse-contact-"] time {display:block;margin-top:.18rem;color:var(--c-ink-soft);font-variant-numeric:tabular-nums}
+.guided-response button[data-testid="lab-eclipse-contact-MAX"] {background:var(--c-accent-soft);border-color:var(--c-accent)}
+.guided-response [aria-label="Phases principales de la lunaison"] button > span {display:flex;gap:.4rem;align-items:center}
+.guided-response [aria-label="Phases principales de la lunaison"] button {justify-content:start;padding:.4rem;font-size:.83rem;text-align:left;line-height:1.25}
+.guided-instruments [data-testid="cosmos-hud"] {order:1}
+.guided-instruments [data-testid="cosmos-viewport"] > :is([data-testid="cosmos-2d-shadow-cones"],[data-testid="cosmos-2d-orbital"]) {order:-1}
+.guided-instruments [data-testid="cosmos-2d-shadow-cones"] > svg, .guided-instruments [data-testid="cosmos-2d-orbital"] > svg {max-height:19rem}
+@media (max-width:1023px) {
+  [data-guided-stage=study] .guided-response {grid-row:2}
+  [data-guided-stage=predict] .guided-instruments {display:contents}
+  [data-guided-stage=predict] .guided-instruments [data-testid="cosmos-hud"] {order:2}
+  [data-guided-stage] [data-testid="guided-lab-prompt"] > div:first-child {gap:.25rem}
+  [data-guided-stage] [data-testid="guided-lab-prompt"] > div:first-child details summary {font-size:.8rem}
+  [data-guided-stage] .guided-instruments [data-testid="cosmos-2d-orbital"] > div:first-child > span + span {display:none}
+}
+@media (max-width:32rem) {
+  .guided-response [data-testid="guided-lab-panel"] {padding:.6rem;gap:.55rem}
+  .guided-response [data-testid="lab2-lunar-eclipse-replay"] {padding:.5rem}
+  .guided-response [data-testid="lab2-lunar-eclipse-replay"] [role=group],
+  .guided-response [aria-label="Phases principales de la lunaison"] {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .guided-response [data-testid="lab2-lunar-eclipse-replay"] > div > span {max-width:100%;white-space:normal}
+  .guided-response [aria-label="Phases principales de la lunaison"] button > span {gap:.22rem}
+  .guided-response [aria-label="Phases principales de la lunaison"] button {padding:.2rem;gap:.15rem;font-size:.8rem}
+  .guided-instruments :is(button,summary) {max-width:100%;white-space:normal}
+  .guided-closeup {grid-template-columns:1fr}
+  .guided-closeup .guided-disc {max-height:10.5rem}
+  .guided-closeup figcaption {text-align:center;gap:.15rem;padding:.55rem}
+  .guided-sky-pair {gap:.4rem}
+  .guided-sky-frames {gap:.4rem}
+  .guided-sky-reading {font-size:.86rem}
+  .guided-sky-frames time, .guided-sky-reading span {font-size:.78rem}
+  .guided-sky-pair .discovery-compare-trigger {width:100%}
+  [data-guided-stage] [aria-label="Étapes de l’atelier"] {display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+  [data-guided-stage] [aria-label="Étapes de l’atelier"] button {justify-content:center;line-height:1.2;padding:.25rem;font-size:.76rem}
+}
+.guided-map-toggle {
+  display:flex;
+  align-items:center;
+  gap:.45rem;
+  padding:.55rem .85rem;
+  min-height:44px;
+  align-self:start;
+  font-size:.9rem;
+  font-weight:650;
+  color:var(--c-accent);
+  background:var(--c-surface);
+  border:1px solid currentColor;
+  border-radius:.75rem;
+  text-align:left;
+}
+.guided-map-toggle svg {flex:none}
+.guided-orbit {
+  overflow:hidden;
+  border-radius:1rem;
+  background:#0c1c2f;
+  color:#f3f6fa;
+}
+.guided-orbit figcaption {padding:.6rem 1rem;font-weight:650}
+.guided-orbit svg {width:100%;display:block}
+.guided-orbit svg text {font-size:15px;font-weight:650;paint-order:stroke;stroke:#040d1a;stroke-width:3px}
+.guided-orbit p {padding:.65rem 1rem;line-height:1.4;font-size:.88rem;color:#deefff}

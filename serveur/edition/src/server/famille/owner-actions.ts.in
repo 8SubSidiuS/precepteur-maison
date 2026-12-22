@@ -1,0 +1,141 @@
+import { approveRecovered, prepareHomework, readCatalogue } from './homework';
+import { childrenWithAccounts, linkChild, unlinkChild } from './child-accounts';
+import { randomUUID } from 'node:crypto';
+import { z } from 'zod';
+import { getAdultRegistry, cleanAdultName } from './adults';
+import { readPorteIdentity } from './porte-assertion';
+import { familyAccount, familyAccountById, sharingTransaction,
+  INVITATION_LIFETIME_MS, MAX_DAILY_INVITATIONS } from './sharing';
+
+import { readSyncConfig } from '@/server/sync/config';
+import { getFamilyRegistry } from '@/server/sync/family';
+import { getDeviceRegistry } from '@/server/sync/devices';
+import { publishDeviceChanged } from '@/server/sync/bus';
+import { familyChildren } from '@/server/agent/service';
+import { AgentError } from '@/server/agent/storage';
+import { jsonNoStore } from '@/server/sync/http';
+import { revokeParentAccountAuthority } from '@/server/agent/auth';
+
+const cleanName = (value: unknown) => { const n = cleanAdultName(value); return n && !/\p{Cf}/u.test(n) ? n : null; };
+export const publicInvitation = ({ accountId: _a, emailHash: _h, requestId: _r, ...invite }: import('./sharing').FamilyInvitation) => invite;
+
+/** Called only after the existing passkey/context admin admission, under the family lifecycle lock. */
+export async function familyOwnerAction(request: Request, body: Record<string, unknown>) {
+  const config = readSyncConfig(), identity = readPorteIdentity(request);
+  if (!config.enabled || !config.code || !identity) throw new AgentError('Reconnectez-vous au site pour gérer les invitations.', 401);
+  const registry = getAdultRegistry(config.dataDir, config.code);
+  const account = await familyAccount(request);
+  if (request.method === 'POST' && body.action === 'claim') {
+    const name = cleanName(body.name);
+    if (!name) throw new AgentError('Indiquez votre prénom, sur une seule ligne (40 caractères au plus).');
+    const result = await registry.claimResponsible(identity.accountId, name);
+    if (!result.ok && result.reason === 'not-designated') throw new AgentError('Ce compte n’a pas été choisi pour être responsable de la famille. Connectez-vous avec le compte prévu.', 403);
+    if (!result.ok) throw new AgentError('Cette famille a déjà un responsable.', 409);
+    // A single unnamed recipient keeps its existing default key and every lesson/progress binding.
+    const children = await familyChildren();
+    const childName = cleanName(body.defaultChildName);
+    if (childName && children.length === 1 && children[0].key === 'default' && 'placeholder' in children[0])
+      await getFamilyRegistry(config.dataDir).add(childName, { adoptDefault: true });
+    return jsonNoStore({ ok: true });
+  }
+  if (account?.kind !== 'responsible' && account?.kind !== 'parent') {
+    if (request.method === 'GET' && account?.kind === 'unclaimed') return jsonNoStore({ needsClaim: true, children: await familyChildren() });
+    throw new AgentError('Seul le responsable de la famille peut gérer les invitations.', 403);
+  }
+  const query = new URL(request.url).searchParams;
+  if ((request.method === 'GET' && query.has('cartable')) || (request.method === 'POST' && (body.action === 'approve' || body.action === 'prepare'))) {
+    const child = String(body.child ?? query.get('child') ?? '');
+    if (!(await familyChildren()).some(c => c.key === child) || account.kind === 'parent' && !account.childKeys.includes(child)) throw new AgentError('Ce profil d’enfant n’est plus dans la famille.', 404);
+    if (request.method === 'GET') return jsonNoStore(await readCatalogue(child, account.kind, true, query.get('id')));
+    if (body.action === 'prepare') { await prepareHomework(child, body); return jsonNoStore({ ok: true }); }
+    await approveRecovered(child, z.string().max(150).parse(body.id), account.name);
+    return jsonNoStore({ ok: true });
+  }
+  if (request.method === 'GET') return jsonNoStore(await sharingTransaction(data => ({
+    needsClaim: false, name: account.name, canInvite: account.kind === 'responsible', children: [] as Awaited<ReturnType<typeof familyChildren>>,
+    invitations: account.kind === 'responsible' ? data.invitations.map(publicInvitation) : [], grants: data.grants.map(({ accountId: _a, ...g }) => g),
+    gateReady: !!process.env.PRECEPTEUR_SECOND_PARENT_ID, mailReady: false,
+  }), false).then(async data => ({ ...data, children: await familyChildren(), linkedChildren: await childrenWithAccounts() })));
+
+  if (request.method !== 'POST') throw new AgentError('Méthode refusée.', 405);
+  if (body.action === 'addChild') {
+    const name = cleanName(body.name);
+    if (!name) throw new AgentError('Indiquez le prénom de l’enfant.');
+    const children = await familyChildren();
+    const result = await getFamilyRegistry(config.dataDir).add(name, { adoptDefault: children.length === 1 && 'placeholder' in children[0] });
+    if ('full' in result) throw new AgentError('La famille a atteint le nombre maximal d’enfants. Aucun enfant n’a été ajouté.', 409);
+    return jsonNoStore({ ok: true });
+  }
+  if (body.action === 'linkChild' || body.action === 'unlinkChild') {
+    const child = z.string().parse(body.child);
+    if (!(await familyChildren()).some(c => c.key === child && !('placeholder' in c))) throw new AgentError('Choisissez un enfant de la famille.');
+    if (body.action === 'linkChild') await linkChild(child, z.string().trim().length(12).parse(body.code));
+    else await unlinkChild(child);
+    return jsonNoStore({ ok: true });
+  }
+  if (body.action === 'revoke') {
+    const id = z.string().uuid().parse(body.id);
+    const responsibleId = (await registry.read()).responsibleAccountId;
+    const changed = await sharingTransaction(data => {
+      const grant = data.grants.find(g => g.id === id), invite = data.invitations.find(i => i.id === id);
+      if (!grant && !invite) throw new AgentError('Cette invitation ou cet accès n’existe plus. Rechargez la page.', 404);
+      if (grant?.accountId === responsibleId) throw new AgentError('Le compte responsable ne peut pas être supprimé.', 403);
+      if (!grant && account.kind !== 'responsible') throw new AgentError('Seul le responsable peut gérer les invitations.', 403);
+      if (grant) grant.revokedAt ??= Date.now();
+      if (invite && invite.status !== 'accepted') { invite.status = 'revoked'; delete invite.emailHash; delete invite.emailMasked; }
+      return grant?.accountId;
+    });
+    if (changed) await revokeParentAccountAuthority(changed, id);
+    if (changed) for (const device of await getDeviceRegistry(config.dataDir, config.code).list()) {
+      if (device.familyAccountId === changed) {
+        await getDeviceRegistry(config.dataDir, config.code).revoke(device.id);
+        publishDeviceChanged(device.id);
+      }
+    }
+    if (changed && (await familyAccountById(changed))?.kind !== 'parent') {
+      // Un retrait répété ne doit pas détacher un téléphone associé à une nouvelle invitation.
+      const { removeDevice } = await import('../reminders/store');
+      await removeDevice(changed, 'parent');
+    }
+    return jsonNoStore({ ok: true });
+  }
+  if (account.kind !== 'responsible') throw new AgentError('Seul le responsable peut inviter une autre personne.', 403);
+  // Le responsable a déjà passé le contrôle de sa clé d’accès. Le compte
+  // destinataire est choisi par l’installation, jamais par le navigateur.
+  const input = z.object({
+    action: z.literal('inviteSecondParent'), requestId: z.string().uuid(),
+    name: z.string().max(40), allChildren: z.literal(true),
+  }).strict().parse(body);
+  const target = process.env.PRECEPTEUR_SECOND_PARENT_ID;
+  if (!target || !z.string().uuid().safeParse(target).success || target === account.accountId)
+    throw new AgentError('Activez le deuxième compte parent sur le serveur avant de créer le lien.', 409);
+  const name = cleanName(input.name);
+  if (!name) throw new AgentError('Choisissez un pseudo de 1 à 40 caractères.');
+  const children = await familyChildren();
+  if (!children.length || children.some(child => 'placeholder' in child))
+    throw new AgentError('Ajoutez d’abord un enfant au cartable.');
+  const result = await sharingTransaction(data => {
+    const now = Date.now();
+    if (data.grants.some(g => g.revokedAt === undefined))
+      throw new AgentError('Le cartable est déjà partagé. Rechargez la page.', 409);
+    const previous = data.invitations.find(i => i.requestId === input.requestId);
+    if (previous) {
+      if (previous.accountId !== target || previous.status !== 'sent' || previous.expiresAt <= now)
+        throw new AgentError('Ce lien ne peut plus être utilisé.', 410);
+      return previous;
+    }
+    if (data.invitations.filter(i => i.createdAt > now - 86400000).length >= MAX_DAILY_INVITATIONS)
+      throw new AgentError('Trop de liens créés. Réessayez demain.', 429);
+    for (const i of data.invitations) {
+      if (i.accountId === target && ['sent', 'uncertain', 'preparing'].includes(i.status)) i.status = 'revoked';
+    }
+    const invite = {
+      id: randomUUID(), requestId: input.requestId, accountId: target, name, inviterName: account.name,
+      childKeys: children.map(child => child.key), createdAt: now, expiresAt: now + INVITATION_LIFETIME_MS,
+      status: 'sent' as const,
+    };
+    data.invitations.push(invite);
+    return invite;
+  });
+  return jsonNoStore({ invitation: publicInvitation(result) });
+}

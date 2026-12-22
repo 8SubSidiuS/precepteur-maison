@@ -1,0 +1,43 @@
+.table-plateau { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.8rem; }
+.table-jetons { width:min(100%,10rem); height:auto; aspect-ratio:1; border:.28rem solid #99754f; border-radius:.8rem; background:radial-gradient(ellipse at top,#345762,#19383e); box-shadow:inset 0 2px 6px #132d34; }
+.table-rangee-comptee { fill:#486065; stroke:#ffe5a8; stroke-width:1.5; }
+.table-jetons image { transition:opacity .18s ease; }
+.table-jetons g { transform-origin:72px 72px; transition:transform .42s ease-in-out; }
+.fraction-assiette { --assiette:#f6ead4; --bord-assiette:#876e52; }
+[data-theme="soir"] .fraction-assiette { --assiette:#405867; --bord-assiette:#a4aaa0; }
+.fraction-assiette path { transition:fill-opacity .23s ease,stroke .12s; }
+.fraction-assiette path:hover { stroke:var(--c-wax); stroke-width:3px; }
+.fraction-ruban button { position:relative; }
+.fraction-ruban button::after { content:""; pointer-events:none; position:absolute; inset:0; background:repeating-linear-gradient(115deg,transparent 0 5px,#fff3 5px 7px); transform:scaleX(0); transform-origin:left; transition:transform .18s ease-out; }
+.fraction-ruban button[aria-pressed="true"]::after { transform:scaleX(1); }
+.lecture-page { isolation:isolate; background:linear-gradient(color-mix(in srgb,var(--c-raised) 96%,transparent),color-mix(in srgb,var(--c-raised) 96%,transparent)),url('/illustrations/gouache-v1/papier.webp') center/cover; }
+.lecture-regle { position:absolute; z-index:-1; left:0; right:0; pointer-events:none; visibility:hidden; border-radius:.2em; border-block:1px solid var(--c-wax); border-left:.18em solid var(--c-hint); background:linear-gradient(transparent,color-mix(in srgb,var(--c-wax) 19%, transparent)); }
+.lecture-regle[data-mesuree] { visibility:visible; transition:top .16s ease-out,height .16s; }
+.lecture-page:has(.lecture-regle[data-mesuree]) [data-ligne="active"]:not([data-voix]) { background:transparent; }
+.verbe-table .verbe-fin { border-bottom:2px solid currentColor; }
+.verbe-table .verbe-aux { border-bottom:3px double currentColor; }
+.verbe-table [data-ligne-lue] > * { background:var(--c-wax-soft); }
+.verbe-table [data-ligne-lue] > th { box-shadow:inset 4px 0 var(--c-wax); }
+.verbe-table [data-ligne-lue] .verbe-fin { animation:encrer-forme .22s ease-out; }
+@keyframes encrer-forme { from { background:var(--c-wax); } to { background:transparent; } }
+.ecoute-mots > span { display:inline-block; border-radius:.25em; padding-inline:.15em; border-bottom:.14em solid transparent; }
+.ecoute-mots [data-lu] { border-color:var(--c-wax); background:var(--c-wax-soft); transition:background-color .12s; }
+.verbe-choix { cursor:pointer; border-radius:.2em; text-align:left; min-height:1.8em; }
+.verbe-choix:hover,.verbe-choix[aria-pressed="true"] { background:var(--c-wax-soft); }
+.verbe-observation { width: 100%; margin-block: .4rem; border-inline-start: .2rem solid var(--c-cap); padding: .3rem .6rem; background: var(--c-surface); border-radius: .2rem; }
+.verbe-composteur { color: var(--c-ink); line-height: 1.4; font-size: 1.35rem; font-weight: 650; overflow-wrap: anywhere; }
+.verbe-sujet { color: var(--c-ink-soft); font-weight: 500; }
+.verbe-morceaux { display: inline-flex; flex-wrap: wrap; align-items: flex-start; max-width: 100%; vertical-align: top; }
+.verbe-morceau { display: inline-grid; justify-items: center; white-space: pre-wrap; max-width: 100%; min-width: 0; border-radius: .3rem; transition: padding .25s ease-out, margin .25s ease-out, background-color .25s; }
+.verbe-composteur[data-separe=true] .verbe-morceau:not([data-role=""]) { background: var(--c-bg-deep); padding: .15em .4em; margin: .05em .1em; }
+.verbe-composteur[data-separe=true] .verbe-morceau[data-role="terminaison"] { background: var(--c-cap-soft); box-shadow: inset 0 -2px var(--c-cap); }
+.verbe-composteur[data-separe=true] .verbe-morceau[data-role="auxiliaire"] { background: var(--c-lilac-soft); border-bottom: 3px double var(--c-lilac); }
+.verbe-composteur[data-separe=true] .verbe-morceau:not([data-role=""])::after { content: attr(data-role); font-size: .73rem; font-weight: 500; }
+.verbe-assembler { min-height: 44px; cursor: pointer; color: var(--c-accent-deep); font-size: .9rem; font-weight: 600; }
+.ecoute-mots > button { cursor:pointer; padding:.05em .25em; border-radius:.25em; border:1px solid var(--c-line); border-bottom:.14em solid var(--c-line); background:var(--c-raised); }
+.ecoute-mots > button[data-lu] { border-bottom-color:var(--c-wax); background:var(--c-wax-soft); }
+.outil-vignette { display:block; width:100%; height:100%; align-self:stretch; border-radius:inherit; background:var(--planche-jour) center/cover no-repeat; }
+[data-theme="soir"] .outil-vignette { background-image:var(--planche-soir); }
+
+[data-texte-court].sticky { position:static; }
+.fraction-assiette path:focus-visible { outline:none; stroke:var(--c-focus); stroke-width:5px; }

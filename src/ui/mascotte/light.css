@@ -1,0 +1,79 @@
+.il-cap {
+  --ambient: transparent;
+  --pigment: 100%;
+  --muzzle: #edcfac;
+  --firefly: #f9d170;
+  --surf: #8bdfdf;
+  --beacon: #ffdfb1;
+  --key: #fff4d9;
+  --bounce: #bda990;
+  --shade: #4b3740;
+  --key-strength: 14%;
+  --shade-strength: 16%;
+  --eye-corner: color-mix(in srgb, var(--key) 36%, #aa8366);
+  --glass-light: color-mix(in srgb, var(--key) 76%, white);
+}
+.il-cap[data-light="embruns"] {
+  --ambient: rgb(151 211 196 / .13);
+  --pigment: 94%;
+  --key: #fff5bd;
+  --bounce: #8ce3d1;
+  --shade: #365876;
+  --shade-strength: 30%;
+}
+.il-cap[data-light="soleil"] {
+  --key: #ffedbc;
+  --bounce: #d9bb80;
+  --shade: #56425d;
+  --key-strength: 25%;
+  --shade-strength: 26%;
+}
+.il-cap[data-light="couchant"], .il-cap[data-light="cuivre"] {
+  --ambient: rgb(197 108 72 / .26);
+  --pigment: 83%;
+  --muzzle: #dcad87;
+  --key: #ffb36a;
+  --bounce: #d58c85;
+  --shade: #393251;
+  --key-strength: 57%;
+  --shade-strength: 65%;
+}
+.il-cap[data-light="cuivre"] {
+  --key: #ee916a;
+  --shade: #2d263e;
+}
+.il-cap[data-light="cabine"] {
+  --ambient: rgb(112 139 163 / .19);
+  --pigment: 89%;
+  --key: #fff3cc;
+  --bounce: #91b9cf;
+  --shade: #3c4967;
+  --key-strength: 32%;
+  --shade-strength: 44%;
+}
+.il-cap[data-light="espace"], [data-theme="soir"] .il-cap[data-light="atelier"] {
+  --ambient: rgb(43 65 105 / .53);
+  --muzzle: #9da8bb;
+  --pigment: 66%;
+  --key: #abcdf2;
+  --bounce: #8c9ec8;
+  --shade: #1d2d50;
+  --key-strength: 47%;
+  --shade-strength: 77%;
+}
+.il-cap .cap-volume {
+  --il-pelage-clair: color-mix(in srgb, var(--key) 47%, var(--il-pelage));
+  --il-pelage-ombre: color-mix(in srgb, var(--shade) 56%, var(--il-pelage));
+  --il-pelage-museau: color-mix(in srgb, var(--key) 23%, var(--muzzle));
+}
+
+.cap-volume {
+  --limb-light: color-mix(in srgb, var(--key) 34%, var(--il-pelage));
+}
+.cap-arm-light { transform: translate(-1.1px, -.4px); }
+.il-cap:is([data-light="cabine"], [data-light="couchant"], [data-light="cuivre"]) .cap-arm-light {
+  transform: translate(1.1px, -.4px);
+}
+
+/* Dans le lac, le premier plan peint recouvre la partie immergée du corps. */
+.il-cap[data-swimming="oui"] [data-part="vague"] { display: none; }

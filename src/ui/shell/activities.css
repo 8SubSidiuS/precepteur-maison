@@ -1,0 +1,257 @@
+/* Garder le prochain geste au premier plan, même avec une grande police. */
+@media screen {
+  .evening-layout { container: evening / inline-size; }
+  .evening-action { container: action / inline-size; }
+  .work-kind, .trail-heading {
+    font-size: .86rem;
+    font-weight: 650;
+    line-height: 1.4;
+    color: var(--c-accent-deep);
+  }
+  [data-theme="soir"] :is(.work-kind,.trail-heading) { color:var(--c-accent); }
+  .child-shell .evening-priority .first-task {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    align-items:center;
+    border:1px solid color-mix(in srgb,var(--c-accent) 24%,transparent);
+    border-inline-start:4px solid var(--c-accent);
+    background:color-mix(in srgb,var(--c-accent-soft) 64%,var(--page-sheet));
+  }
+  .child-shell .first-task > div:first-child {grid-column:1/3;}
+  .child-shell .evening-priority .first-task .next-name {margin-block:.15rem; overflow-wrap:anywhere;}
+  .trail-heading {padding-top:.8rem; font-size:1.04rem;}
+  .evening-trail li > a {border-radius:var(--r-btn);}
+  .evening-trail li > a:is(:hover,:focus-visible) {background:var(--c-accent-soft);}
+  .child-shell .evening-trail [aria-label="Après cette étape"] > li + li {padding-top:.5rem;}
+  .child-shell .mission-entry > a:hover > [data-card] {
+    border-color:var(--c-accent);
+    translate:none;
+  }
+  .family-tonight {container: tonight / inline-size;}
+  .tonight-order {
+    counter-reset: tonight;
+    border:1px solid var(--page-rule);
+    border-radius:var(--r-card);
+    background:var(--page-sheet);
+    overflow:hidden;
+  }
+  .tonight-order > li {
+    counter-increment:tonight;
+    display:grid;
+    grid-template-columns:auto auto minmax(0,1fr) auto;
+    gap:.55rem .85rem;
+    padding:.9rem 1rem;
+    overflow-wrap:anywhere;
+  }
+  .tonight-order > li:first-child {background:color-mix(in srgb,var(--c-accent-soft) 55%,var(--page-sheet));}
+  .tonight-order > li + li {border-top:1px solid var(--page-rule);}
+  .tonight-order > li::before {
+    content:counter(tonight);
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:var(--page-paper);
+    border:1px solid var(--c-line);
+    font-size:.88rem;
+    font-weight:700;
+    min-width:1.85rem;
+    height:1.85rem;
+  }
+  .tonight-order > li:first-child::before {background:var(--c-ink);color:var(--page-sheet);border-color:transparent;}
+  .tonight-order > li > div:first-child {grid-column:2/4;}
+  .tonight-order > li > :last-child {max-width:100%; min-width:0;}
+}
+@container action (max-width:29rem) {
+  .child-shell .evening-priority .first-task { grid-template-columns:auto minmax(0,1fr); }
+  .first-task > .kit-action {grid-column:1/-1; width:100%;}
+}
+@container evening (min-width:49rem) {
+  .child-shell .evening-priority[data-plan-columns] {
+    display:grid;
+    grid-template-columns:minmax(0,1.65fr) minmax(15rem,1fr);
+    grid-template-rows:auto auto 1fr;
+  }
+  .evening-priority[data-plan-columns] > * {grid-column:1/-1;min-width:0;}
+  .evening-priority[data-plan-columns] > :is(.evening-head,.evening-action,.evening-note) {grid-column:1;}
+  .evening-priority[data-plan-columns] > .evening-trail {
+    grid-column:2;
+    grid-row:1/4;
+    margin:0;
+    background:var(--page-paper);
+    border:0;
+    border-inline-start:1px solid var(--page-rule);
+    padding:.25rem 1.25rem 1rem;
+  }
+}
+@container tonight (max-width:31rem) {
+  .tonight-order > li {grid-template-columns:auto minmax(0,1fr);gap:.45rem .65rem;padding:.8rem;align-items:start;}
+  .tonight-order > li > span[aria-hidden="true"] {display:none;}
+  .tonight-order > li > div:first-child,
+  .tonight-order > li > :last-child {grid-column:2; justify-self:start;}
+}
+
+@media screen {
+  .code-intro {
+    display:grid;
+    gap:1.15rem 2rem;
+    padding:clamp(1rem,3vw,2rem);
+    border-radius:var(--r-card);
+    border:1px solid var(--page-rule);
+    background:var(--page-sheet);
+    box-shadow:var(--page-depth);
+    grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+    grid-template-rows:1fr auto;
+    overflow-wrap:anywhere;
+  }
+  .code-invitation {align-self:end;}
+  .code-invitation h2 {font-size:clamp(1.48rem,2.4vw,2rem);line-height:1.2;margin:.3rem 0 .65rem;}
+  .code-invitation > p:last-child {color:var(--c-ink-soft);max-width:38ch;}
+  .code-intro > .kit-action {justify-self:start;}
+  .code-toy {
+    grid-column:2;grid-row:1/3;
+    display:grid;
+    justify-items:center;
+    align-content:end;
+    gap:.65rem;
+    border-radius:var(--r-btn);
+    background:linear-gradient(to bottom,transparent 49%,var(--page-paper) 83%),
+      url('/illustrations/gouache-v1/college-prototype.webp') center 38% / cover;
+    border:1px solid var(--page-rule);
+    padding:8.5rem 1rem 1.1rem;
+    text-align:center;
+  }
+  .code-toy p {
+    padding:.3rem .85rem;
+    background:var(--page-sheet);
+    color:var(--c-ink);
+    box-shadow:var(--page-depth);
+    font-family:var(--font-display-active);
+    font-weight:650;
+    font-size:1.2rem;
+    border-radius:var(--r-btn) var(--r-btn) var(--r-btn) .15rem;
+  }
+  .child-shell .code-source {
+    line-height:1.65;
+    tab-size:2;
+    background:var(--page-paper);
+    border-inline-start:4px solid var(--c-accent);
+  }
+  .child-shell .code-source:focus {background:var(--page-sheet);}
+  .code-placeholder {
+    display:grid;place-items:center;
+    gap:1rem;
+    text-align:center;
+    padding:2rem 1rem;
+    background:var(--page-paper);
+    border:1px dashed var(--c-line);
+    border-radius:var(--r-btn);
+  }
+  .code-placeholder svg {color:var(--c-accent);}
+}
+@media screen and (max-width:47.99rem) {
+  .code-intro {grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:.9rem;}
+  .code-toy {grid-column:1;grid-row:auto;padding:6.5rem .45rem .8rem;}
+  .code-intro > .kit-action {justify-self:stretch;}
+}
+
+@media screen {
+  .page-places button[aria-current="location"] {
+    background:var(--c-accent-soft);
+    color:var(--c-ink);
+    box-shadow:inset 4px 0 var(--c-accent);
+  }
+  .page-places button > span:last-child {
+    padding:.15rem .5rem;
+    color:var(--c-ink);
+    background:var(--c-raised);
+    border-radius:var(--r-btn);
+    font-weight:650;
+  }
+}
+
+/* Sur petit écran, réserver la hauteur aux activités elles-mêmes. */
+@container tonight (max-width:31rem) {
+  .tonight-counts {display:flex;flex-direction:column;gap:0;}
+  .tonight-counts > div {
+    display:grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items:center;
+    padding:.3rem .1rem;
+    gap:.1rem .5rem;
+    background:transparent;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+  .tonight-counts > div + div {border-top:1px solid var(--page-rule);}
+  .tonight-counts > div > :nth-child(2) {font-size:1.13rem;}
+  .tonight-counts > div > :nth-child(3) {grid-column:1/-1;}
+}
+
+/* Utiliser la largeur de lecture après le retrait du menu. */
+@container page (width < 48rem) {
+  .lesson-library [aria-controls="lesson-filters"]:not([hidden]) {display:flex;margin-bottom:.6rem;}
+  .lesson-library [aria-controls="lesson-filters"][aria-expanded="false"]:not([hidden]) + #lesson-filters {display:none;}
+}
+@container page (24rem <= width < 48rem) {
+  .child-shell .lesson-library .lesson-shortcuts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;}
+  .child-shell .lesson-library .lesson-shortcuts > :is(button,a) {font-size:.86rem; padding:.38rem .48rem;line-height:1.2;justify-content:center;text-align:center;}
+}
+@container page (width < 35rem) {
+  .lesson-library .lesson-shelf {grid-template-columns:minmax(0,1fr);}
+}
+@container page (35rem <= width < 44rem) {
+  .lesson-library .lesson-shelf {grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+}
+@container page (23rem <= width < 35rem) {
+  .lesson-library :is(.lesson-spotlight,.lesson-shelf) > article {
+    display:grid;
+    grid-template-columns:34% minmax(0,1fr);
+    padding:.75rem;
+    align-items:start;
+    gap:.6rem .8rem;
+  }
+  .lesson-library .lesson-picture {
+    margin:0;
+    height:100%;
+    max-height:inherit;
+    min-height:5rem;
+    border-radius:var(--r-btn);
+    background:var(--c-accent-soft);
+    overflow:hidden;
+    display:grid;
+    align-items:center;
+  }
+  .lesson-library .lesson-picture > [data-couverture] {height:100%;max-height:none;aspect-ratio:auto;}
+  .lesson-library .lesson-picture > * {grid-area:1/1;}
+  .lesson-library .lesson-picture .lesson-subject {
+    align-self:start;
+    position:relative;
+    inset:auto;
+    padding:.3rem;
+    gap:.25rem;
+  }
+  .lesson-library .lesson-start, .lesson-library .lesson-start ~ * {grid-column:1/-1;}
+  .lesson-library .lesson-start {display:flex;flex-wrap:wrap;gap:.45rem;padding:0;}
+  .lesson-library .lesson-start > a {margin:0;flex:1 1 auto;padding-inline:.5rem;width:auto;}
+}
+@container action (23rem <= width < 29rem) {
+  .child-shell .evening-priority .first-task {
+    grid-template-columns:auto minmax(0,1fr) auto;
+    gap:.6rem;
+    padding-inline:.65rem;
+  }
+  .first-task > .kit-action {grid-column:3;width:auto;padding-inline:.6rem;font-size:1rem;}
+}
+
+/* Sur petit téléphone, réserver la grande couverture à la leçon proposée.
+   Garder visibles la matière, la date et les deux accès de chaque autre leçon. */
+@container page (width < 23rem) {
+  .lesson-library .lesson-shelf {gap:.75rem;}
+  .lesson-library .lesson-shelf > article {padding:.75rem;gap:.5rem;}
+  .lesson-shelf .lesson-picture {margin:0;}
+  .lesson-shelf .lesson-picture > :not(.lesson-subject) {display:none;}
+  .lesson-shelf .lesson-picture .lesson-subject {position:static;padding:0;gap:.35rem;}
+  .lesson-shelf .lesson-start {display:flex;flex-wrap:wrap;gap:.4rem;padding:0;}
+  .lesson-shelf .lesson-start > a {flex:1 1 auto;width:auto;margin:0;padding-inline:.35rem;font-size:.95rem;}
+}

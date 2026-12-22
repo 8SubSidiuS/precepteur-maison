@@ -1,0 +1,327 @@
+{
+  "schemaVersion": "cosmos-observer-checks/1.0",
+  "version": "2026.05.de441.v2",
+  "horizonsObserverChecks": [
+    {
+      "id": "paris-2026-05-23-1900",
+      "site": {
+        "id": "paris",
+        "nameFr": "Paris",
+        "latitudeDeg": 48.86,
+        "longitudeDeg": 2.35,
+        "altitudeMeters": 35
+      },
+      "utcIso": "2026-05-23T19:00:00Z",
+      "apparentMode": "AIRLESS",
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27301%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%272.35%2C48.86%2C0.035%27&EPHEM_TYPE=%27OBSERVER%27&QUANTITIES=%274%2C10%2C16%27&APPARENT=%27AIRLESS%27&TLIST=%272026-05-23+19%3A00%27&CSV_FORMAT=%27YES%27",
+      "expected": {
+        "utcHorizons": "2026-May-23 19:00:00.000",
+        "solarPresence": "*",
+        "lunarPresence": "m",
+        "azimuthDeg": 195.845152,
+        "altitudeDeg": 48.471652,
+        "illuminatedPercent": 53.71203,
+        "subSolarPosAngleDeg": 291.62,
+        "subSolarDistArcsec": 945.42
+      }
+    },
+    {
+      "id": "paris-2026-08-20-0246",
+      "site": {
+        "id": "paris",
+        "nameFr": "Paris",
+        "latitudeDeg": 48.86,
+        "longitudeDeg": 2.35,
+        "altitudeMeters": 35
+      },
+      "utcIso": "2026-08-20T02:46:00Z",
+      "apparentMode": "AIRLESS",
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27301%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%272.35%2C48.86%2C0.035%27&EPHEM_TYPE=%27OBSERVER%27&QUANTITIES=%274%2C10%2C16%27&APPARENT=%27AIRLESS%27&TLIST=%272026-08-20+02%3A46%27&CSV_FORMAT=%27YES%27",
+      "expected": {
+        "utcHorizons": "2026-Aug-20 02:46:00.000",
+        "solarPresence": "A",
+        "lunarPresence": "",
+        "azimuthDeg": 291.903858,
+        "altitudeDeg": -50.394525,
+        "illuminatedPercent": 49.8879,
+        "subSolarPosAngleDeg": 283.92,
+        "subSolarDistArcsec": -881.59
+      }
+    },
+    {
+      "id": "paris-2026-05-20-1800",
+      "site": {
+        "id": "paris",
+        "nameFr": "Paris",
+        "latitudeDeg": 48.86,
+        "longitudeDeg": 2.35,
+        "altitudeMeters": 35
+      },
+      "utcIso": "2026-05-20T18:00:00Z",
+      "apparentMode": "AIRLESS",
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27301%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%272.35%2C48.86%2C0.035%27&EPHEM_TYPE=%27OBSERVER%27&QUANTITIES=%274%2C10%2C16%27&APPARENT=%27AIRLESS%27&TLIST=%272026-05-20+18%3A00%27&CSV_FORMAT=%27YES%27",
+      "expected": {
+        "utcHorizons": "2026-May-20 18:00:00.000",
+        "solarPresence": "*",
+        "lunarPresence": "m",
+        "azimuthDeg": 239.067921,
+        "altitudeDeg": 53.570052,
+        "illuminatedPercent": 21.24206,
+        "subSolarPosAngleDeg": 278.46,
+        "subSolarDistArcsec": -811.27
+      }
+    },
+    {
+      "id": "paris-2026-05-31-2200",
+      "site": {
+        "id": "paris",
+        "nameFr": "Paris",
+        "latitudeDeg": 48.86,
+        "longitudeDeg": 2.35,
+        "altitudeMeters": 35
+      },
+      "utcIso": "2026-05-31T22:00:00Z",
+      "apparentMode": "AIRLESS",
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27301%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%272.35%2C48.86%2C0.035%27&EPHEM_TYPE=%27OBSERVER%27&QUANTITIES=%274%2C10%2C16%27&APPARENT=%27AIRLESS%27&TLIST=%272026-05-31+22%3A00%27&CSV_FORMAT=%27YES%27",
+      "expected": {
+        "utcHorizons": "2026-May-31 22:00:00.000",
+        "solarPresence": "A",
+        "lunarPresence": "m",
+        "azimuthDeg": 150.815449,
+        "altitudeDeg": 7.163436,
+        "illuminatedPercent": 99.44539,
+        "subSolarPosAngleDeg": 137.02,
+        "subSolarDistArcsec": 131.27
+      }
+    },
+    {
+      "id": "paris-2026-06-08-0600",
+      "site": {
+        "id": "paris",
+        "nameFr": "Paris",
+        "latitudeDeg": 48.86,
+        "longitudeDeg": 2.35,
+        "altitudeMeters": 35
+      },
+      "utcIso": "2026-06-08T06:00:00Z",
+      "apparentMode": "AIRLESS",
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27301%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%272.35%2C48.86%2C0.035%27&EPHEM_TYPE=%27OBSERVER%27&QUANTITIES=%274%2C10%2C16%27&APPARENT=%27AIRLESS%27&TLIST=%272026-06-08+06%3A00%27&CSV_FORMAT=%27YES%27",
+      "expected": {
+        "utcHorizons": "2026-Jun-08 06:00:00.000",
+        "solarPresence": "*",
+        "lunarPresence": "m",
+        "azimuthDeg": 183.449445,
+        "altitudeDeg": 35.611692,
+        "illuminatedPercent": 52.15439,
+        "subSolarPosAngleDeg": 67.26,
+        "subSolarDistArcsec": 935.31
+      }
+    }
+  ],
+  "usno2026Phases": {
+    "source": "U.S. Naval Observatory Astronomical Applications Department",
+    "query": "https://aa.usno.navy.mil/api/moon/phases/year?year=2026",
+    "phases": [
+      {
+        "phase": "Full Moon",
+        "utcIso": "2026-01-03T10:03:00Z"
+      },
+      {
+        "phase": "Last Quarter",
+        "utcIso": "2026-01-10T15:48:00Z"
+      },
+      {
+        "phase": "New Moon",
+        "utcIso": "2026-01-18T19:52:00Z"
+      },
+      {
+        "phase": "First Quarter",
+        "utcIso": "2026-01-26T04:47:00Z"
+      },
+      {
+        "phase": "Full Moon",
+        "utcIso": "2026-02-01T22:09:00Z"
+      },
+      {
+        "phase": "Last Quarter",
+        "utcIso": "2026-02-09T12:43:00Z"
+      },
+      {
+        "phase": "New Moon",
+        "utcIso": "2026-02-17T12:01:00Z"
+      },
+      {
+        "phase": "First Quarter",
+        "utcIso": "2026-02-24T12:27:00Z"
+      },
+      {
+        "phase": "Full Moon",
+        "utcIso": "2026-03-03T11:38:00Z"
+      },
+      {
+        "phase": "Last Quarter",
+        "utcIso": "2026-03-11T09:38:00Z"
+      },
+      {
+        "phase": "New Moon",
+        "utcIso": "2026-03-19T01:23:00Z"
+      },
+      {
+        "phase": "First Quarter",
+        "utcIso": "2026-03-25T19:18:00Z"
+      },
+      {
+        "phase": "Full Moon",
+        "utcIso": "2026-04-02T02:12:00Z"
+      },
+      {
+        "phase": "Last Quarter",
+        "utcIso": "2026-04-10T04:51:00Z"
+      },
+      {
+        "phase": "New Moon",
+        "utcIso": "2026-04-17T11:52:00Z"
+      },
+      {
+        "phase": "First Quarter",
+        "utcIso": "2026-04-24T02:32:00Z"
+      },
+      {
+        "phase": "Full Moon",
+        "utcIso": "2026-05-01T17:23:00Z"
+      },
+      {
+        "phase": "Last Quarter",
+        "utcIso": "2026-05-09T21:10:00Z"
+      },
+      {
+        "phase": "New Moon",
+        "utcIso": "2026-05-16T20:01:00Z"
+      },
+      {
+        "phase": "First Quarter",
+        "utcIso": "2026-05-23T11:11:00Z"
+      },
+      {
+        "phase": "Full Moon",
+        "utcIso": "2026-05-31T08:45:00Z"
+      },
+      {
+        "phase": "Last Quarter",
+        "utcIso": "2026-06-08T10:00:00Z"
+      },
+      {
+        "phase": "New Moon",
+        "utcIso": "2026-06-15T02:54:00Z"
+      },
+      {
+        "phase": "First Quarter",
+        "utcIso": "2026-06-21T21:55:00Z"
+      },
+      {
+        "phase": "Full Moon",
+        "utcIso": "2026-06-29T23:56:00Z"
+      },
+      {
+        "phase": "Last Quarter",
+        "utcIso": "2026-07-07T19:29:00Z"
+      },
+      {
+        "phase": "New Moon",
+        "utcIso": "2026-07-14T09:43:00Z"
+      },
+      {
+        "phase": "First Quarter",
+        "utcIso": "2026-07-21T11:05:00Z"
+      },
+      {
+        "phase": "Full Moon",
+        "utcIso": "2026-07-29T14:36:00Z"
+      },
+      {
+        "phase": "Last Quarter",
+        "utcIso": "2026-08-06T02:21:00Z"
+      },
+      {
+        "phase": "New Moon",
+        "utcIso": "2026-08-12T17:37:00Z"
+      },
+      {
+        "phase": "First Quarter",
+        "utcIso": "2026-08-20T02:46:00Z"
+      },
+      {
+        "phase": "Full Moon",
+        "utcIso": "2026-08-28T04:18:00Z"
+      },
+      {
+        "phase": "Last Quarter",
+        "utcIso": "2026-09-04T07:51:00Z"
+      },
+      {
+        "phase": "New Moon",
+        "utcIso": "2026-09-11T03:27:00Z"
+      },
+      {
+        "phase": "First Quarter",
+        "utcIso": "2026-09-18T20:44:00Z"
+      },
+      {
+        "phase": "Full Moon",
+        "utcIso": "2026-09-26T16:49:00Z"
+      },
+      {
+        "phase": "Last Quarter",
+        "utcIso": "2026-10-03T13:25:00Z"
+      },
+      {
+        "phase": "New Moon",
+        "utcIso": "2026-10-10T15:50:00Z"
+      },
+      {
+        "phase": "First Quarter",
+        "utcIso": "2026-10-18T16:12:00Z"
+      },
+      {
+        "phase": "Full Moon",
+        "utcIso": "2026-10-26T04:12:00Z"
+      },
+      {
+        "phase": "Last Quarter",
+        "utcIso": "2026-11-01T20:28:00Z"
+      },
+      {
+        "phase": "New Moon",
+        "utcIso": "2026-11-09T07:02:00Z"
+      },
+      {
+        "phase": "First Quarter",
+        "utcIso": "2026-11-17T11:48:00Z"
+      },
+      {
+        "phase": "Full Moon",
+        "utcIso": "2026-11-24T14:53:00Z"
+      },
+      {
+        "phase": "Last Quarter",
+        "utcIso": "2026-12-01T06:08:00Z"
+      },
+      {
+        "phase": "New Moon",
+        "utcIso": "2026-12-09T00:52:00Z"
+      },
+      {
+        "phase": "First Quarter",
+        "utcIso": "2026-12-17T05:42:00Z"
+      },
+      {
+        "phase": "Full Moon",
+        "utcIso": "2026-12-24T01:28:00Z"
+      },
+      {
+        "phase": "Last Quarter",
+        "utcIso": "2026-12-30T18:59:00Z"
+      }
+    ]
+  }
+}

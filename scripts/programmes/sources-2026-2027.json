@@ -1,0 +1,162 @@
+{
+  "c3": {
+    "url": "https://cache.media.education.gouv.fr/file/31/88/7/ensel714_annexe2_1312887.pdf",
+    "sha256": "c6d88055f924c65d5d2efcdaff2a3c65b4bfaa4d885b00f6c34bf6d8c3ed32a3"
+  },
+  "c4": {
+    "url": "https://cache.media.education.gouv.fr/file/31/89/1/ensel714_annexe3_1312891.pdf",
+    "sha256": "16efa795f59f25f726e3f443934198e22c01fad04e1ba78a01ed10a11a3a14eb"
+  },
+  "fr6": {
+    "url": "https://www.education.gouv.fr/sites/default/files/programme-de-fran-ais-pour-le-cycle-3-439824.pdf",
+    "sha256": "e7c27f55c212b5ebb92ba8b60b6b1b0761a2301e7c0d0d780171c4cfb6e121ae"
+  },
+  "ma6": {
+    "url": "https://www.education.gouv.fr/sites/default/files/programme-de-math-matiques-pour-le-cycle-3-439827.pdf",
+    "sha256": "f3f79a75ca8be7f54409b8b7cee3eafd769c23d12e6c822a253454e2c703b508"
+  },
+  "fr5": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/Annexe%201%20%E2%80%93%20Programme%20de%20fran%C3%A7ais%20pour%20le%20cycle%204-480713.pdf",
+    "sha256": "19359a2d376f73f4d41ceb1098bff9ea4f69ab2abb63dc486e67ea30cd338187"
+  },
+  "ma5": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+    "sha256": "e20a05da6c68a08c4487fc63a3345c902f5249b4bf6e950765bfb9c2da0aadb9"
+  },
+  "sc6": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/Annexe%20%E2%80%93%20Programme%20de%20sciences%20et%20technologie%20du%20cycle%203-365166.pdf",
+    "sha256": "a6b2a8a97a1027c6debe8df87c168b1d1b0bcff2d44f4cc16b799ee01bc33218"
+  },
+  "fca": {
+    "url": "https://cache.media.education.gouv.fr/file/27/33/5/ensel785_annexe_1415335.pdf",
+    "sha256": "b8d0180c2869061a3e221f3557d607216c2b922945713a5c34de12f37f9451b9"
+  },
+  "tech": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/Annexe%20%E2%80%94%20Programme%20de%20technologie%20du%20cycle%204-368016.pdf",
+    "sha256": "60ed416d187fe449ca2639bc0efe289af61d88a32b618e05f5e5ee7dd08a4086"
+  },
+  "emc": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/Annexe%20%E2%80%94%20Programme%20d%E2%80%99enseignement%20moral%20et%20civique%20du%20cours%20pr%C3%A9paratoire%20%C3%A0%20la%20classe%20terminale%20des%20voies%20g%C3%A9n%C3%A9rale%2C%20technologique%20et%20professionnelle%20et%20des%20classes%20pr%C3%A9parant%20au%20CAP-402159.pdf",
+    "sha256": "0f28566133a4d9b8a3da3ee5648fd3f2c1915fe25bea4d05aa8b9894a1544761"
+  },
+  "evars": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/Programme%20d%E2%80%99%C3%A9ducation%20%C3%A0%20la%20vie%20affective%20et%20relationnelle%2C%20et%20%C3%A0%20la%20sexualit%C3%A9%20au%20coll%C3%A8ge-405264.pdf",
+    "sha256": "050b18155057cf836f42f199435d98eea36ba6e87439f593247f56c402edad5f"
+  },
+  "lve-allemand": {
+    "url": "https://www.education.gouv.fr/sites/default/files/annexe-1-programme-d-allemand-pour-les-classes-de-coll-ge-440355.pdf",
+    "sha256": "0726a63f13daf30debe33e056cc81469fe3ac5aa46da20ecfb2e24ab17f81e4c"
+  },
+  "lve-anglais": {
+    "url": "https://www.education.gouv.fr/sites/default/files/annexe-3-programme-d-anglais-pour-les-classes-de-coll-ge-440358.pdf",
+    "sha256": "2484ed439d3dc22aeba62f266f6de69f84d0ae563e64054e4bba2bb2c4735a6f"
+  },
+  "lve-arabe": {
+    "url": "https://www.education.gouv.fr/sites/default/files/annexe-5-programme-d-arabe-pour-les-classes-de-coll-ge-440364.pdf",
+    "sha256": "b72fd0c6262527d445e7c79a8ab79dd2dd8e032c090bfaa38c9b5daaaf5c0cb5"
+  },
+  "lve-chinois": {
+    "url": "https://www.education.gouv.fr/sites/default/files/annexe-7-programme-de-chinois-pour-les-classes-de-coll-ge-441435.pdf",
+    "sha256": "82809ea2bfd4c16ee963a5f5fbd3ad1be3738648f78e7f581abe3138c2222afa"
+  },
+  "lve-espagnol": {
+    "url": "https://www.education.gouv.fr/sites/default/files/annexe-9-programme-d-espagnol-pour-les-classes-de-coll-ge-440373.pdf",
+    "sha256": "fc54fc61547863f03eb1526175bf144eb2fc4dee79190aed3e209b875515c4ff"
+  },
+  "lve-hebreu": {
+    "url": "https://www.education.gouv.fr/sites/default/files/annexe-11-programme-d-h-breu-pour-les-classes-de-coll-ge-440379.pdf",
+    "sha256": "4111ef50bd79908a897e461244c39965323dbf7c360621308ea9ea7454a4e406"
+  },
+  "lve-italien": {
+    "url": "https://www.education.gouv.fr/sites/default/files/annexe-13-programme-d-italien-pour-les-classes-de-coll-ge-440385.pdf",
+    "sha256": "fae520542860727061f2a32529188cd60c1c32bcc12aa649bfadb8d1207f335d"
+  },
+  "lve-japonais": {
+    "url": "https://www.education.gouv.fr/sites/default/files/annexe-15-programme-de-japonais-pour-les-classes-de-coll-ge-441438.pdf",
+    "sha256": "de009dd5a8ed55eaba029ec7e9b4f46e27fbea3adbe0534c65dfaa620ec31a1b"
+  },
+  "lve-neerlandais": {
+    "url": "https://www.education.gouv.fr/sites/default/files/annexe-17-programme-de-n-erlandais-pour-les-classes-de-coll-ge-440394.pdf",
+    "sha256": "a3394b99b3fa1fb1ea5230046a3408f8f8975b9b42747c6bd9a523b7bb243c06"
+  },
+  "lve-portugais": {
+    "url": "https://www.education.gouv.fr/sites/default/files/annexe-20-programme-de-portugais-pour-les-classes-de-coll-ge-440403.pdf",
+    "sha256": "ebbd0935901391d0f5f0aa5ad9ed680cf3fcdf71a06cefb4b14967c57643ddea"
+  },
+  "lve-russe": {
+    "url": "https://www.education.gouv.fr/sites/default/files/annexe-22-programme-de-russe-pour-les-classes-de-coll-ge-440409.pdf",
+    "sha256": "2a612a8f1277053d4a9699b02c69abe880fabe738b45fafe956a508c4caa3c19"
+  },
+  "lve-langues-vivantes": {
+    "url": "https://www.education.gouv.fr/sites/default/files/annexe-24-programme-de-langues-vivantes-pour-les-classes-de-coll-ge-cadre-commun-pour-les-langues-faible-diffusion-440415.pdf",
+    "sha256": "7384bda4345a75565205423ee05733b5f3d33126820c9a450259962b8980eb75"
+  },
+  "lvr-ajie": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/annexe-1-programme-d-jie-pour-les-classes-de-college-516413.pdf",
+    "sha256": "5ae1fd690bc35818db2d20e32c6831e8982134f1d98c0361f0fce2118797aa2f"
+  },
+  "lvr-basque": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/annexe-3-programme-de-basque-pour-les-classes-de-college-516419.pdf",
+    "sha256": "3a27ff976db185ab54c473fa01bff26bd3ea994c64579249e6e5f88f36f2c0d6"
+  },
+  "lvr-breton": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/annexe-5-programme-de-breton-pour-les-classes-de-college-516425.pdf",
+    "sha256": "38cd2496f9b19b77aa3e73b669785d4c963bd3ab7e1a4d62d16d3caf0a31220c"
+  },
+  "lvr-catalan": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/annexe-7-programme-de-catalan-pour-les-classes-de-college-516431.pdf",
+    "sha256": "cb5a9a63202c807cd833bc5783e29ab6fe9bf2912adcc83a3bc960e35bada559"
+  },
+  "lvr-corse": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/annexe-9-programme-de-corse-pour-les-classes-de-college-516437.pdf",
+    "sha256": "d2fcc3e9eebf67cf027e2743d8746ad19bbbb57e8f7d2f88f07d0327ebead59e"
+  },
+  "lvr-creole-guadeloupeen": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/annexe-11-programme-de-creole-guadeloupeen-pour-les-classes-de-college-516443.pdf",
+    "sha256": "db59e8847e452a7b85152a54a30bcfb6cca760f1c63615696296894f22583baf"
+  },
+  "lvr-creole-guyanais": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/annexe-13-programme-de-creole-guyanais-pour-les-classes-de-college-516449.pdf",
+    "sha256": "e2de0230c51f2c4a3c58401c53b20bea47b21e1fdf7ac03e2f1d4a7fa60739ab"
+  },
+  "lvr-creole-martiniquais": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/annexe-14-programme-de-creole-martiniquais-pour-les-classes-de-college-516452.pdf",
+    "sha256": "59d6a6a722d719b56f19160f6b930fbc849153831793995056b594d17df59f0b"
+  },
+  "lvr-creole-reunionnais": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/annexe-16-programme-de-creole-reunionnais-pour-les-classes-de-college-516458.pdf",
+    "sha256": "501b159c28fcf9d0e33f5efae8dc0cf0be832f885ca4e3d011512f5cef6a4e13"
+  },
+  "lvr-drehu": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/annexe-18-programme-de-drehu-pour-les-classes-de-college-516464.pdf",
+    "sha256": "b57d6949786603d76ce533a4dd12c766f0c47e8ba945dbd76a8cbb65ade394eb"
+  },
+  "lvr-nengone": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/annexe-20-programme-de-nengone-pour-les-classes-de-college-516470.pdf",
+    "sha256": "e667277d0b940dde45ed7b6e40e918f747cb2003e20befc372851ca72c2e76bc"
+  },
+  "lvr-occitan-langue-doc": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/annexe-22-programme-d-occitan-langue-d-oc-pour-les-classes-de-college-516476.pdf",
+    "sha256": "3121003196f66eaef28c7f627b4f68e0e00bb635c5cd14048ed0bff0ae84e4fd"
+  },
+  "lvr-paici": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/annexe-24-programme-de-paici-pour-les-classes-de-college-516482.pdf",
+    "sha256": "21b58f96a6dd26689bb6dc5806ba01ac56c3e9bd839217f912a065cbd853544e"
+  },
+  "lvr-tahitien": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/annexe-26-programme-de-tahitien-pour-les-classes-de-college-516488.pdf",
+    "sha256": "8f5163d00fa7bb41ebb6a9b88e8ba7ca4e9e0c020257110c5d4572cacba6e107"
+  },
+  "lvr-langues-vivantes-regionales": {
+    "url": "https://www.education.gouv.fr/sites/default/files/document/annexe-28-programme-de-langues-vivantes-regionales-pour-les-classes-de-college-cadre-commun-pour-les.pdf",
+    "sha256": "f88f90959547bfe99a9366ef29f78196b77c1f6d517828dafa51b3cb178f9dd9"
+  },
+  "lca": {
+    "url": "https://www.education.gouv.fr/sites/default/files/imported_files/documents/PDF_BO_MEN_11_17-3-2016_551388.pdf",
+    "sha256": "e3200c67ffca1eeb6ab843077abe36474fa7f2990f8209b5913497c6cbddfcb3"
+  },
+  "chorale": {
+    "url": "https://www.education.gouv.fr/sites/default/files/imported_files/documents/BO_MEN_30_986300.pdf",
+    "sha256": "fc749db778ab18afab2ef75add6135c00652e947e445c0dad6af481d5770bc1f"
+  }
+}

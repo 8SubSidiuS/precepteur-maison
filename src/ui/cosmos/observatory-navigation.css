@@ -1,0 +1,91 @@
+.cosmos-nav-trigger {
+  display: inline-flex; min-height: 44px; max-width: 100%; align-items: center; justify-content: center;
+  gap: .4rem; padding-inline: .65rem; border-radius: .65rem; color: var(--c-ink);
+  font-weight: 650; text-decoration: underline; text-decoration-color: var(--c-line); text-underline-offset: .25em;
+}
+.cosmos-nav-trigger:hover { background: var(--c-raised); }
+.cosmos-nav-dialog {
+  box-sizing: border-box; margin: auto; width: min(46rem, calc(100% - 1rem)); max-width: calc(100% - .5rem); max-height: min(90dvh, 46rem);
+  overflow: auto; overscroll-behavior: contain; white-space: normal; text-align: left;
+  color: var(--c-ink); background: var(--c-bg); border: 1px solid var(--c-line); border-radius: 1rem;
+  padding: clamp(.85rem, 2.5vw, 1.4rem); font-size: 1rem; font-weight: 400;
+}
+.cosmos-nav-dialog[open] { display: flex; flex-direction: column; }
+html:has(.cosmos-nav-dialog[open]) { overflow: hidden; }
+.cosmos-nav-dialog::backdrop { background: rgb(5 10 17 / .8); }
+.cosmos-nav-top, .cosmos-nav-modes, .cosmos-places h3, .cosmos-destination { display: flex; align-items: center; }
+.cosmos-nav-top { flex: none; justify-content: space-between; gap: .6rem; }
+.cosmos-nav-top h2 { min-width: 0; overflow-wrap: anywhere; font-size: 1.25rem; font-weight: 650; }
+.cosmos-nav-top button { display: grid; place-items: center; flex-shrink: 0; min-width: 44px; min-height: 44px; border-radius: .55rem; background: var(--c-raised); }
+.cosmos-nav-modes { flex: none; flex-wrap: wrap; gap: .35rem; margin: .55rem 0 .65rem; }
+.cosmos-nav-modes button { border: 1px solid var(--c-line); border-radius: .55rem; padding: .45rem .8rem; min-height: 44px; font-size: .92rem; }
+.cosmos-nav-modes [aria-pressed="true"] { border-color: currentColor; background: var(--c-accent-soft); font-weight: 700; }
+.cosmos-region-picker {
+  display: grid; flex: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem;
+  margin-bottom: .85rem; padding: .25rem; border: 1px solid var(--c-line); border-radius: .75rem; background: var(--c-surface);
+}
+.cosmos-region-picker button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  min-height: 44px; padding: .4rem .6rem; border-radius: .55rem;
+  font-size: .9rem; font-weight: 600; line-height: 1.2; color: var(--c-ink-soft); overflow-wrap: anywhere;
+}
+.cosmos-region-picker button:hover { color: var(--c-ink); background: var(--c-raised); }
+.cosmos-region-picker svg { width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
+.cosmos-region-picker [aria-pressed="true"] { color: var(--c-ink); background: var(--c-accent-soft); border: 1px solid var(--c-accent); font-weight: 700; }
+.cosmos-places { min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+.cosmos-places section { display: grid; gap: .9rem; }
+.cosmos-places h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cosmos-subgroup { display: grid; gap: .45rem; }
+.cosmos-subgroup h4 { margin: 0; font-size: .82rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--c-ink-soft); }
+.cosmos-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: .55rem; }
+.cosmos-destination {
+  gap: .65rem; min-height: 48px; padding: .55rem .75rem;
+  border: 1px solid var(--c-line); border-radius: .7rem; background: var(--c-raised); font-size: .93rem; font-weight: 600;
+}
+.cosmos-destination > span { flex: 1; min-width: 0; line-height: 1.3; }
+.cosmos-destination svg { flex-shrink: 0; }
+.cosmos-destination small { color: var(--c-ink-soft); font-size: .75rem; font-weight: 500; }
+.cosmos-destination[aria-current], .cosmos-destination:hover { border-color: var(--c-accent); background: var(--c-accent-soft); }
+.cosmos-destination .cosmos-here { font-weight: 700; color: var(--c-ink); }
+.cosmos-nav-details { margin-top: .25rem; border: 1px dashed var(--c-line); border-radius: .7rem; padding: .2rem .65rem; background: var(--c-surface); }
+.cosmos-nav-details[open] { padding-bottom: .65rem; }
+.cosmos-nav-summary {
+  display: flex; align-items: center; min-height: 44px; cursor: pointer;
+  font-size: .88rem; font-weight: 650; color: var(--c-ink-soft); text-decoration: underline; text-underline-offset: .22em;
+}
+.cosmos-nav-details[open] .cosmos-nav-summary { margin-bottom: .45rem; color: var(--c-ink); }
+.cosmos-nav-dialog :is(button, a, summary):focus-visible, .cosmos-nav-trigger:focus-visible { outline: 3px solid var(--c-accent); outline-offset: -3px; }
+.cosmos-anchor { scroll-margin-top: calc(var(--focus-header-h, 4rem) + .6rem); }
+@media (max-width: 39rem) {
+  .cosmos-region-picker button { flex-direction: column; gap: .2rem; padding: .35rem .2rem; font-size: .8rem; line-height: 1.12; text-align: center; }
+  .cosmos-nav-dialog { max-height: 92dvh; }
+  .cosmos-nav-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); }
+  .cosmos-nav-modes button { min-width: 0; overflow-wrap: anywhere; padding: .4rem .3rem; line-height: 1.25; }
+}
+@media (max-width: 24rem) {
+  .cosmos-nav-trigger { padding-inline: .15rem; }
+  .cosmos-nav-trigger svg { display: none; }
+}
+@media (max-height: 30rem) {
+  .cosmos-nav-dialog[open] { display: block; }
+  .cosmos-places { overflow: visible; }
+}
+
+.cosmos-location { display: none; }
+@media (min-width: 48rem) {
+  .cosmos-location { display: inline; margin-right: 1rem; font-size: .88rem; color: var(--c-ink-soft); }
+}
+
+/* Reserve an actual touch target alongside the exit and calm tools. At large
+   text sizes the menu gets a second sticky row instead of being clipped. */
+@container (max-width: 22rem) {
+  .nav-sans-menu > div:has(.cosmos-nav-trigger) {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .15rem; padding-inline: 6px;
+  }
+  .nav-sans-menu > div:has(.cosmos-nav-trigger) > a { padding-inline: .15rem; gap: 0; }
+  .nav-sans-menu > div:has(.cosmos-nav-trigger) > a > span { white-space: normal; overflow-wrap: anywhere; line-height: 1.15; }
+}
+@container (max-width: 17rem) {
+  .nav-sans-menu > div:has(.cosmos-nav-trigger) { grid-template-columns: minmax(0, 1fr) auto; }
+  .nav-sans-menu > div > div:has(> .cosmos-nav-trigger) { grid-row: 2; grid-column: 1 / -1; }
+}

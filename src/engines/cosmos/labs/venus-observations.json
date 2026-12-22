@@ -1,0 +1,32 @@
+{
+  "clouds": {
+    "label": "Nuages en lumière visible",
+    "alt": "Des bandes de nuages traversent la partie éclairée de Vénus.",
+    "description": "La lumière du Soleil se réfléchit sur les nuages qui cachent le sol. La sonde Galileo les a photographiés à travers un filtre violet, le 14 février 1990. Ensuite, on a renforcé les contrastes et ajouté la couleur bleue.",
+    "source": "https://science.nasa.gov/photojournal/venus-cloud-patterns-colorized-and-filtered/",
+    "credit": "NASA/JPL · Galileo, PIA00072",
+    "product": "PIA00072",
+    "path": "/cosmos/textures/venus-galileo-pia00072.webp",
+    "sha256": "fb6ac023ad0e43baf5c607ead1c6cd540195af26f421b639e49a12fad5886acf",
+    "bytes": 23358,
+    "originalSha256": "9bbdadd0ba7f10eb2cd24d72f59fc1185209b5a81c87e5b7c789c817ec7010e6",
+    "coverage": "Vue en perspective de la partie éclairée du disque, orientation de la caméra Galileo conservée.",
+    "quantity": "Lumière solaire diffusée dans la bande violette, contraste spatial renforcé et colorisation.",
+    "terms": "https://www.jpl.nasa.gov/jpl-image-use-policy/"
+  },
+  "radar": {
+    "label": "Surface au radar",
+    "alt": "Globe de Vénus centré sur 90° est. La région montagneuse d’Ovda apparaît claire près du centre.",
+    "description": "Les ondes radar traversent les nuages et reviennent après avoir rencontré le sol. Les zones claires renvoient souvent un écho plus fort. L’image assemble les mesures de la sonde Magellan et d’autres relevés. Elle est posée sur un globe, et ses couleurs sont simulées.",
+    "source": "https://www.jpl.nasa.gov/images/pia00270-venus-computer-simulated-global-view-centered-at-90-degrees-east-longitude/",
+    "credit": "NASA/JPL · Magellan, PIA00270",
+    "product": "PIA00270",
+    "path": "/cosmos/textures/venus-magellan-pia00270.webp",
+    "sha256": "4f1f0ba57619d97c809640ab9c1c9e84ca6008e03e74819aa35a5628f6b4eb4b",
+    "bytes": 71862,
+    "originalSha256": "09d5f05c2110337ce05b33470b9eb237ddbcf36070eed4369b1742939d3fb379",
+    "coverage": "Hémisphère centré à 90° est sur un globe simulé, orientation du produit JPL conservée. Les lacunes de Magellan ont été comblées par Venera 15/16, Pioneer Venus et Arecibo.",
+    "quantity": "Mosaïque de rétrodiffusion radar avec altimétrie complémentaire et couleurs simulées.",
+    "terms": "https://www.jpl.nasa.gov/jpl-image-use-policy/"
+  }
+}

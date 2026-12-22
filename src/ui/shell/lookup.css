@@ -1,0 +1,222 @@
+/* Le trait et le nom restent lisibles si les couleurs de fond sont désactivées. */
+.section-mark {
+  color:var(--c-ink);
+  --mark-paper:var(--page-sheet);
+  --mark-paint:#85bfdd;
+}
+.section-mark[data-section="/"] {--mark-paint:#ef9967;}
+.section-mark[data-section="/outils"] {--mark-paint:#f5ca62;}
+/* Conserver les trois symboles du carnet, jusque dans le menu Plus. */
+:where(.child-rail, .nav-sans-menu, .finder-results) a:not([aria-current]) .lucide-map {fill:color-mix(in srgb,var(--c-kelp) 25%,transparent);}
+:where(.child-rail, .nav-sans-menu, .finder-results) a:not([aria-current]) .lucide-keyboard rect {fill:color-mix(in srgb,var(--c-lilac) 25%,transparent);}
+:where(.child-rail, .nav-sans-menu, .finder-results) a:not([aria-current]) .lucide-footprints {fill:color-mix(in srgb,var(--c-sea) 25%,transparent);}
+.section-mark[data-section="/moi"] {--mark-paint:#eda3ae;}
+[data-theme="soir"] .section-mark {--mark-paint:color-mix(in srgb,var(--c-accent) 60%,var(--page-sheet));}
+.child-rail nav a[aria-current] .section-mark,
+.child-nav-item[aria-current] .section-mark {
+  color:inherit;
+  --mark-paper:transparent;
+  --mark-paint:color-mix(in srgb,currentColor 30%,transparent);
+}
+@media (forced-colors:active) {
+  .section-mark {--mark-paper:Canvas;--mark-paint:Canvas;}
+}
+
+/* Les quatre raccourcis ouvrent les mêmes destinations que les résultats. */
+.finder-count {
+  margin:.25rem .25rem .55rem;
+  color:var(--c-ink-soft);
+  font-size:.88rem;
+  font-weight:550;
+}
+.finder-direct {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.65rem;
+}
+.finder-direct a {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto 1fr;
+  align-items:center;
+  gap:.45rem;
+  padding:.42rem .42rem .6rem;
+  background:var(--page-sheet);
+  border-radius:var(--r-btn);
+  border:1px solid var(--page-rule);
+  font-family:var(--font-display-active);
+  font-size:1.04rem;
+  font-weight:630;
+  line-height:1.2;
+  overflow-wrap:anywhere;
+}
+.finder-direct a > span + span {padding-left:.2rem;}
+.finder-direct a > svg {color:var(--c-ink-soft);}
+.finder-direct a:is(:hover,:focus-visible),.parent-shortcuts a:is(:hover,:focus-visible) {
+  background:var(--c-accent-soft);
+  border-color:var(--c-accent);
+}
+.finder-direct .finder-art {
+  width:100%;
+  grid-column:1/-1;
+  aspect-ratio:2.35;
+  overflow:hidden;
+  background-position:center;
+  background-size:cover;
+}
+.finder-art[data-photo="/lecons"] {background-image:url("/illustrations/gouache-v1/college-carnet.webp");}
+.finder-art[data-photo="/observatoire"] {background-image:url("/illustrations/gouache-v1/ciel-orbite-lune-mini.webp");}
+.finder-transfer {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.65rem;
+  line-height:1.3;
+  margin-top:.65rem;
+  padding:.65rem .75rem;
+  border-radius:var(--r-btn);
+  background:var(--c-accent-soft);
+  color:var(--c-ink);
+  text-align:left;
+  font-weight:600;
+  font-size:.93rem;
+}
+.finder-transfer:hover {box-shadow:inset 0 0 0 1px var(--c-accent);}
+.finder-transfer svg {flex:none;}
+.finder-content .finder-transfer + .finder-examples {border-top:1px solid var(--page-rule);padding-top:.8rem;}
+.finder-content .finder-results .section-mark {color:var(--c-ink);}
+.activity-lookup .sheet-search > label {display:block;margin-left:.35rem;}
+.activity-lookup li a {line-height:1.35;}
+.activity-lookup .finder-count + ul {margin-top:0;}
+@container sheet (width < 20rem) {
+  .finder-direct {grid-template-columns:1fr;gap:.45rem;}
+  .finder-direct a {
+    padding:.3rem;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-rows:auto;
+    font-size:.92rem;
+    min-height:var(--target);
+  }
+  .finder-direct .finder-art {grid-column:auto;width:2.65rem;aspect-ratio:1.15;}
+  .finder-transfer {padding:.6rem;gap:.4rem;}
+  .finder-transfer > svg:first-child {display:none;}
+  .finder-results a {gap:.4rem;padding-inline:.15rem;}
+  .finder-results .finder-symbol {width:1.8rem;height:1.8rem;}
+}
+@container page (width < 18rem) {
+  .outils-resultats [data-tool-result] {gap:.4rem;padding:.65rem;}
+  .outils-resultats [data-tool-result] .finder-art {display:none;}
+}
+
+.parent-shortcuts {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));
+  gap:.5rem;
+  padding-bottom:.8rem;
+  margin-bottom:.45rem;
+  border-bottom:1px solid var(--page-rule);
+}
+.parent-shortcuts a {
+  display:flex;
+  align-items:center;
+  gap:.55rem;
+  padding:.55rem .65rem;
+  font-size:.88rem;
+  line-height:1.25;
+  font-weight:640;
+  border-radius:var(--r-btn);
+  color:var(--c-ink);
+  background:color-mix(in srgb,var(--c-accent-soft) 64%,var(--page-sheet));
+  border:1px solid color-mix(in srgb,var(--c-accent) 25%,var(--page-sheet));
+}
+.parent-shortcuts svg {width:1.2rem;height:1.2rem;}
+.finder-symbol > .parent-section-icon + svg {display:none;}
+.parent-anchors a:has(.parent-section-icon) {gap:.5rem;}
+.parent-section-icon {flex:none;color:var(--c-ink-soft);}
+.parent-anchors a[aria-current] .parent-section-icon {color:inherit;}
+.parent-section header h2:has(> .parent-section-icon) {
+  display:flex;
+  align-items:center;
+  gap:.55rem;
+}
+.parent-section header h2 > .parent-section-icon {
+  width:1.62em;
+  height:1.62em;
+  padding:.32em;
+  border-radius:40%;
+  color:var(--c-ink);
+  background:var(--c-accent-soft);
+}
+@container page (19rem <= width < 34rem) {
+  .parent-guide .parent-anchors button[aria-expanded=true] + div:has(.parent-section-icon) {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.4rem;
+  }
+  .parent-guide .parent-anchors a:has(.parent-section-icon) {padding-inline:.45rem;line-height:1.25;overflow-wrap:anywhere;}
+}
+
+/* Sur un téléphone couché, le code et son pavé restent visibles ensemble. */
+.pin-page {padding-block:max(.65rem,env(safe-area-inset-top)) max(.65rem,env(safe-area-inset-bottom));}
+.pin-page > div {background:var(--page-sheet);border-top:4px solid var(--c-accent);}
+.pin-page .pin-instructions > svg {color:var(--c-accent);}
+.pin-page .pin-keys button {font-variant-numeric:tabular-nums;}
+.pin-page .pin-keys button:is(:hover,:focus-visible):enabled {background:var(--c-accent-soft);}
+.pin-page > div > a {min-height:var(--target);justify-content:center;text-underline-offset:.2em;}
+.pin-page > div > a:hover {text-decoration:underline;}
+.family-access .family-retry {border-inline-start:4px solid var(--c-accent);}
+.family-access .family-retry > div {align-items:center;}
+.family-access .family-retry a {text-decoration:underline;text-underline-offset:.2em;}
+@container page (width < 30rem) {
+  .family-access .family-retry > div {display:grid;grid-template-columns:1fr;gap:.45rem;}
+  .family-access .family-retry > div > * {width:100%;}
+}
+@media screen and (max-height:46rem), screen and (max-width:25rem) {
+  .pin-page > div {padding:clamp(.65rem,3vw,1.15rem);}
+  .pin-page .pin-instructions h1 {margin-top:.2rem;font-size:1.35rem;line-height:1.15;}
+  .pin-page .pin-instructions > div, .pin-page .pin-keys, .pin-page > div > a {margin-top:.6rem;}
+  .pin-page .pin-keys {gap:.36rem;}
+}
+@media screen and (min-width:32rem) and (max-height:32rem) {
+  .pin-page {padding:.4rem max(.7rem,env(safe-area-inset-right)) .4rem max(.7rem,env(safe-area-inset-left));}
+  .pin-page > div {
+    display:grid;
+    grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+    align-items:center;
+    max-width:42rem;
+    column-gap:.8rem;
+    padding:.75rem;
+    overflow-wrap:anywhere;
+  }
+  .pin-page .pin-keys {grid-area:1/2/3/3;margin:0;}
+  .pin-page .pin-instructions {line-height:1.35;}
+  .pin-page .pin-instructions h1 {font-size:clamp(22px,1.22rem,30px);}
+  .pin-page .pin-instructions > svg {height:1.06rem;}
+  .pin-page .pin-instructions:has([role=alert]) > svg {display:none;}
+  .pin-page > div > a {font-size:.82rem;line-height:1.2;}
+  .offline-page {padding:.5rem;}
+  .offline-sheet {gap:.7rem;padding:.8rem;}
+  .offline-sheet h1 {font-size:1.35rem;}
+  .offline-sheet .reading {line-height:1.4;}
+}
+@container sheet (width < 16rem) {
+  .sheet-search .finder-field {gap:.25rem;padding-inline:.35rem 0;}
+  .sheet-search .finder-field > input[type=search] {font-size:max(16px,.88rem);}
+  .sheet-search .finder-field > svg {width:16px;}
+  .finder-switch button {font-size:.85rem;padding-inline:.2rem;line-height:1.2;}
+  .activity-lookup .sheet-search > label {font-size:.81rem;}
+  .finder-results .subject-object {max-width:30px;}
+}
+
+@media screen and (max-width:31.99rem) and (max-height:47rem) {
+  .pin-page {padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right));}
+  .pin-page > div {padding:.6rem;}
+  .pin-page .pin-instructions > svg {display:none;}
+  .pin-page .pin-instructions h1 {font-size:clamp(23px,1.12rem,29px);letter-spacing:normal;word-spacing:normal;}
+  .pin-page .pin-instructions p {font-size:.84rem;line-height:1.3;}
+  .pin-page > div > a {font-size:.78rem;line-height:1.25;margin-top:.35rem;}
+  .pin-page .pin-keys {gap:.27rem;}
+}
+@media screen and (max-height:21rem) and (min-width:32rem) {
+  .pin-page {padding-block:4px;}
+  .pin-page > div {padding-block:.5rem;}
+}

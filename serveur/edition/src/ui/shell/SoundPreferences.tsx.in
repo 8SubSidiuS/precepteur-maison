@@ -1,0 +1,86 @@
+'use client';
+
+import { CloudRain, VolumeX, Waves } from 'lucide-react';
+import { useProfileStore, type AmbientSound } from '@/stores/useProfileStore';
+import { Segmented, Toggle } from '@/ui/kit';
+import { playUiSound } from '@/ui/lib/sound';
+import { stopSpeaking } from '@/ui/lib/speech';
+import { PICTOS } from '@/ui/pictos';
+import { useReadingSettings } from '@/ui/reading/useReadingSettings';
+import type { VoiceSpeed } from '@/ui/reading/settings';
+
+type VoiceMode = 'off' | 'manual' | 'auto';
+
+const VOICES = [
+  { value: 'off', label: 'Sans voix' },
+  { value: 'manual', label: 'Au clic' },
+  { value: 'auto', label: 'Auto' },
+] satisfies Array<{ value: VoiceMode; label: string }>;
+
+const HELP: Record<VoiceMode, string> = {
+  off: 'Pour écouter un passage quand tu veux, choisis « Au clic ».',
+  manual: 'Touche « Lis-moi » ou « Écouter » pour lancer la voix.',
+  auto: 'La voix démarre seule à certaines étapes. Tu peux aussi la lancer toi-même.',
+};
+
+const AMBIENTS = [
+  { value: 'off', label: 'Aucun', icon: <VolumeX /> },
+  { value: 'brun', label: 'Bruit doux', icon: PICTOS.bruitDoux },
+  { value: 'pluie', label: 'Pluie', icon: <CloudRain /> },
+  { value: 'vagues', label: 'Vagues', icon: <Waves /> },
+] satisfies Array<{ value: AmbientSound; label: string; icon: React.ReactNode }>;
+
+export function ambientButtonLabel(ambient: AmbientSound): string {
+  const name = AMBIENTS.find(option => option.value === ambient)?.label;
+  return !name || ambient === 'off' ? 'Sons et voix' : `Sons et voix · fond sonore · ${name.toLowerCase()}`;
+}
+
+/** Les mêmes réglages dans « Mon confort » et pendant une activité. Aucune copie locale. */
+export function SoundPreferences({ simple = false }: { simple?: boolean }) {
+  const enabled = useProfileStore(s => s.readAloudOn);
+  const automatic = useProfileStore(s => s.autoReadOn);
+  const setVoice = useProfileStore(s => s.setReadAloudOn);
+  const setAutomatic = useProfileStore(s => s.setAutoReadOn);
+  const ambient = useProfileStore(s => s.ambient);
+  const setAmbient = useProfileStore(s => s.setAmbient);
+  const sounds = useProfileStore(s => s.soundOn);
+  const setSounds = useProfileStore(s => s.setSoundOn);
+  const [reader, setReader] = useReadingSettings();
+  const mode = !enabled ? 'off' : automatic ? 'auto' : 'manual';
+
+  const chooseVoice = (next: VoiceMode) => {
+    if (mode === next) return;
+    if (next !== 'auto') stopSpeaking();
+    // À la réactivation, définir le mode AVANT de rendre la voix disponible.
+    if (next !== 'off') setAutomatic(next === 'auto');
+    setVoice(next !== 'off');
+  };
+
+  return (
+    <div className="sound-picker">
+      <div className="space-y-1.5">
+        <p data-page-stop="Lecture à voix haute" className="font-semibold">Lecture à voix haute</p>
+        <Segmented<VoiceMode> className="voice-modes" label="Lecture à voix haute" value={mode} options={VOICES} onChange={chooseVoice} />
+        <p className="text-sm leading-snug text-ink-soft" aria-live="polite">{HELP[mode]}</p>
+      </div>
+      {enabled && (
+        <div className="sound-speed">
+          <p className="font-medium">Vitesse de la voix</p>
+          <Segmented<VoiceSpeed> label="Vitesse de la voix" value={reader.vitesse}
+            onChange={vitesse => setReader(prev => ({ ...prev, vitesse }))}
+            options={[{ value: 'normale', label: 'Normale' }, { value: 'lente', label: 'Lente' }]} />
+        </div>
+      )}
+      {!simple && (
+        <div className="space-y-1.5 border-t border-line/60 pt-3">
+          <p data-page-stop="Fond sonore" className="font-semibold">Fond sonore</p>
+          <Segmented<AmbientSound> className="sound-background" label="Fond sonore" value={ambient} onChange={setAmbient} options={AMBIENTS} />
+        </div>
+      )}
+      <Toggle checked={sounds} label="Petits sons des boutons" onChange={on => {
+        setSounds(on);
+        if (on) playUiSound('unlock', true);
+      }} />
+    </div>
+  );
+}

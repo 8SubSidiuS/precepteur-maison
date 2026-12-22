@@ -1,0 +1,2 @@
+import { FamilyOwnerScreen } from '@/ui/famille/FamilyOwnerScreen';
+export default function Page() { return <FamilyOwnerScreen />; }

@@ -1,0 +1,253 @@
+/* Légendes tactiles. Les icônes gardent leur nom complet pour les lecteurs
+   d’écran. L’aide et la sortie restent accessibles en un geste. */
+.short-destination {display:none;}
+@media screen {
+  :is(.child-shell,.focus-shell) > header [data-caption],
+  .family-menu > .page-index-trigger {
+    flex-direction:column;
+    gap:3px;
+    border-radius:var(--r-btn);
+    line-height:1;
+    color:var(--c-ink-soft);
+  }
+  :is(.child-shell,.focus-shell) > header [data-caption]::after,
+  .family-menu > .page-index-trigger::after {
+    content:attr(data-caption);
+    font-size:clamp(12px,.7rem,15px);
+    font-weight:550;
+    letter-spacing:normal;
+    word-spacing:normal;
+    line-height:1.15;
+  }
+  :is(.child-shell,.focus-shell) > header [data-caption]:is(:hover,:focus-visible) {
+    background:var(--c-accent-soft);
+    color:var(--c-ink);
+  }
+  .focus-shell > header [data-caption] {width:max(66px,var(--target));}
+  .mobile-tools > [data-caption] {width:max(67px,var(--target));}
+  .mobile-tools svg, .focus-shell > header [data-caption] > svg {width:21px;height:21px;}
+  .family-menu > .page-index-trigger {padding:2px 6px;}
+  .index-returns {
+    display:flex;
+    flex-wrap:wrap;
+    gap:.25rem .4rem;
+    margin-bottom:.3rem;
+  }
+  .index-returns button {
+    display:inline-flex;
+    align-items:center;
+    padding:.3rem .46rem;
+    border-radius:var(--r-btn);
+    text-align:left;
+    font-weight:600;
+    font-size:.92rem;
+    gap:.36rem;
+    color:var(--c-ink);
+    cursor:pointer;
+  }
+  .index-returns svg {flex:none;}
+  .index-returns button:first-child:not(:only-child), .index-returns button:hover {
+    background:var(--c-accent-soft);
+  }
+  .page-places button:hover {color:var(--c-ink);}
+  .page-places button:focus-visible {outline-offset:-3px;background:var(--c-accent-soft);}
+}
+/* Le bouton de lecture et les deux aides tiennent à droite du titre même avec
+   les grandes cibles. Le texte des actions n'agrandit pas la barre. */
+@container (width < 32rem) {
+  .focus-shell > header [data-caption] {width:var(--target);}
+  .focus-shell > header [data-caption]::after {font-size:12px;}
+}
+@media screen and (max-width:63.99rem) {
+  .child-shell > header[data-barre] > :is(.page-index-trigger,.finder-open) {
+    margin:0;
+    padding:0 3px;
+    width:max(68px,var(--target));
+    gap:3px;
+  }
+  .child-shell > header[data-barre] > :is(.page-index-trigger,.finder-open) span {display:none;}
+}
+@media screen and (max-width:39.99rem) and (min-height:32.01rem),
+       screen and (max-width:29.99rem) {
+  .child-shell > header[data-barre] {padding-inline:4px;}
+  .child-shell > header[data-barre] > .mobile-tools {
+    flex:4 0 calc(4 * var(--target));
+    justify-content:space-evenly;
+    max-width:20rem;
+  }
+  .mobile-tools > [data-caption] {flex:1 0 var(--target);width:auto;}
+  .child-shell > header[data-barre] > :is(.page-index-trigger,.finder-open) {
+    width:auto;
+    padding:0;
+    flex:1 0 var(--target);
+  }
+  .child-shell > header[data-barre] [data-caption]::after {font-size:clamp(12px,3vw,14px);}
+  .child-shell > header[data-barre] > .finder-open {border:0;background:transparent;}
+  .child-shell > header[data-shared] > button:first-child {flex-basis:100%;}
+  .child-shell > header[data-shared] .page-index-trigger {order:1;}
+}
+@media screen and (max-width:26.99rem) {
+  .child-shell > header[data-barre]:has(.page-index-trigger) > a:first-child {display:none;}
+}
+@media screen and (max-width:22.49rem) {
+  /* Plus donne également accès à la recherche. */
+  .child-shell > header[data-shared]:has(.page-index-trigger) > .finder-open {display:none;}
+  .child-shell > header[data-barre]:not([data-shared]):not(:has(.page-index-trigger)) > a:first-child {display:none;}
+  .child-shell > header[data-barre]:not(:has(.page-index-trigger)) > .finder-open {display:inline-flex;}
+}
+@media screen and (min-width:30rem) and (max-height:32rem) and (max-width:63.99rem) {
+  .child-shell > header[data-barre] > :is(.page-index-trigger,.finder-open),
+  .child-shell > header > .mobile-tools > [data-caption] {width:var(--target);}
+  .child-shell > header[data-barre] [data-caption]::after {font-size:12px;}
+}
+@media screen and (min-width:64rem) {
+  .family-shell > aside {container: parent-menu / size;}
+  .family-shell > aside > nav {scrollbar-width:thin;}
+  .family-shell > aside > nav a:last-child {color:var(--c-ink);font-weight:620;}
+  /* Une petite étiquette à la place d’une deuxième liste déroulante. */
+  .child-shell[data-labels] .child-rail nav > a[aria-current]::after {
+    content:'';
+    margin-inline-start:auto;
+    width:.48rem;
+    height:.82rem;
+    background:currentColor;
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%);
+    flex:none;
+  }
+  .child-shell[data-labels] .child-rail nav > a[aria-current] > span:first-child {color:inherit;}
+  .family-shell > aside nav a[aria-current] svg {color:inherit;}
+}
+@media screen and (min-width:64rem) and (max-height:52rem) {
+  .child-shell[data-labels] .rail-actions > [data-caption]::after {
+    display:block;
+    font-size:clamp(12px,.68rem,13px);
+    line-height:1.15;
+  }
+  .child-shell[data-labels] .rail-actions > [data-caption] svg {width:21px;height:21px;}
+}
+@container parent-menu (height < 46em) {
+  /* Les rubriques restent dans le même ordre de lecture. En grand texte,
+     la liste compacte a des cibles de même taille que la liste longue. */
+  .family-shell > aside > div:first-child .page-index-trigger span {display:none;}
+  .family-shell > aside > div:first-child .page-index-trigger {gap:3px;flex-direction:column;padding:2px 6px;}
+  .family-shell > aside > div:first-child .page-index-trigger::after {
+    content:attr(data-caption);
+    font-size:clamp(12px,.7rem,15px);
+    line-height:1.15;
+    letter-spacing:normal;
+  }
+  .family-shell > aside > nav {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-content:start;
+    gap:4px;
+    padding-block:4px;
+  }
+  .family-shell > aside > nav > a {
+    flex-direction:column;
+    padding:5px 3px;
+    justify-content:center;
+    font-size:clamp(15px,.8rem,20px);
+    line-height:1.2;
+    gap:4px;
+    letter-spacing:normal;
+    word-spacing:normal;
+    text-align:center;
+  }
+  .family-shell > aside > nav > a:is([href="/parents"],:last-child) {
+    grid-column:1/-1;
+    flex-direction:row;
+    justify-content:flex-start;
+    padding-inline:9px;
+    gap:.55rem;
+    margin:0;
+  }
+  .family-shell > aside > nav > a:not([href="/parents"]):has(.short-destination) > span:first-of-type {display:none;}
+  .family-shell > aside > nav > a:not([href="/parents"]) .short-destination {display:block;}
+  .family-shell > aside > nav > a:not(:last-child,[aria-current]) {
+    background:color-mix(in srgb,var(--c-surface),var(--page-paper) 50%);
+    border:1px solid var(--page-rule);
+  }
+  .family-shell > aside > nav > a:not([aria-current]):hover {border-color:var(--c-accent);background:var(--c-accent-soft);}
+}
+
+.family-folders {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.3rem;
+  padding-bottom:.4rem;
+  border-bottom:1px solid var(--page-rule);
+}
+.family-folders > div {margin:0;}
+@media screen and (max-width:39.99rem), screen and (max-height:32rem) {
+  .family-folder, .family-access, main:has(> .first-meeting) {padding:.6rem max(12px,3vw) 1.5rem;}
+  :is(.family-folder,.family-access,main:has(> .first-meeting)) > :not(:last-child) {margin-block-end:.6rem;}
+}
+
+/* Un numéro stable pendant la recherche et une marge pour le focus. */
+@media screen {
+  .page-places {padding-block:.3rem;}
+  .page-places li + li {border-top:1px solid var(--page-rule);}
+  .page-places button {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    padding:.55rem .45rem;
+    gap:.72rem;
+    line-height:1.35;
+    font-size:.96rem;
+  }
+  .page-places button > svg {color:var(--c-ink-soft);}
+  .place-symbol {
+    display:grid;
+    place-items:center;
+    width:2em;
+    height:2em;
+    font-size:.85em;
+    font-weight:650;
+    font-variant-numeric:tabular-nums;
+    border-radius:50%;
+    color:var(--c-ink-soft);
+    background-color:var(--page-paper);
+    border:1px solid var(--page-rule);
+  }
+  .page-places button:is(:hover,:focus-visible,[aria-current]) .place-symbol {
+    background-color:var(--c-accent);
+    color:var(--c-on-accent);
+  }
+  .index-returns {justify-content:space-between;}
+  .index-returns button:only-child {margin-left:auto;}
+  .focus-shell > header .page-index-trigger {
+    padding:0;
+    background:transparent;
+  }
+  .focus-shell > header .page-index-trigger span {display:none;}
+  [data-study-stop] {scroll-margin-block-start:.5rem;}
+  [data-study-stop]:focus-visible {outline:3px solid var(--c-accent);outline-offset:3px;border-radius:var(--r-btn);}
+}
+@container sheet (width < 17rem) {
+  .page-places button {gap:.4rem;padding-inline:.35rem;}
+  .page-places button[aria-current] {grid-template-columns:auto minmax(0,1fr);}
+  .page-places button[aria-current] > span:last-child {display:none;}
+  .index-returns button {font-size:.85rem;padding-inline:.2rem;}
+}
+@container (width < 27rem) {
+  .focus-shell[data-study] > header > div {padding-inline:5px;gap:3px;}
+  .focus-shell[data-study] > header > div > a {font-size:.85rem;line-height:1.2;max-width:100%;padding-inline:.25rem;}
+  .focus-shell[data-study] > header > div > a > span {white-space:normal;overflow-wrap:anywhere;}
+  .focus-shell[data-study] > header > div > a > svg {width:14px;}
+}
+@container (width < 16rem) {
+  .focus-shell[data-study] > header > div > a {
+    padding-inline:2px;
+    font-size:clamp(15px,.74rem,17px);
+    letter-spacing:normal;
+    word-spacing:normal;
+  }
+  .focus-shell[data-study] > header > div > a > svg {display:none;}
+  .focus-shell[data-study] > header > div > a:has(+ .study-title) > span {font-size:inherit;}
+  .focus-shell[data-study]:has(> [data-route-below]) > header > div > a {
+    padding-inline:2px; font-size:clamp(15px,.74rem,17px);
+  }
+}

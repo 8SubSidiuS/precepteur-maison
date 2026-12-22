@@ -1,0 +1,48 @@
+{
+  "child_id": "default_6e_learner",
+  "display_name": "Élève 6e",
+  "grade_level": "6e",
+  "version": 1,
+  "updated_at": "2026-10-14T08:00:00Z",
+  "updated_by": "DEFAULT_TEMPLATE_6E",
+  "why_trace_parent": "Génome de référence universel (Multi-Profils 6e) avant les 3 séances de calibration invisible.",
+  "why_trace_child": "Ton Précepteur apprend à te connaître à ton rythme, sans chronomètre et sans pression.",
+  "linguistic_calibration": {
+    "max_words_per_ai_turn": 30,
+    "mandatory_formatting": "ONE_BOLD_ACTION_VERB_MAX",
+    "syntactic_split_threshold_words": 32,
+    "pre_fill_ratio": 0.5
+  },
+  "double_task_arbitration": {
+    "max_combined_load_threshold": 1.0,
+    "auto_digits_without_shift_in_math": true,
+    "trackpad_click_click_mode": true,
+    "target_min_size_trackpad_px": 52,
+    "keyboard_radar_delay_ms": 2000
+  },
+  "passions_20_80_policy": {
+    "passion_hook_quota": 0.2,
+    "sober_execution_quota": 0.8,
+    "active_passions": []
+  },
+  "critical_thinking_shield": {
+    "zero_sycophancy_mode": "VALIDATE_CONFIDENCE_FIRST_THEN_CHALLENGE",
+    "pedagogical_glitch_policy": "LOYAL_ANNOUNCED_DETECTIVE_GAME",
+    "min_fluidity_for_glitch": 0.65,
+    "epsilon_stretch_exploration_quota": 0.15
+  },
+  "subject_heuristics": {
+    "mathematiques": {
+      "default_strategy": "BALLPARK_CHECK_FIRST: Ordre de grandeur 'À vue de nez' en 1 clic avant calcul.",
+      "confidence_score": 0.9
+    },
+    "francais_grammaire": {
+      "default_strategy": "IDEA_SAFE_5S_FIRST: Capturer l'idée en 5s avant de rédiger.",
+      "confidence_score": 0.9
+    },
+    "histoire_geo_svt": {
+      "default_strategy": "SPATIAL_FOG_MAP_FIRST: Ancrer la leçon sur une carte spatiale à 4 pôles avant les questions.",
+      "confidence_score": 0.9
+    }
+  }
+}

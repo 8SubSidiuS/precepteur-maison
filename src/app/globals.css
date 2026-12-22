@@ -1,0 +1,875 @@
+@import "tailwindcss";
+@import "../ui/geographie/globe.css";
+@import "../ui/shell/study.css";
+@import "../ui/cosmos/observatory-portrait.css";
+@import "../ui/cosmos/observatory-navigation.css";
+@import "../ui/cosmos/lunation-discovery.css";
+@import "../ui/cosmos/first-discovery.css";
+@import "../ui/cosmos/guided-sky.css";
+@import "../ui/cosmos/solar/planet-gallery.css";
+@import "../ui/cosmos/voyage/voyage.css";
+@import "../ui/cosmos/solar/orbit-flight.css";
+@import "../ui/cosmos/solar/sunset.css";
+@import "../ui/cosmos/solar/ball-drop.css";
+@import "../ui/cosmos/solar/gravity-challenge.css";
+@import "../ui/cosmos/solar/tidal-beach.css";
+@import "../ui/cosmos/solar/season-gardens.css";
+@import "../ui/cosmos/solar/halley.css";
+@import "../ui/cosmos/galaxies/rotation.css";
+@import "../ui/cosmos/galaxies/encounters.css";
+/* Rôles de couleur des illustrations (ciel, brume, mer, pelage de Cap…) : Tome 13, kit `src/ui/illustrations/atelier/`. */
+@import "../ui/illustrations/atelier/tokens.css";
+@import "../ui/mascotte/light.css";
+@import "../ui/outils/ateliers-maths.css";
+@import "../ui/outils/ateliers-outils.css";
+@import "../ui/outils/boite.css";
+@import "../ui/outils/inventions/inventions.css";
+@import "../ui/hors-piste/gestes.css";
+@import "../ui/illustrations/etudes/etudes.css";
+@import "../ui/moi/moi.css";
+@import "../ui/shell/pages.css";
+@import "../ui/shell/wayfinding.css";
+@import "../ui/kit/guidance.css";
+@import "../ui/shell/activities.css";
+@import "../ui/kit/sheets.css";
+@import "../ui/mission/exercises.css";
+@import "../ui/shell/reflow.css";
+@import "../ui/shell/compact.css";
+@import "../ui/shell/navigation.css";
+@import "../ui/shell/calm.css";
+@import "../ui/shell/lookup.css";
+
+/*
+ * Système de design « Cartes & Horizons » (Tome 8).
+ * Les valeurs vivent sur <html> via data-theme (jour/doux/soir), data-accent, data-age,
+ * data-univers, data-font, data-spacing et --text-scale. Les composants n'utilisent QUE
+ * ces jetons (bg-surface, text-ink, bg-accent…), jamais de couleur en dur.
+ */
+
+@custom-variant dark (&:where([data-theme="soir"], [data-theme="soir"] *));
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-bg-deep: var(--c-bg-deep);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-ink-soft: var(--c-ink-soft);
+  --color-ink-faint: var(--c-ink-faint);
+  --color-accent: var(--c-accent);
+  --color-accent-deep: var(--c-accent-deep);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-on-accent: var(--c-on-accent);
+  --color-on-kelp: var(--c-on-kelp);
+  --color-on-wax: var(--c-on-wax);
+  --color-scrim: var(--c-scrim);
+  --color-cap: var(--c-cap);
+  --color-cap-soft: var(--c-cap-soft);
+  --color-buoy: var(--c-buoy);
+  --color-buoy-soft: var(--c-buoy-soft);
+  --color-wax: var(--c-wax);
+  --color-wax-soft: var(--c-wax-soft);
+  --color-kelp: var(--c-kelp);
+  --color-kelp-soft: var(--c-kelp-soft);
+  --color-lilac: var(--c-lilac);
+  --color-lilac-soft: var(--c-lilac-soft);
+  --color-sea: var(--c-sea);
+  --color-hint: var(--c-hint);
+  --color-hint-soft: var(--c-hint-soft);
+  --color-u1: var(--u-1);
+  --color-u2: var(--u-2);
+  --color-u3: var(--u-3);
+  --color-u4: var(--u-4);
+
+  --font-display: var(--font-display-active);
+  --font-body: var(--font-body-active);
+
+  --radius-card: var(--r-card);
+  --radius-btn: var(--r-btn);
+  --radius-chip: 999px;
+
+  --shadow-soft: 0 1px 2px var(--c-shadow), 0 8px 24px -12px var(--c-shadow);
+  --shadow-lift: 0 2px 4px var(--c-shadow), 0 18px 40px -18px var(--c-shadow-strong);
+}
+
+/* ---------- Thèmes ---------- */
+
+:root,
+:root[data-theme="jour"] {
+  /* Jour : fond presque blanc chaud, encre franche. Tous les textes (même 13 px) restent à 4,5:1 ou plus
+     sur les fonds et les teintes (voir src/ui/__tests__/contrastes-themes.test.ts). */
+  color-scheme: light;
+  --c-bg: #faf7f0;
+  --c-bg-deep: #efe9da;
+  --c-surface: #fefdf9;
+  --c-raised: #ffffff;
+  --c-line: #d4ccb7;
+  --c-ink: #0f2a43;
+  --c-ink-soft: #3e5266;
+  --c-ink-faint: #586774;
+  --c-cap: #1a64a3;
+  --c-cap-soft: #e2eef8;
+  --c-buoy: #b83c15;
+  --c-buoy-soft: #fae5dc;
+  --c-wax: #f4b942;
+  --c-wax-soft: #fdf0cf;
+  --c-kelp: #1c7360;
+  --c-kelp-soft: #dcf0e8;
+  --c-copper: #a75413;
+  --c-copper-soft: #fae6d2;
+  --c-lilac: #5f4fc6;
+  --c-lilac-soft: #e9e6fb;
+  --c-sea: #d6ebec;
+  --c-hint: #8a5107;
+  --c-hint-soft: #fdf0cf;
+  --c-on-kelp: #ffffff;
+  --c-on-wax: #0f2a43;
+  --c-scrim: rgb(10 21 32 / 0.45);
+  --c-shadow: rgb(15 42 67 / 0.08);
+  --c-shadow-strong: rgb(15 42 67 / 0.22);
+  --c-grain-opacity: 0.04;
+}
+
+:root[data-theme="doux"] {
+  /* Doux : crème chaude, reposante. Mêmes garanties de contraste que Jour. */
+  color-scheme: light;
+  --c-bg: #f1e4c9;
+  --c-bg-deep: #eadcbd;
+  --c-surface: #f8eed9;
+  --c-raised: #fcf5e5;
+  --c-line: #d6c39d;
+  --c-ink: #262f3b;
+  --c-ink-soft: #424c59;
+  --c-ink-faint: #565e67;
+  --c-cap: #28628d;
+  --c-cap-soft: #dfe8ee;
+  --c-buoy: #a1411d;
+  --c-buoy-soft: #f2ddcd;
+  --c-wax: #e9b04a;
+  --c-wax-soft: #f7e6bf;
+  --c-kelp: #236b58;
+  --c-kelp-soft: #dae9da;
+  --c-copper: #97501d;
+  --c-copper-soft: #f2dfc7;
+  --c-lilac: #5f53ac;
+  --c-lilac-soft: #e6e1f2;
+  --c-sea: #d8e5df;
+  --c-hint: #85530c;
+  --c-hint-soft: #f7e6bf;
+  --c-shadow: rgb(43 52 64 / 0.07);
+  --c-shadow-strong: rgb(43 52 64 / 0.18);
+  --c-grain-opacity: 0.06;
+}
+
+:root[data-theme="soir"] {
+  color-scheme: dark;
+  --c-bg: #0e1b2a;
+  --c-bg-deep: #0a1520;
+  --c-surface: #15283b;
+  --c-raised: #1d3550;
+  --c-line: #2c4560;
+  --c-ink: #eaf1f5;
+  --c-ink-soft: #a9bccd;
+  --c-ink-faint: #8ba5bb;
+  --c-cap: #5bb0f0;
+  --c-cap-soft: #1b3a57;
+  --c-buoy: #ff8a65;
+  --c-buoy-soft: #3a2a2c;
+  --c-wax: #ffd166;
+  --c-wax-soft: #3a3523;
+  --c-kelp: #5ed3b0;
+  --c-kelp-soft: #173c3c;
+  --c-copper: #ffb575;
+  --c-copper-soft: #3b2b20;
+  --c-lilac: #a99bff;
+  --c-lilac-soft: #272a52;
+  --c-sea: #173450;
+  --c-hint: #ffc46b;
+  --c-hint-soft: #3a3523;
+  --c-on-kelp: #0b1b2b;
+  --c-on-wax: #16324a;
+  --c-scrim: rgb(5 10 18 / 0.6);
+  --c-shadow: rgb(0 0 0 / 0.25);
+  --c-shadow-strong: rgb(0 0 0 / 0.55);
+  --c-grain-opacity: 0.04;
+}
+
+/* ---------- Couleur préférée de l'enfant (bouton principal & surlignages) ---------- */
+
+:root {
+  --c-accent: var(--c-cap);
+  --c-accent-deep: color-mix(in oklab, var(--c-cap) 78%, black);
+  --c-accent-soft: var(--c-cap-soft);
+  --c-on-accent: #ffffff;
+}
+:root[data-accent="corail"] {
+  --c-accent: var(--c-buoy);
+  --c-accent-deep: color-mix(in oklab, var(--c-buoy) 76%, black);
+  --c-accent-soft: var(--c-buoy-soft);
+}
+:root[data-accent="menthe"] {
+  --c-accent: var(--c-kelp);
+  --c-accent-deep: color-mix(in oklab, var(--c-kelp) 76%, black);
+  --c-accent-soft: var(--c-kelp-soft);
+}
+:root[data-accent="lilas"] {
+  --c-accent: var(--c-lilac);
+  --c-accent-deep: color-mix(in oklab, var(--c-lilac) 76%, black);
+  --c-accent-soft: var(--c-lilac-soft);
+}
+:root[data-accent="soleil"] {
+  --c-accent: var(--c-wax);
+  --c-accent-deep: color-mix(in oklab, var(--c-wax) 70%, #5a3a00);
+  --c-accent-soft: var(--c-wax-soft);
+  --c-on-accent: #16324a;
+}
+:root[data-theme="soir"] {
+  --c-on-accent: #0b1b2b;
+}
+/* Anneau de focus clavier : la couleur préférée, sauf le soleil sur fond clair (jaune sur crème : 1,6:1, invisible). */
+:root[data-accent="soleil"]:not([data-theme="soir"]) {
+  --c-focus: var(--c-ink);
+}
+
+/* ---------- Univers (habillage de la carte, jamais de la structure) ---------- */
+
+:root,
+:root[data-univers="horizon"] {
+  --u-1: #1f6fb2; /* trait principal */
+  --u-2: #cfe6e8; /* fond de scène */
+  --u-3: #f4b942; /* repère / lumière */
+  --u-4: #23806a; /* relief */
+}
+:root[data-univers="traversee"] {
+  --u-1: #1f4e79;
+  --u-2: #bfdde3;
+  --u-3: #c9441c;
+  --u-4: #f4b942;
+}
+:root[data-univers="falaise"] {
+  --u-1: #c97b3d;
+  --u-2: #efe4d3;
+  --u-3: #2f5d50;
+  --u-4: #e25f4a;
+}
+:root[data-univers="orbite"] {
+  --u-1: #3b3a8f;
+  --u-2: #dcd8f5;
+  --u-3: #ffd166;
+  --u-4: #8f7bff;
+}
+:root[data-univers="circuit"] {
+  --u-1: #2e2e36;
+  --u-2: #e5e3dc;
+  --u-3: #e5484d;
+  --u-4: #f4b942;
+}
+:root[data-theme="soir"][data-univers="traversee"],
+:root[data-theme="soir"][data-univers="horizon"] {
+  --u-1: #5bb0f0;
+  --u-2: #173450;
+  --u-3: #ff8a65;
+  --u-4: #ffd166;
+}
+:root[data-theme="soir"][data-univers="falaise"] {
+  --u-1: #e0965a;
+  --u-2: #223349;
+  --u-3: #6fb39e;
+  --u-4: #ff7a63;
+}
+:root[data-theme="soir"][data-univers="orbite"] {
+  --u-1: #a99bff;
+  --u-2: #1a1c45;
+  --u-3: #ffd166;
+  --u-4: #6cc6ff;
+}
+:root[data-theme="soir"][data-univers="circuit"] {
+  --u-1: #d9d9e0;
+  --u-2: #22222a;
+  --u-3: #ff5c61;
+  --u-4: #ffd166;
+}
+
+/* ---------- Paliers d'âge ---------- */
+
+:root,
+:root[data-age="aventurier"] {
+  --fs-base: 18px;
+  --r-card: 22px;
+  --r-btn: 16px;
+  --target: 48px;
+  --gap: 1.25rem;
+  --font-display-active: var(--font-bricolage), var(--font-lexend), system-ui, sans-serif;
+  --display-weight: 750;
+  --display-tracking: -0.02em;
+}
+:root[data-age="explorateur"] {
+  --fs-base: 21px;
+  --r-card: 30px;
+  --r-btn: 24px;
+  --target: 58px;
+  --gap: 1.5rem;
+  --font-display-active: var(--font-fredoka), var(--font-lexend), system-ui, sans-serif;
+  --display-weight: 600;
+  --display-tracking: 0;
+}
+:root[data-age="pilote"] {
+  --fs-base: 16.5px;
+  --r-card: 14px;
+  --r-btn: 12px;
+  --target: 44px;
+  --gap: 1rem;
+  --font-display-active: var(--font-bricolage), var(--font-lexend), system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.025em;
+}
+
+/* ---------- Police de lecture & espacement ---------- */
+
+:root,
+:root[data-font="lexend"] {
+  --font-body-active: var(--font-lexend), system-ui, sans-serif;
+}
+:root[data-font="atkinson"] {
+  --font-body-active: var(--font-atkinson), system-ui, sans-serif;
+}
+:root[data-font="andika"] {
+  --font-body-active: var(--font-andika), system-ui, sans-serif;
+}
+
+html {
+  font-size: calc(var(--fs-base) * var(--text-scale, 1));
+  background: var(--c-bg);
+  /* Un double tap rapide (le pavé du code « 1122 », « Continuer » en double, les jeux à cibles) ne zoome plus la page sur iPad et iPhone ;
+     le pincement reste possible. Tirer vers le bas en haut de page ne recharge plus l'application installée sur Android (la mission en
+     cours, l'énoncé collé, les brouillons du formulaire seraient perdus). */
+  touch-action: manipulation;
+  overscroll-behavior-y: contain;
+  /* Le focus clavier (et un lien vers une ancre) ne se cache pas sous l'en-tête collé ni sous la barre fixe du bas : leurs
+     hauteurs sont mesurées par les coques (voir `src/ui/shell/chromeInsets.ts`). 0 quand aucune barre n'est affichée. */
+  scroll-padding-top: var(--chrome-top, 0px);
+  scroll-padding-bottom: var(--chrome-bottom, 0px);
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-body-active);
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  word-spacing: 0.04em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-spacing="large"] body {
+  letter-spacing: 0.06em;
+  word-spacing: 0.16em;
+  line-height: 1.75;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display-active);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.15;
+  font-variation-settings: "opsz" 48;
+}
+
+/*
+ * Retours à la ligne. Un titre sur deux lignes se coupe en deux moitiés égales (plus de « Passez maintenant l'écran à / Léa. ») ;
+ * un paragraphe ne laisse plus un mot, ni un « ? », seul sur sa dernière ligne (« Tu as récupéré une copie notée / ? »). Seul le
+ * style du retour change (`text-wrap-style`, pas le raccourci `text-wrap`) : un `whitespace-nowrap` ou un `truncate` garde son
+ * effet. Hors calque comme le reste de cette feuille : une classe `text-balance` posée sur un paragraphe n'y changerait rien, la
+ * poser sur un `span` intérieur. Un navigateur qui ne connaît pas ces valeurs garde le retour habituel.
+ */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap-style: balance;
+}
+p,
+li,
+dt,
+dd,
+blockquote,
+figcaption,
+label,
+summary {
+  text-wrap-style: pretty;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--c-wax) 55%, transparent);
+  color: var(--c-ink);
+}
+
+/* Focus toujours visible, jamais ambigu (navigation clavier AZERTY). */
+:focus-visible {
+  outline: 3px solid var(--c-focus, var(--c-accent));
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* Le contenu principal reçoit le focus quand on arrive par « Aller au contenu » : pas de cadre autour de toute la page. */
+main[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+/* Une section ancrée reçoit le focus d'un lien « #ancre » : pas de cadre autour de toute la carte (souvent plus haute que l'écran).
+   Même chose pour une section rangée en ligne repliable d'une liste groupée (`details`). */
+section[tabindex="-1"]:focus-visible,
+details[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+/* Les titres reçoivent le focus par programme (annonce aux lecteurs d'écran) : pas de cadre visuel. */
+:is(h1, h2, h3)[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+/* Grain papier très léger sur le fond (esthétique gouache, désactivé en contraste élevé). */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--c-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Bloc de lecture : 60 caractères max, aligné à gauche (jamais justifié). */
+.reading {
+  max-width: 60ch;
+  text-align: left;
+}
+
+/* Cible minimale adaptée à l'âge et au pointeur (trackpad = cibles plus grandes). */
+.tap {
+  min-height: var(--target);
+  min-width: var(--target);
+}
+:root[data-pointer="trackpad"] .tap {
+  min-height: max(var(--target), 52px);
+  min-width: max(var(--target), 52px);
+}
+
+/* Bouton « épais » : ombre pleine qui s'écrase à l'appui (tactilité satisfaisante). */
+.btn-thick {
+  box-shadow: 0 4px 0 0 var(--btn-depth, var(--c-accent-deep));
+  transform: translateY(0);
+  transition:
+    transform 90ms ease-out,
+    box-shadow 90ms ease-out,
+    filter 150ms ease-out;
+}
+.btn-thick:hover {
+  filter: brightness(1.04);
+}
+.btn-thick:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 var(--btn-depth, var(--c-accent-deep));
+}
+
+/*
+ * Retour d'appui : la cible réagit dès que le doigt la touche, pas au relâcher. `hover:` ne s'applique qu'aux appareils qui
+ * survolent (Tailwind 4) : au doigt, une icône, un bouton discret, un onglet ou une carte ne bougeait pas avant le changement
+ * d'écran (seul le surlignage gris du navigateur clignotait), et l'enfant retapait.
+ * - `press` (boutons, icônes, onglets) : la cible s'enfonce un peu et se teinte. La teinte est un dégradé uni posé en image de
+ *   fond, PAR-DESSUS la couleur : un bouton teinté garde sa couleur, un bouton transparent fonce (Jour) ou s'éclaire (Soir).
+ * - `press-surface` (cartes) : une grande surface bouge moins ; son bord prend la couleur préférée, comme au survol.
+ * La propriété `scale` (et non `transform`) s'ajoute aux translations déjà posées. Enfoncement en 70 ms, retour en 180 ms.
+ * Mouvement réduit : rien ne bouge ; la teinte reste, et une carte se voile un peu.
+ */
+:root {
+  --press-tint: color-mix(in oklab, var(--c-ink) 10%, transparent);
+}
+.press,
+.press-surface {
+  -webkit-tap-highlight-color: transparent;
+  --press-scale: 0.95;
+  transition-property: scale, translate, color, background-color, border-color, box-shadow, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.press-surface {
+  --press-scale: 0.985;
+}
+.press:active:not(:disabled, [aria-disabled='true']),
+.press-surface:active:not(:disabled, [aria-disabled='true']) {
+  scale: var(--press-scale);
+  background-image: linear-gradient(var(--press-tint), var(--press-tint));
+  transition-duration: 70ms;
+}
+.press-surface:active:not(:disabled, [aria-disabled='true']) {
+  border-color: var(--c-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .press,
+  .press-surface {
+    --press-scale: 1;
+  }
+  .press-surface:active:not(:disabled, [aria-disabled='true']) {
+    opacity: 0.85;
+  }
+}
+:root[data-motion='reduced'] :is(.press, .press-surface) {
+  --press-scale: 1;
+}
+:root[data-motion='reduced'] .press-surface:active:not(:disabled, [aria-disabled='true']) {
+  opacity: 0.85;
+}
+
+/*
+ * Ligne d'une liste groupée (titre d'un volet repliable des Réglages ou du Journal) : elle se teinte dès l'appui, de la même
+ * teinte que `press`, mais ne s'enfonce pas : une ligne pleine largeur, dont le contenu s'ouvre dessous, ne doit pas bouger.
+ */
+.press-row {
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 180ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.press-row:active {
+  background-image: linear-gradient(var(--press-tint), var(--press-tint));
+  transition-duration: 70ms;
+}
+/* La ligne touche ses voisines et le cadre de la liste : son contour de focus se trace à l'intérieur, pas par-dessus elles.
+   (Ici et non en utilitaire Tailwind : la règle `:focus-visible` plus haut, hors couche, l'emporterait.) */
+.press-row:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Barre de défilement discrète. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line) transparent;
+}
+
+/*
+ * Liste qui défile dans son propre cadre (rail de navigation de l'enfant quand le texte est agrandi) :
+ * une ombre en haut et en bas montre qu'il reste des choses hors de vue, et disparaît en bout de course.
+ * Les « caches » (attachement local) recouvrent l'ombre quand on est au bord ; ils prennent la couleur du rail.
+ */
+.scroll-hint {
+  background:
+    linear-gradient(var(--c-surface) 30%, transparent) top / 100% 1.6rem no-repeat local,
+    linear-gradient(transparent, var(--c-surface) 70%) bottom / 100% 1.6rem no-repeat local,
+    radial-gradient(farthest-side at 50% 0, var(--c-shadow-strong), transparent) top / 100% 0.7rem no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, var(--c-shadow-strong), transparent) bottom / 100% 0.7rem no-repeat scroll;
+}
+
+/*
+ * Télécommande (RemoteDock.tsx) : les icônes seules (palier Épuré) gardent leur `title` au survol ;
+ * au focus clavier, le même texte s'affiche en infobulle (écrans assez larges pour que la barre ne défile plus).
+ */
+@media (min-width: 48rem) {
+  nav[data-remote-dock] {
+    overflow: visible;
+  }
+  nav[data-remote-dock] > button[title]:focus-visible::after {
+    content: attr(title);
+    position: absolute;
+    bottom: calc(100% + 0.7rem);
+    left: 50%;
+    z-index: 40;
+    width: max-content;
+    max-width: min(20rem, 70vw);
+    padding: 0.45rem 0.7rem;
+    border-radius: 0.7rem;
+    background: var(--c-ink);
+    color: var(--c-bg);
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: left;
+    box-shadow:
+      0 2px 4px var(--c-shadow),
+      0 18px 40px -18px var(--c-shadow-strong);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .grain::before {
+    display: none;
+  }
+  .btn-thick {
+    box-shadow: none;
+    border: 2px solid ButtonText;
+  }
+  /* Contraste élevé : tout fond est remplacé par celui de la page. Une jauge (piste ET remplissage, tous deux des fonds) devenait
+     invisible : on lui rend un contour et un remplissage aux couleurs du système. */
+  [role='meter'] {
+    border: 1px solid CanvasText;
+  }
+  [role='meter'] > * {
+    forced-color-adjust: none;
+    background: Highlight !important;
+  }
+  /* La pastille de légende d'un graphique garde sa couleur : c'est elle qui dit quelle série est quelle couleur des barres
+     (les tracés du graphique, eux, la gardent). */
+  ul[aria-label='Légende'] > li > span {
+    forced-color-adjust: none;
+  }
+  /* Un choix (Segmented, boutons à bascule, onglets) et la page courante d'une navigation ne se distinguaient que par une
+     couleur de fond ou de bordure : en contraste élevé, le choisi avait les mêmes bordure, fond et texte que les autres.
+     Un second trait (le contour, absent des autres) et un soulignement le disent sans couleur ; au focus, le contour du focus reste
+     seul (il ne doit pas ressembler à celui d'un choix). */
+  [role='radio'][aria-checked='true']:not(:focus-visible),
+  [role='tab'][aria-selected='true']:not(:focus-visible),
+  button[aria-pressed='true']:not(:focus-visible),
+  [role='switch'][aria-checked='true']:not(:focus-visible) {
+    outline: 3px solid Highlight;
+    outline-offset: 1px;
+  }
+  /* Un interrupteur : sa piste et son bouton rond sont deux fonds, que le contraste élevé remplace tous deux par celui de la page.
+     Éteint ou allumé, c'était la même pastille vide (mesuré dans Chrome). Le bouton rond (l'unique enfant, vide, de l'interrupteur
+     du kit) garde une couleur du système et se lit à gauche (éteint) ou à droite (allumé) ; allumé, l'interrupteur prend en plus le
+     contour des autres choix. */
+  [role='switch'] > span:only-child:empty {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+  /* L'étape en cours d'un parcours (pastilles « 1.1 1.2 1.3 1.4 » du Permis PC, repères d'une rencontre ou d'une leçon) ne se
+     distinguait des autres que par un fond : quatre pastilles identiques (mesuré dans Chrome). Le même contour que le choix
+     sélectionné le dit sans couleur. */
+  [aria-current='step']:not(:focus-visible) {
+    outline: 3px solid Highlight;
+    outline-offset: 1px;
+  }
+  [aria-current='page']:not(:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  /* Les quatre pastilles du pavé du code parent : une pastille pleine n'est qu'un fond, que le contraste élevé remplace par celui de la
+     page ; les quatre anneaux étaient identiques et rien ne montrait combien de chiffres étaient saisis. La pleine prend une couleur du
+     système, les vides gardent leur anneau. */
+  [data-pin-dot='filled'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+  }
+}
+
+/*
+ * Mouvement réduit (préférence système OU réglage Confort de l'enfant). Plus rien ne glisse, ne grandit ni ne tourne : les
+ * transformations, tailles et positions changent d'un coup. Mais une couleur, un fond ou une opacité qui change le fait en un fondu
+ * court (150 ms) au lieu d'une coupure sèche, comme les fondus de `CalmMotionConfig`. Les animations en boucle restent coupées.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity, color, background-color, border-color, outline-color, text-decoration-color, fill, stroke !important;
+    transition-duration: 150ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-property: opacity, color, background-color, border-color, outline-color, text-decoration-color, fill, stroke !important;
+  transition-duration: 150ms !important;
+  transition-delay: 0s !important;
+}
+/* L'appui se voit tout de suite, même en fondu : la cible s'assombrit sans attendre, le retour au repos garde le fondu. */
+@media (prefers-reduced-motion: reduce) {
+  :is(.press, .press-surface):active {
+    transition-duration: 0s !important;
+  }
+}
+:root[data-motion="reduced"] :is(.press, .press-surface):active {
+  transition-duration: 0s !important;
+}
+
+/* [TOME 1 §3.2.1] Impression de la bandelette PAP de 16 cm. */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0.5cm !important;
+  }
+  /* Le fond de la page (crème ou nuit à l'écran) et le grain posé par-dessus ne s'impriment pas. */
+  html {
+    background: #ffffff !important;
+  }
+  .grain::before {
+    display: none !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #pap-16cm-printable-strip,
+  #pap-16cm-printable-strip *,
+  #fiche-imprimable,
+  #fiche-imprimable * {
+    visibility: visible;
+  }
+}
+
+/*
+ * `visibility: hidden` cache sans libérer la place : l'écran entier (en-tête, télécommande, cartes de fin de mission) occupait
+ * encore sa hauteur et la feuille sortait avec une, parfois deux pages blanches après la bandelette. Quand le navigateur sait
+ * `:has()`, tout ce qui n'est NI la bandelette, NI son contenu, NI ce qui la contient disparaît vraiment. Sans `:has()`, la règle
+ * ci-dessus reste seule (même rendu qu'avant), d'où le `@supports`. La bandelette garde sa place et ses 16 cm.
+ */
+@supports selector(:has(*)) {
+  @media print {
+    html,
+    body {
+      height: auto !important;
+      min-height: 0 !important;
+    }
+    body :not(#pap-16cm-printable-strip, #pap-16cm-printable-strip *, :has(#pap-16cm-printable-strip),
+      #fiche-imprimable, #fiche-imprimable *, :has(#fiche-imprimable)) {
+      display: none !important;
+    }
+    body :has(#pap-16cm-printable-strip),
+    body :has(#fiche-imprimable) {
+      height: auto !important;
+      min-height: 0 !important;
+      overflow: visible !important;
+    }
+  }
+}
+
+/* ---------- Navigation : pas de menu de l'iPhone sous le doigt ---------- */
+
+/* Un appui long sur un lien de navigation ouvre le menu de l'iPhone et de l'iPad (aperçu de la page, « Copier le lien », « Ouvrir dans
+   un nouvel onglet ») et sélectionne le texte de l'onglet, au lieu de simplement ouvrir la page. Les liens de la navigation ne sont pas
+   du texte à copier. (Les liens du contenu gardent leur menu.) */
+.nav-sans-menu a,
+.nav-sans-menu button,
+a.nav-sans-menu {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------- Très petite fenêtre : les barres ne restent plus collées ---------- */
+
+/* 320 × 256 pixels est ce que laisse un écran de 1280 × 1024 zoomé à 400 % (WCAG 1.4.10, redistribution du contenu). Un en-tête collé
+   en haut et une barre fixe en bas y prennent toute la hauteur : il ne reste aucune ligne de contenu à lire. Sous 320 px de haut, elles
+   se posent dans le flux de la page (en haut et en bas de celle-ci) et ne retiennent plus de marge de défilement. Seuil en pixels et
+   non en rem : le rem de l'application grandit avec le texte, la hauteur de la fenêtre non. Non rangé dans un calque : il l'emporte
+   sur les classes `sticky` et `fixed`. */
+@media (max-height: 320px) {
+  [data-barre] {
+    position: static;
+  }
+  html {
+    scroll-padding-top: 0;
+    scroll-padding-bottom: 0;
+  }
+}
+
+@media print {
+  #pap-16cm-printable-strip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 16cm !important;
+    max-width: 16cm !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: 1.5px dashed #475569 !important;
+    padding: 0.4cm !important;
+  }
+  .pap-teacher-margin-col {
+    width: 3.5cm !important;
+    min-width: 3.5cm !important;
+    max-width: 3.5cm !important;
+  }
+  /* La fiche d'une leçon : une page à ranger dans le cahier, un bloc jamais coupé entre deux pages. Encre sombre sur blanc quel
+     que soit le thème de l'écran (en thème nuit, les textes clairs disparaîtraient sur le papier) ; les encadrés passent en traits,
+     qui s'impriment même sans « graphiques d'arrière-plan ». La règle de lecture sert à l'écran : sur papier, toutes les lignes
+     s'impriment nettes, sans ses flèches. */
+  #fiche-imprimable,
+  #fiche-imprimable * {
+    color: #0f172a !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    box-shadow: none !important;
+  }
+  #fiche-imprimable {
+    max-width: none !important;
+  }
+  #fiche-imprimable [data-fiche-bloc] {
+    break-inside: avoid;
+    border: 1px solid #94a3b8 !important;
+  }
+  #fiche-imprimable [data-fiche-key-point] {
+    border: 1.5px solid #0f172a !important;
+    border-left-width: 5px !important;
+  }
+  #fiche-imprimable [data-fiche-objective],
+  #fiche-imprimable [data-fiche-memory-hook] {
+    border: 1px dashed #475569 !important;
+  }
+  #fiche-imprimable mark {
+    text-decoration: underline 2px;
+    text-underline-offset: 3px;
+  }
+  #fiche-imprimable [aria-label^='Règle de lecture'] {
+    display: none !important;
+  }
+}
+
+/* Sur téléphone, les libellés suivent le réglage de lecture et peuvent passer à la ligne. */
+.child-nav-item {
+  flex: 1 0 min-content; min-width: 44px; min-height: 48px; flex-direction: column;
+  align-items: center; justify-content: flex-start; gap: .15rem; border-radius: .65rem;
+  padding: .15rem 1px; text-align: center; font-size: .75rem; font-weight: 600;
+  line-height: 1.2; overflow-wrap: normal; color: var(--c-ink-soft);
+}
+.child-nav-icon { display: grid; place-items: center; padding: .15rem .25rem; border-radius: 2rem; }
+.child-nav-icon svg { width: 1.25rem; height: 1.25rem; }
+.child-nav-item:is([aria-current], [data-current]) { color: var(--c-ink); }
+.child-nav-item:is([aria-current], [data-current]) .child-nav-icon { background: var(--c-accent-soft); }
+
+.lecture-graphique-trait { stroke-dasharray: 1; animation: suivre-graphique .55s ease-out backwards; }
+@keyframes suivre-graphique { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.instrument-lecture .instrument-mobile {
+  transform: var(--position-instrument);
+  transition: transform .42s cubic-bezier(.22,.62,.32,1);
+}
+.instrument-lecture[data-instrument="balance"] .instrument-mobile { transform-origin: 180px 156px; }
+
+/* Un appui suit une portion du circuit. La portion reste visible quand le mouvement est réduit. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .meter-current-trace {
+    stroke-dasharray: 1;
+    animation: meter-trace-wire 650ms ease-out both;
+  }
+}
+@keyframes meter-trace-wire {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.compas-rotation { transform: rotate(var(--angle-compas, 0deg)); }
+.compas-diametre { opacity: var(--diametre-compas, 1); }
+.compas-trace { stroke-dashoffset: var(--reste-compas, 0); }

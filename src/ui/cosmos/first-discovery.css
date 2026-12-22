@@ -1,0 +1,127 @@
+.first-look-card, .first-look { display: grid; gap: .8rem; }
+.first-look-card { border: 1px solid var(--c-line); border-radius: 1rem; background: var(--c-surface); padding: clamp(.8rem, 3vw, 1.4rem); }
+.first-look { max-width: 40rem; }
+.first-look:has(.observation-intro) { max-width: 52rem; margin-inline: auto; }
+.first-look-graphic { border-radius: .8rem; overflow: hidden; background: #142538; color: #f5f4ee; padding: .6rem; }
+.first-look-graphic svg { display: block; width: 100%; height: auto; max-height: 15rem; }
+.first-look-graphic .sky-manipulation { margin: 0; padding: 0; background: transparent; border: 0; }
+.first-look-graphic .cosmos-lengths { color: #f5f4ee; }
+.first-look-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .65rem; }
+.first-look-pair figcaption { font-weight: 650; line-height: 1.35; margin-bottom: .35rem; }
+.first-look-pair .sky-clock { display: grid; justify-items: start; gap: .15rem; margin-block: .25rem; }
+.first-look-pair .sky-clock svg { width: 50px; height: 50px; }
+.first-look-pair p { font-size: .95rem; }
+.first-look-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.first-look-actions button { min-height: 44px; }
+.first-look-actions button[aria-pressed=true] { opacity: 1; background: transparent; border: 1px dashed var(--c-ink-soft); color: var(--c-ink-soft); }
+.first-look-reading { border-inline-start: .2rem solid #4a94a4; padding-inline-start: .75rem; }
+.first-look-heading { display:flex; align-items:center; gap:.8rem; }
+.first-look-heading img { width:3.4rem; height:3.4rem; object-fit:cover; border-radius:.8rem; }
+.first-look-heading h1 { font-size:1.2rem; font-weight:700; }
+
+.guided-discovery-layout { display: grid; gap: .85rem; align-items: start; }
+.guided-discovery-layout > * { min-width: 0; }
+.guided-answers { display: grid; gap: .45rem; min-width: 0; }
+.guided-answers legend { margin-bottom: .45rem; font-weight: 650; }
+.guided-answers button { justify-content: flex-start; text-align: left; }
+.guided-answers button[aria-pressed="true"] { outline: 2px solid var(--c-accent); outline-offset: -2px; }
+.guided-clue { padding: .65rem .8rem; border-inline-start: 3px solid var(--c-accent); background: var(--c-accent-soft); }
+.guided-clue p + p { margin-top: .35rem; }
+@media (min-width: 1024px) {
+  .guided-next-action { position: sticky; bottom: .65rem; z-index: 3; width: fit-content; margin-inline-start: auto; }
+  .guided-discovery-layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(.9rem, 2.2vw, 2rem); }
+}
+
+.season-views { display: grid; gap: .5rem; color: #f3f3ea; background: #142538; border-radius: .8rem; padding: .55rem; }
+.season-views > figure { display: grid; gap: .25rem; }
+.season-views svg { display: block; width: 100%; height: auto; border-radius: .45rem; }
+.season-views .season-orbit { background: #071423; max-height: clamp(11rem,23vw,16rem); }
+.season-views > figure > figcaption { font-size: .85rem; line-height: 1.3; }
+.season-views .first-look-pair p { font-size: .88rem; font-variant-numeric: tabular-nums; }
+
+.comet-passage { margin: 0; background: #111e30; color: #f2f4f7; border-radius: .8rem; overflow: hidden; }
+.comet-passage svg { display: block; width: 100%; height: auto; max-height: 21rem; background:#071423; }
+.comet-passage figcaption { display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: center; padding: .5rem; font-size: .87rem; }
+.comet-passage figcaption span { display: inline-flex; gap: .35rem; align-items: center; }
+.comet-passage i { display: inline-block; width: 1.1rem; }
+.comet-gas { border-top: .2rem solid #9cdbff; }
+.comet-dust { border-top: .22rem dotted #ffdaa0; }
+
+.rotation-evidence { display:grid; gap:.55rem; padding:.65rem; border-radius:.75rem; background:#101d30; color:#f2f3ea; }
+.rotation-evidence svg { width:100%; max-height:19rem; background:#071423; }
+.rotation-evidence .cosmos-scale { color:#c7d7e8; }
+.rotation-evidence .cosmos-lengths > div:first-of-type .cosmos-length-track span { background:#ffd58c; }
+.rotation-evidence .cosmos-lengths > .cosmos-reading:nth-of-type(2) .cosmos-length-track span { background:repeating-linear-gradient(135deg,#92e9ec 0 4px,#4f9ea4 4px 6px); }
+.rotation-evidence .cosmos-lengths > div:first-of-type > div > span { color:#ffdfa8; }
+.rotation-evidence .cosmos-lengths > .cosmos-reading:nth-of-type(2) > div > span { color:#a4f3f0; }
+
+@media (max-width: 32rem) {
+  .season-views .first-look-pair { grid-template-columns: minmax(0,1fr); gap:1rem; }
+  .season-views .first-look-pair figure { display:grid; grid-template-columns: minmax(0,1fr) auto; gap:.3rem; }
+  .season-views .first-look-pair :is(svg,.season-day-strip) {grid-column:1/-1}
+  .season-views .first-look-pair p {grid-row:1;grid-column:2}
+  .season-views .first-look-pair svg { max-height:9.5rem; }
+}
+
+.discovery-compare-trigger {
+  display: inline-flex; gap: .55rem; align-items: center; justify-content: center;
+  font-weight: 650; color: var(--c-accent); min-height: 44px;
+  padding: .5rem .85rem; border: 1.5px solid currentColor; border-radius: .75rem;
+  justify-self: start;
+}
+.discovery-compare-trigger:hover { background: var(--c-accent-soft); }
+html:has(.discovery-compare[open]) { overflow: hidden; }
+.discovery-compare {
+  width: min(74rem, 97vw); max-width: none; max-height: 95dvh; margin: auto;
+  background: #0b182a; color: #f5f8ff; border: 1px solid #475f75;
+  border-radius: 1rem; padding: 0 clamp(.55rem,1.5vw,1.15rem) 1rem;
+  overscroll-behavior: contain;
+}
+.discovery-compare::backdrop { background: #020816d9; }
+.discovery-compare header {
+  display: flex; align-items: center; gap: .6rem; justify-content: space-between;
+  padding-block: .7rem; position: sticky; top: 0; z-index: 1; background: #0b182a;
+}
+.discovery-compare h3 { font-weight: 650; line-height: 1.4; font-size: clamp(1rem, 1.6vw, 1.2rem); }
+.discovery-compare button {
+  display: flex; align-items: center; justify-content: center; min-height: 44px; gap: .2rem;
+  border: 1px solid #61768e; border-radius: .6rem; background: #14283f; color: #fff;
+  padding: .35rem clamp(.45rem,1vw,.85rem); font-size: .95rem; font-weight: 600;
+}
+.discovery-compare button:focus-visible { outline: 3px solid #ffdc8c; outline-offset: 2px; }
+.discovery-switch { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:.8rem; }
+.discovery-switch button[aria-pressed=true] { color:#081c30; background:#99eae4; border-color:#99eae4; }
+.discovery-snapshots { display:grid; gap:.8rem; max-width:52rem; margin-inline:auto; }
+.discovery-snapshots > figure { min-width:0; margin:0; }
+.discovery-snapshots > figure > figcaption {
+  display:flex; gap:.6rem; align-items:center; font-weight:650; line-height:1.35; margin-bottom:.55rem;
+}
+.discovery-snapshots > figure > figcaption span {
+  display:grid; place-items:center; flex:none; width:1.65rem; height:1.65rem;
+  color:#112139; background:#ffdf9a; border-radius:50%;
+}
+.discovery-snapshots > figure + figure > figcaption span { background:#99eae4; }
+.discovery-snapshots .first-look-graphic > svg,
+.discovery-snapshots .sunset-panorama,
+.discovery-snapshots .comet-passage svg { max-height: none; }
+@media (min-width: 52rem) {
+  .discovery-snapshots[data-pair=true] { grid-template-columns: repeat(2, minmax(0,1fr)); max-width:none; }
+  .discovery-snapshots[data-pair=true] > figure { display:grid; grid-template-rows:subgrid; grid-row:span 2; align-content:start; }
+  .discovery-snapshots[data-pair=true] > figure > figcaption { margin:0; }
+}
+.discovery-snapshots .season-views { padding:0; }
+.discovery-snapshots .season-views .first-look-pair {
+  grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem;
+}
+.discovery-snapshots .season-views .first-look-pair figure { display:block; min-width:0; }
+.discovery-snapshots .season-views .first-look-pair p { margin-top:.3rem; }
+.discovery-snapshots .season-views .first-look-pair figcaption { font-size:clamp(.85rem,3vw,1rem); }
+.discovery-snapshots .rotation-evidence { padding:.35rem; }
+.discovery-snapshots .rotation-evidence svg { max-height:none; }
+.discovery-snapshots .first-look-pair .sky-clock svg { width:44px; height:44px; }
+@media (max-width:32rem) {
+  .discovery-snapshots .comet-passage figcaption { gap:.25rem .6rem; padding:.45rem .15rem; }
+}
+@media (max-height:30rem) {
+  .discovery-compare header { position:static; }
+}

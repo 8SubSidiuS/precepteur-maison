@@ -1,0 +1,20 @@
+name: Signaler un problème
+description: Indiquez la version, le système, le navigateur, les étapes fictives, le résultat attendu et le résultat obtenu.
+body:
+  - type: markdown
+    attributes:
+      value: "Ce formulaire est public. Pour un problème de sécurité ou de confidentialité, suivez SECURITY.md."
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Signaler un problème
+      description: Indiquez la version, le système, le navigateur, les étapes fictives, le résultat attendu et le résultat obtenu.
+    validations:
+      required: true
+  - type: checkboxes
+    id: discretion
+    attributes:
+      label: Avant de publier
+      options:
+        - label: Je ne joins aucun nom, document, photo, lien privé, journal, code ou donnée d’élève.
+          required: true

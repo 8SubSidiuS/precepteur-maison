@@ -1,0 +1,57 @@
+.sky-story.orbit-story {padding:clamp(.85rem,2.8vw,1.65rem);background:linear-gradient(145deg,#142737,#0e1c2c 55%,#101e30);border:1px solid #304352;gap:.85rem}
+.orbit-story header p {margin-top:.45rem;color:#c9d5de}
+.orbit-launch,.orbit-tabs,.orbit-legend,.orbit-actions {display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.orbit-launch button,.orbit-tabs button,.orbit-action {min-height:2.75rem;padding:.38rem .75rem;border-radius:.5rem;color:#d9e5e8;border:1px solid #465963;font-size:.85rem}
+.orbit-launch button[aria-pressed=true],.orbit-tabs button[aria-pressed=true] {color:#c4fff3;background:#21423f;border-color:#85c9bb}
+.orbit-launch button:hover,.orbit-tabs button:hover,.orbit-action:hover {border-color:#b4cacd}
+.orbit-story button:focus-visible,.orbit-story input:focus-visible {outline:3px solid #ffe0a6;outline-offset:3px}
+.orbit-instruments {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(12rem,1fr);background:linear-gradient(110deg,#0a1421,#08131f);border:1px solid #304553;border-radius:.85rem;overflow:hidden}
+.orbit-chart,.orbit-eyepiece {min-width:0}
+.orbit-chart {display:flex;flex-direction:column;justify-content:space-between;padding:.8rem .5rem .65rem}
+.orbit-chart figcaption {padding-left:.5rem;font-weight:600;font-size:.9rem}
+.sky-story svg.orbit-map {width:100%;max-height:22rem;overflow:hidden}
+.orbit-map text {font:10px system-ui,sans-serif;paint-order:stroke;stroke:#0b1723;stroke-width:2.7px;stroke-linejoin:round}
+.orbit-legend {justify-content:center;column-gap:.9rem;font-size:.78rem}
+.orbit-legend span:first-child {color:#91e3d8}.orbit-legend span+span {color:#f6c28b}
+.orbit-eyepiece {background:radial-gradient(ellipse at center,#1b2834,#09121d 73%);border-left:1px solid #30414f;display:flex;flex-flow:column;align-items:center;justify-content:space-between;gap:.4rem;padding:.65rem .5rem .8rem}
+.orbit-tabs {justify-content:center}.orbit-tabs button {min-height:2.75rem;padding:.25rem .6rem;font-size:.8rem}
+.orbit-globe,.sky-story .orbit-solar-window[role=img] {width:min(100%,15rem);aspect-ratio:1;max-height:none}
+.orbit-globe canvas,.orbit-globe .earth-render {display:block;width:100%;height:100%}
+.orbit-eyepiece figcaption {text-align:center;font-weight:600;color:#e0eaf0;font-size:.87rem}
+.orbit-eyepiece small {display:block;font-weight:400;font-size:.75rem;color:#b4c7d1;margin-top:.25rem}
+.orbit-timeline label {display:flex;align-items:center;gap:.75rem;font-size:.88rem;color:#c6d6dd}
+.orbit-timeline input {min-width:0;flex:1;min-height:2.25rem;accent-color:#82d6cb;cursor:pointer}
+.orbit-story .sky-story-readout {font-size:.94rem;color:#f4d298;font-variant-numeric:tabular-nums}
+.orbit-actions .sky-playback {margin:0}.orbit-actions {gap:.45rem}
+.orbit-action {background:#102033}.orbit-action:disabled {opacity:.5}
+.orbit-story .orbit-explanation {color:#e2ebed;max-width:80ch}
+.orbit-story details {font-size:.82rem;color:#b6c8d3}.orbit-story details summary {cursor:pointer;width:fit-content}
+.orbit-story details p {margin-top:.5rem}
+@media (max-width:640px) {
+  .orbit-instruments {grid-template-columns:1fr}
+  .orbit-eyepiece {display:grid;grid-template-columns:minmax(6rem,.7fr) minmax(0,1fr);justify-items:center;align-items:center;border-left:0;border-top:1px solid #30414f;column-gap:.6rem}
+  .orbit-eyepiece .orbit-globe,.orbit-eyepiece .orbit-solar-window[role=img] {grid-area:1/1/3/2;width:min(100%,8rem)}
+  .orbit-eyepiece .orbit-tabs {grid-area:1/2;align-self:end;gap:.2rem}
+  .orbit-eyepiece figcaption {grid-area:2/2;align-self:start}
+  .orbit-legend {font-size:.72rem}
+  .orbit-launch button,.orbit-tabs button {padding-inline:.5rem}
+}
+.orbit-story > .sky-playback {margin:0}
+@media(max-width:640px) {
+  .sky-story.orbit-story {margin-inline:-.6rem;padding:.75rem}
+  .orbit-launch {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
+  .orbit-launch button {padding:.25rem;line-height:1.2}
+  .orbit-chart {padding:.6rem .2rem}
+  .orbit-chart figcaption {padding-left:.25rem}
+  .orbit-eyepiece {grid-template-columns:minmax(5.5rem,.65fr) minmax(0,1fr)}
+  .orbit-tabs button {padding-inline:.38rem}
+}
+.orbit-release-view text {font:600 14px system-ui,sans-serif;paint-order:stroke;stroke:#0a1421;stroke-width:3px;stroke-linejoin:round}
+.orbit-story .orbit-chart {justify-content:flex-start;gap:.55rem}
+.orbit-chart .orbit-explanation {padding-inline:.4rem;font-size:.92rem}
+.orbit-story h3 {font-weight:650;margin-top:.35rem}
+@media(max-width:60rem) {
+  .cosmos-anchor:has(> .orbits-lab) > .guided-next-action {
+    position:sticky;bottom:calc(var(--focus-dock-h,0px) + .5rem);z-index:3;width:fit-content;margin-inline-start:auto;
+  }
+}

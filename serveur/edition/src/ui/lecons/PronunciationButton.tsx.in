@@ -1,0 +1,157 @@
+'use client';
+
+import { Square, Volume2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { create } from 'zustand';
+import { useFamilyStore } from '@/stores/useFamilyStore';
+import { Button } from '@/ui/kit';
+import { stopSpeaking } from '@/ui/lib/speech';
+import { useMascotBus } from '@/ui/mascotte/contract';
+import { VOICE_RATE } from '@/ui/reading/settings';
+import { useReadingSettings } from '@/ui/reading/useReadingSettings';
+import voixCatalogue from './prononciations-catalogue';
+
+type Etat = 'repos' | 'chargement' | 'lecture' | 'rejouer' | 'erreur';
+const DELAI_AUDIO_MS = 8000;
+
+type LectureActive = { cle: string; arreter: () => void };
+const useLectureActive = create<{ lecture: LectureActive | null }>(() => ({ lecture: null }));
+
+export function stopPronunciation() {
+  useLectureActive.getState().lecture?.arreter();
+}
+
+export function PronunciationButton({ lessonId, clipId, word, context }: {
+  lessonId: string;
+  clipId: string;
+  /** Omettre dans le puzzle tant que lire le mot révélerait sa réponse. */
+  word?: string;
+  context?: string;
+}) {
+  const profil = useFamilyStore((s) => s.activeProfileId);
+  const [preferences] = useReadingSettings();
+  const [etat, setEtat] = useState<Etat>('repos');
+  const lecture = useRef<{ annuler: () => void } | null>(null);
+  const cle = JSON.stringify([profil, lessonId, clipId]);
+  const active = useLectureActive(state => state.lecture?.cle === cle);
+
+  useEffect(() => {
+    setEtat('repos');
+    const quitter = () => {
+      if (!lecture.current) return;
+      lecture.current.annuler();
+      setEtat('rejouer');
+    };
+    const masquer = () => {
+      if (document.visibilityState === 'hidden') quitter();
+    };
+    document.addEventListener('visibilitychange', masquer);
+    window.addEventListener('pagehide', quitter);
+    return () => {
+      lecture.current?.annuler();
+      document.removeEventListener('visibilitychange', masquer);
+      window.removeEventListener('pagehide', quitter);
+    };
+  }, [profil, lessonId, clipId]);
+
+  const ecouter = () => {
+    if (!profil || useFamilyStore.getState().activeProfileId !== profil) return;
+    const precedente = useLectureActive.getState().lecture;
+    precedente?.arreter();
+    if (precedente?.cle === cle) {
+      setEtat('rejouer');
+      return;
+    }
+
+    stopSpeaking();
+    setEtat('chargement');
+
+    const audio = new Audio();
+    const arreter = () => finir('rejouer');
+    // Une pause pilotée par le navigateur laisse le même bouton prêt à relancer le mot.
+    const suspendre = () => {
+      if (audio.paused && !audio.ended) arreter();
+    };
+    const erreur = () => finir('erreur');
+    let delai: number | undefined;
+    let enAttente = false;
+    const armerDelai = () => { delai ??= window.setTimeout(erreur, DELAI_AUDIO_MS); };
+    const desarmerDelai = () => {
+      window.clearTimeout(delai);
+      delai = undefined;
+    };
+    const reprendreLecture = () => {
+      if (lecture.current !== session) return;
+      enAttente = false;
+      desarmerDelai();
+      setEtat('lecture');
+    };
+    const attendreDonnees = () => {
+      if (lecture.current !== session) return;
+      enAttente = true;
+      armerDelai();
+      setEtat('chargement');
+    };
+    const session = {
+      annuler: () => {
+        if (lecture.current !== session) return;
+        lecture.current = null;
+        if (useLectureActive.getState().lecture?.arreter === arreter) useLectureActive.setState({ lecture: null });
+        desarmerDelai();
+        arreterSurNarration();
+        audio.removeEventListener('ended', arreter);
+        audio.removeEventListener('pause', suspendre);
+        audio.removeEventListener('error', erreur);
+        audio.removeEventListener('waiting', attendreDonnees);
+        audio.removeEventListener('playing', reprendreLecture);
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+      },
+    };
+    function finir(resultat: Etat) {
+      if (lecture.current !== session) return;
+      session.annuler();
+      setEtat(resultat);
+    }
+    // Le lecteur de consignes signale son démarrage avant de jouer un clip ou de parler.
+    const arreterSurNarration = useMascotBus.subscribe((etat, precedent) => {
+      if (etat.speaking && !precedent.speaking) arreter();
+    });
+    lecture.current = session;
+    useLectureActive.setState({ lecture: { cle, arreter } });
+    audio.addEventListener('ended', arreter);
+    audio.addEventListener('pause', suspendre);
+    audio.addEventListener('error', erreur);
+    audio.addEventListener('waiting', attendreDonnees);
+    audio.addEventListener('playing', reprendreLecture);
+    armerDelai();
+    const rythme = VOICE_RATE[preferences.vitesse] / VOICE_RATE.normale;
+    // La sélection d’une nouvelle source réinitialise la vitesse effective à sa valeur par défaut.
+    audio.defaultPlaybackRate = rythme;
+    audio.playbackRate = rythme;
+    const fourniAvecLeCours = lessonId === voixCatalogue.lessonId && voixCatalogue.clips.some(clip => clip.clipId === clipId);
+    audio.src = fourniAvecLeCours
+      ? '/audio/en/' + clipId + '.mp3'
+      : '/api/agent/lesson-audio?' + new URLSearchParams({ lesson: lessonId, clip: clipId });
+    void audio.play().then(() => {
+      if (!enAttente) reprendreLecture();
+    }).catch(erreur);
+  };
+
+  const cible = word ?? 'le mot';
+  const libelle = active ? 'Arrêter' : etat === 'rejouer' ? 'Réécouter' : etat === 'erreur' ? 'Réessayer' : 'Écouter';
+  return (
+    <div className="min-w-0 space-y-1">
+      <Button variant="secondary" size="sm" icon={active ? <Square /> : <Volume2 />} onClick={ecouter}>
+        {libelle} {word ? <span lang="en">{word}</span> : cible}{context && <span className="sr-only"> {context}</span>}
+      </Button>
+      <div role="status" className={etat === 'chargement' || etat === 'erreur' ? 'text-sm text-ink-soft' : 'sr-only'}>
+        {etat === 'chargement' ? 'Chargement du son…'
+          : etat === 'erreur' ? 'Le son ne marche pas pour le moment. Tu peux continuer la leçon et réessayer plus tard.'
+          : etat === 'rejouer' ? 'Tu peux réécouter.'
+          : null}
+      </div>
+    </div>
+  );
+}

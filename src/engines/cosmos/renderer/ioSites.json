@@ -1,0 +1,13 @@
+[
+  {"id":"boosaule","name":"Boösaule Sud","east":88.826087,"north":-9.876522,"width":175,"bearing":90,"text":"Voici le sommet sud des monts Boösaule. Il s’élève à près de 17 km d’altitude, presque deux fois plus haut que l’Everest."},
+  {"id":"loki","name":"Loki Patera","east":51.2136,"north":13.0083,"width":230,"bearing":65,"text":"Cherche l’île claire au milieu du fond sombre. Loki est un volcan en forme de grand creux, appelé « patera ». Les couleurs viennent des photos des sondes Voyager et Galileo."},
+  {"id":"tohil","name":"Tohil Mons","east":-160.92,"north":-28.597,"width":165,"bearing":105,"text":"Cette montagne très raide se dresse au-dessus des plaines volcaniques (« Mons » veut dire « mont »). Tourne autour du sommet pour comparer ses côtés."},
+  {"id":"pele","name":"Pele","east":104.72,"north":-18.71,"width":255,"bearing":90,"text":"Cherche la grande trace rouge autour du volcan Pele. Son panache, un immense jet de gaz et de poussières, retombe très loin du volcan."},
+  {"id":"prometheus","name":"Prometheus Patera","east":-152.4084,"north":-0.6389,"width":125,"bearing":100,"text":"Repère les coulées de lave sombres du volcan Prometheus. Autour, le sol est couvert de matière plus claire, retombée après les éruptions."},
+  {"id":"euboea","name":"Euboea Montes","east":24.2159,"north":-47.9446,"width":250,"bearing":135,"text":"Cette montagne allongée (« Montes » veut dire « monts ») se dresse au-dessus des plaines du sud d’Io. Regarde l’horizon : la montagne dépasse de sa ligne courbe."},
+  {"id":"cocytus","name":"Plateau de Cocytus","east":26.9,"north":62.45,"width":145,"bearing":135,"text":"La sonde Juno a photographié ici des blocs de roche détachés de la montagne. La longueur de leurs ombres sert à estimer leur hauteur."},
+  {"id":"tvashtar","name":"Tvashtar Paterae","east":-122.5,"north":62.5,"width":172,"bearing":105,"text":"Plusieurs volcans en forme de creux se suivent dans le nord d’Io. Le repère montre l’endroit d’où est sorti le grand panache vu en 2007."},
+  {"id":"culann","name":"Culann Patera","east":-160.1071,"north":-19.8752,"width":96,"bearing":125,"text":"Suis les coulées de lave qui partent du creux de Culann dans toutes les directions. Les couleurs montrent où la matière des éruptions est retombée."},
+  {"id":"chaac","name":"Chaac Patera","east":-157.4373,"north":11.9627,"width":119,"bearing":90,"text":"Le creux de Chaac mesure environ 96 km de large. Ses coulées claires et sombres montrent que le volcan est entré plusieurs fois en éruption."},
+  {"id":"camaxtli","name":"Camaxtli Patera","east":-136.7962,"north":15.2819,"width":91,"bearing":60,"text":"Un sol clair entoure le creux de Camaxtli. Appuie sur « Voir la région » pour suivre le bord des coulées de lave."}
+]

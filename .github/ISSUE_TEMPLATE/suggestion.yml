@@ -1,0 +1,20 @@
+name: Proposer une amélioration
+description: Quelle activité pourrait être plus simple pour un enfant ou un parent ? Donnez un exemple inventé.
+body:
+  - type: markdown
+    attributes:
+      value: "Ce formulaire est public. Pour un problème de sécurité ou de confidentialité, suivez SECURITY.md."
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Proposer une amélioration
+      description: Quelle activité pourrait être plus simple pour un enfant ou un parent ? Donnez un exemple inventé.
+    validations:
+      required: true
+  - type: checkboxes
+    id: discretion
+    attributes:
+      label: Avant de publier
+      options:
+        - label: Je ne joins aucun nom, document, photo, lien privé, journal, code ou donnée d’élève.
+          required: true

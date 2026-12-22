@@ -1,0 +1,380 @@
+/* Recherche locale et repères des pages longues. Le contenu reste accessible sans script de défilement. */
+.guide-label, .finder-open, .parent-find { display: none; }
+@media screen {
+  .finder-open, .finder-field {
+    align-items: center;
+    gap: .55rem;
+    color: var(--c-ink-soft);
+    background: var(--page-sheet);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-btn);
+  }
+  .finder-open {
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 560;
+    font-size: .9rem;
+  }
+  .finder-open:hover, .finder-field:focus-within { border-color: var(--c-accent); }
+  .finder-open span { display: none; }
+  .finder-open > svg { flex: none; }
+  .child-rail .finder-open {
+    display: inline-flex;
+    width: calc(100% - 1rem);
+    margin-bottom: .65rem;
+    background: var(--page-paper);
+  }
+  .finder-field {
+    display: flex;
+    padding-inline: .75rem .25rem;
+    margin: .25rem .25rem .8rem;
+  }
+  .finder-field:focus-within { box-shadow: 0 0 0 2px var(--c-accent); }
+  .finder-field > svg { flex: none; }
+  .finder-field > input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    min-height: max(46px,var(--target));
+    padding: .35rem 0;
+    font-size: max(16px,1rem);
+    color: var(--c-ink);
+  }
+  .finder-field > input[type="search"]:focus-visible { outline: none; }
+  .finder-field > input::-webkit-search-cancel-button { display: none; }
+  .finder-field > button { display: grid; place-items: center; border-radius: var(--r-btn); }
+  .finder-results > li + li { border-top: 1px solid var(--page-rule); }
+  .finder-results a {
+    display: grid;
+    align-items: center;
+    grid-template-columns: auto minmax(0,1fr) auto;
+    gap: .8rem;
+    min-height: var(--target);
+    padding: .8rem .45rem;
+    border-radius: var(--r-btn);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .finder-symbol {
+    display:grid;place-items:center;
+    width:2.25rem;height:2.25rem;
+    border-radius:var(--r-btn);
+    background:var(--c-accent-soft);
+  }
+  .finder-symbol svg {width:1.15rem;height:1.15rem;}
+  .finder-content a:focus-visible, .finder-content button:focus-visible {outline-offset:-2px;}
+  .finder-content .finder-results a:focus-visible {background:var(--c-accent-soft);}
+  .finder-content .finder-results a:focus-visible .finder-symbol {background:var(--page-sheet);}
+  .finder-results svg { color: var(--c-ink-soft); }
+  .finder-results small { display: block; margin-top: .18rem; font-size: .85rem; font-weight: 450; color: var(--c-ink-soft); }
+  .finder-art { display: block; width: clamp(2.4rem,14vw,4.5rem); aspect-ratio: 1.15; border-radius: calc(var(--r-btn) * .75); }
+  .finder-field button:hover, .finder-results a:is(:hover, :focus-visible) { background: var(--c-accent-soft); }
+  .finder-examples { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .finder-examples p { width: 100%; font-size: .92rem; color: var(--c-ink-soft); }
+  .finder-examples button {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    line-height: 1.3;
+    text-align: left;
+    border-radius: var(--r-btn);
+    padding: .45rem .75rem;
+    background: var(--c-accent-soft);
+    color: var(--c-ink);
+    font-size: .9rem;
+    font-weight: 580;
+  }
+  .finder-examples button > .finder-art { width: 2rem; }
+  .finder-examples button:hover { box-shadow: inset 0 0 0 1px var(--c-accent); }
+
+  .parent-anchors a[aria-current="location"] {
+    background: var(--c-accent-soft);
+    color: var(--c-ink);
+    border-color: var(--c-accent);
+  }
+  .followed-child {position:relative;margin-top:.25rem;}
+  .followed-name {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:.4rem;
+    padding:.3rem .6rem;
+    font:650 1.05rem/1.26 var(--font-display-active);
+    overflow-wrap:anywhere;
+    background:var(--page-sheet);
+    border:1px solid var(--c-line);
+    border-radius:var(--r-btn);
+  }
+  .followed-name > svg {flex:none;}
+  .followed-child select {position:absolute;inset:0;height:100%;opacity:0;}
+  .followed-child:focus-within .followed-name {outline:3px solid var(--c-accent);outline-offset:2px;}
+  .followed-child:hover .followed-name {border-color:var(--c-accent);}
+  .family-shell main code { overflow-wrap: anywhere; }
+  .family-shell .parent-section:target { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+  .family-shell .parent-section > header h2 { line-height: 1.28; }
+  .family-shell > aside > nav a { min-height: var(--target); padding-block: .54rem; }
+  .family-shell > aside > nav a:not([aria-current]):hover { background-color: var(--c-accent-soft); }
+  .family-shell main .page-heading { padding-bottom: .9rem; border-bottom: 1px solid var(--c-line); }
+  .family-shell main .page-heading h1 { letter-spacing: -.025em; }
+  .family-shell :is(.parent-section, .parent-guide) > details > summary { line-height: 1.45; }
+  .child-shell .page-heading > div:first-child { flex: 1 1 16rem; }
+  .child-shell .page-heading > div:only-child { flex-basis: 100%; }
+  .child-shell .page-heading h1 { overflow-wrap: anywhere; }
+  .child-shell .evening-priority .first-task {
+    background: var(--c-accent-soft);
+    border-color: transparent;
+  }
+  .child-shell .evening-priority .first-task > .kit-action { min-height: max(var(--target), 3.1rem); }
+  .child-shell .evening-priority .first-task .next-name { font-family: var(--font-display-active); font-size: 1.23rem; }
+  .child-shell .evening-priority [aria-label="Après cette étape"] { padding-block: .3rem; }
+  .child-shell .evening-priority [aria-label="Après cette étape"] > li + li { border-top: 1px solid var(--page-rule); }
+  .child-shell .mission-library .mission-stack { max-width: 100%; }
+  .child-shell .mission-library .mission-stack > div > section { min-width: 0; }
+  .child-shell .self-hub > section > ul { background: var(--page-sheet); }
+  .child-shell .self-hub > section > ul a:hover { background: var(--c-accent-soft); }
+  .child-shell .self-hub > section > h2 { font-size: 1.1rem; text-transform: none; letter-spacing: normal; color: var(--c-ink); }
+  .child-shell .outils-catalogue .instrument:is(:hover,:focus-visible) { border-color: var(--c-accent); }
+  .child-shell .atelier-outil .atelier-plan { background: var(--page-sheet); }
+  .focus-shell[data-study] .study-title { text-wrap: balance; }
+  .focus-shell[data-study] .fiche-chapter:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 3px; }
+  .focus-shell[data-study] .fiche-chapter:has(+ .fiche-chapter) { padding-bottom: .35rem; }
+}
+
+@media screen and (min-width:40rem) {
+  .finder-examples { display: grid; }
+  .finder-examples button {
+    background: var(--page-sheet);
+    border: 1px solid var(--page-rule);
+    gap: .9rem;
+    padding: .5rem;
+    font-size: 1rem;
+    min-height: 4.2rem;
+  }
+  .finder-examples button > .finder-art { width: 4.8rem; aspect-ratio: 1.5; }
+  .finder-examples button > svg { width: 4.8rem; }
+}
+@media screen and (min-width:40rem) and (max-width:63.99rem) {
+  .child-shell > header > .finder-open { display: inline-flex; margin-inline: .5rem; padding: .25rem .7rem; }
+}
+@media screen and (min-width:46rem) and (max-width:63.99rem) {
+  .child-shell > header > .finder-open span { display: inline; }
+}
+@media screen and (min-width:64rem) {
+  .child-rail { padding-block: .85rem; }
+  .child-rail .rail-brand { margin-bottom: .6rem; }
+  .child-rail nav > a:not([aria-current]):hover { background-color: var(--c-accent-soft); }
+  .family-shell .parent-find {
+    display:flex;
+    flex:none;
+    align-items:center;
+    gap:.55rem;
+    margin:.1rem 12px .4rem;
+    padding:.3rem .6rem;
+    font-weight:600;
+    font-size:.92rem;
+    border:1px solid var(--c-line);
+    border-radius:var(--r-btn);
+    color:var(--c-ink-soft);
+    background:var(--page-paper);
+    width:calc(100% - 24px);
+  }
+  .family-shell .parent-find:hover {border-color:var(--c-accent);}
+  .family-shell > aside > div:first-child { border-bottom: 1px solid var(--page-rule); margin-bottom: .6rem; }
+  .family-shell > aside > nav > a:last-child { margin-top: .6rem; }
+}
+@media screen and (min-width:64rem) {
+  .child-shell[data-labels] .child-rail .finder-open { justify-content: flex-start; padding-inline: .8rem; }
+  .child-shell[data-labels] .child-rail .finder-open span { display: inline; }
+}
+/* Les illustrations servent de repères de rubrique, avec une place réservée hors du texte. */
+@media screen and (min-width:64rem) {
+  .child-shell[data-room="moi"] { --place-art: var(--journey-view); }
+  .child-shell[data-place="hors-piste/studio"], .child-shell[data-place="hors-piste/carnet"] {
+    --place-art: url('/illustrations/gouache-v1/studio-jour.webp');
+  }
+  .child-shell[data-place="hors-piste/coffre"] { --place-art: url('/illustrations/gouache-v1/lagon-jour.webp'); }
+  [data-theme="soir"] .child-shell:is([data-place="hors-piste/studio"],[data-place="hors-piste/carnet"]) {
+    --place-art: url('/illustrations/gouache-v1/studio-soir.webp');
+  }
+  [data-theme="soir"] .child-shell[data-place="hors-piste/coffre"] { --place-art: url('/illustrations/gouache-v1/lagon-soir.webp'); }
+  .child-shell:is([data-place^="moi"],[data-place="hors-piste/studio"],[data-place="hors-piste/carnet"],[data-place="hors-piste/coffre"])
+  > main > div > .page-heading {
+    position: relative;
+    min-height: 6rem;
+    padding-inline-end: 27%;
+  }
+  .child-shell:is([data-place^="moi"],[data-place="hors-piste/studio"],[data-place="hors-piste/carnet"],[data-place="hors-piste/coffre"])
+  > main > div > .page-heading::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 26%;
+    pointer-events: none;
+    border-radius: var(--r-card);
+    background: var(--place-art) center 52% / cover no-repeat;
+    mask-image: linear-gradient(to right, transparent, black 44%);
+  }
+}
+@media screen and (min-width:80rem) {
+  .family-shell > main:has(.parent-guide) { max-width: 77rem; }
+  .parent-guide {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 12.5rem;
+    gap: 1.45rem;
+    align-items: start;
+  }
+  .parent-guide > * { margin-block: 0; }
+  .parent-guide > .page-heading { grid-column: 1 / -1; }
+  .parent-guide > .parent-anchors {
+    grid-area: 2 / 2;
+    position: sticky;
+    top: 1.25rem;
+    max-height: calc(100dvh - 2.5rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding: .25rem .4rem .45rem;
+  }
+  .parent-anchors > .guide-label {
+    display: block;
+    font-family: var(--font-display-active);
+    font-size: 1rem;
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--c-ink);
+    margin: .15rem 0 .75rem;
+  }
+  .parent-guide .parent-anchors > div { display: grid; gap: .12rem; }
+  .parent-guide .parent-anchors > div > a {
+    border: none;
+    border-radius: 0 var(--r-btn) var(--r-btn) 0;
+    background: transparent;
+    border-inline-start: 3px solid var(--c-line);
+    font-size: .9rem;
+    padding: .35rem .7rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .parent-guide .parent-anchors > div > a:is(:hover,:focus-visible) { background: var(--page-sheet); }
+  .parent-guide .parent-anchors > div > a[aria-current] {
+    background: var(--c-accent-soft);
+    border-color: var(--c-accent);
+  }
+}
+/* Quand le titre ne tient plus entre le retour et les trois aides, lui
+   réserver une ligne. La hauteur est suivie par le ResizeObserver de FocusShell. */
+@media screen {
+  @container (max-width: 24rem) {
+    .focus-shell[data-study] > header > div:has(> .study-title) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .15rem;
+      padding-inline: .3rem;
+    }
+    .focus-shell[data-study] > header > div:has(> .study-title) > a {
+      justify-self: start;
+      padding-inline: .2rem;
+      max-width: 100%;
+      gap: .1rem;
+    }
+    .focus-shell[data-study] > header > div > a:has(+ .study-title) > svg { width: .8rem; }
+    .focus-shell[data-study] > header > div > a:has(+ .study-title) > span {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.22;
+      font-size: .86rem;
+    }
+    .focus-shell[data-study] > header .study-title {
+      order: 1;
+      grid-column: 1 / -1;
+      padding-inline: .3rem;
+      font-size: .83rem;
+    }
+  }
+}
+@media screen and (max-width:39.99rem) {
+  .focus-shell[data-study] .study-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+    font-size: .83rem;
+  }
+  .child-shell .lesson-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .5rem; }
+  .child-shell .lesson-shortcuts > :is(a,button) {
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.35;
+    padding: .45rem;
+  }
+  .child-shell .lesson-shortcuts > :is(a,button) > svg { flex: none; }
+  .child-shell .lesson-library .page-heading > div:last-child { width: 100%; }
+  .child-shell .evening-priority .first-task { gap: .65rem; padding: .85rem; }
+}
+@media screen and (max-width:22.49rem) {
+  .child-shell .lesson-shortcuts > :is(a,button) svg { display: none; }
+}
+@media (forced-colors:active) {
+  .parent-anchors a[aria-current], .finder-field:focus-within { outline: 2px solid Highlight; }
+}
+
+/* Le titre retrouve la vue peinte de la rubrique. Sur téléphone,
+   réserver le bord droit des titres courts sans allonger l’écran. */
+@media screen {
+  .child-shell[data-place="moi/passions"] {--place-art:url('/illustrations/gouache-v1/moi-passions.webp');}
+  .child-shell[data-place="moi/compagnon"] {--place-art:url('/illustrations/gouache-v1/moi-compagnon.webp');}
+  .child-shell[data-place="moi/confort"] {--place-art:url('/illustrations/gouache-v1/moi-confort.webp');}
+  .child-shell[data-place="moi/exploits"] {--place-art:url('/illustrations/gouache-v1/moi-exploits.webp');}
+  .child-shell[data-place="moi/parents"] {--place-art:url('/illustrations/gouache-v1/moi-parents.webp');}
+  .child-shell[data-place="moi/carnet"] {--place-art:url('/illustrations/gouache-v1/moi-carnet.webp');}
+  .child-shell[data-place="moi/cartable"] {--place-art:url('/illustrations/gouache-v1/moi-cartable.webp');}
+  .child-shell[data-place="moi/projets"] {--place-art:url('/illustrations/gouache-v1/moi-projets.webp');}
+  [data-theme="soir"] .child-shell[data-place^="moi/"] .page-heading::after {filter:brightness(.76);}
+  .child-shell[data-place^="moi/"] main > div > a:has(+ .page-heading) {margin-bottom:.5rem;}
+}
+@media screen and (max-width:63.99rem) and (min-height:36rem) {
+  @container page (width >= 18rem) {
+    .child-shell[data-place^="moi/"] main > div > .page-heading > div:first-child > h1 {
+      display:flex;align-items:center;justify-content:space-between;gap:.45rem;
+    }
+    .child-shell[data-place^="moi/"] main > div > .page-heading > div:first-child > h1::after {
+      content:'';
+      width:clamp(64px,23cqi,134px);
+      aspect-ratio:1.8;
+      flex:none;
+      border-radius:var(--r-btn);
+      background:var(--place-art) center / cover no-repeat;
+    }
+    .child-shell[data-place^="moi/"] > main > div > .page-heading {margin-bottom:.72rem;}
+    .child-shell[data-room="base"] .welcome-view {
+      min-height:0;
+      position:relative;
+      isolation:isolate;
+      padding:.68rem .7rem;
+      border-radius:var(--r-card);
+      background:var(--page-sheet);
+    }
+    .child-shell[data-room="base"] .welcome-view::before {
+      content:'';
+      position:absolute;
+      z-index:-1;
+      inset:0 0 0 56%;
+      pointer-events:none;
+      border-radius:0 var(--r-card) var(--r-card) 0;
+      background:var(--journey-view) center / cover;
+      mask-image:linear-gradient(to right,transparent,#000 67%);
+    }
+    .child-shell .welcome-view > h1 {font-size:1.7rem;}
+    .child-shell .welcome-view > :is(h1,p) {padding-right:25%;}
+    .child-shell .welcome-view:has(> section) > section {
+      width:fit-content;
+      gap:0;
+      border-radius:var(--r-btn);
+      background:var(--page-sheet);
+    }
+    .child-shell .welcome-view > section button {padding-inline:.56rem;}
+    .child-shell .evening-home > section:first-child {margin-bottom:.84rem;}
+    .child-shell .evening-head {gap:.4rem;}
+  }
+}

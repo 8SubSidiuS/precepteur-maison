@@ -1,0 +1,47 @@
+DOMAINE {
+	route {
+		request_header -X-Porte-Assertion
+		request_header -X-Porte-Basic
+		header {
+			Strict-Transport-Security "max-age=2592000"
+			X-Content-Type-Options "nosniff"
+			X-Frame-Options "SAMEORIGIN"
+			Permissions-Policy "microphone=(self), camera=(self), clipboard-read=(self), clipboard-write=(self), screen-wake-lock=(self)"
+		}
+		encode zstd gzip
+
+		# Une page autonome et un dépôt chiffré à usage unique, sans accès au cartable.
+		@photo_feuille expression `{http.request.uri} == "/api/photo-feuille" && {http.request.method} in ["GET", "POST"]`
+		reverse_proxy @photo_feuille precepteur-app:3000 {
+			header_up -Cookie
+			header_up -Authorization
+			header_up -X-Middleware-Subrequest
+			header_down -Set-Cookie
+		}
+
+		# debut-claude
+		# Ces routes exactes font leur propre contrôle OAuth. Ne jamais élargir à /api/*.
+		@connecteur expression `{http.request.uri}.split("?")[0] in ["/mcp", "/.well-known/oauth-protected-resource", "/.well-known/oauth-protected-resource/mcp", "/.well-known/oauth-authorization-server", "/api/agent/oauth/token"]`
+		reverse_proxy @connecteur precepteur-app:3000 {
+			header_up -Cookie
+			flush_interval -1
+		}
+		# fin-claude
+		basic_auth {
+			COMPTES
+		}
+		forward_auth identite:8793 {
+			uri /verifier
+			header_up -Authorization
+			header_up -Cookie
+			header_up X-Compte {http.auth.user.id}
+			copy_headers X-Porte-Assertion
+		}
+		@compte path /auth/compte /auth/connexion
+		redir @compte /famille 303
+		reverse_proxy precepteur-app:3000 {
+			header_up -Authorization
+			flush_interval -1
+		}
+	}
+}

@@ -1,0 +1,4 @@
+{
+  "mimas": {"ppd":16,"sites":[{"name":"Herschel","bounds":[-147,31,-77,-33]}]},
+  "tethys":{"ppd":32,"sites":[{"name":"Odysseus","bounds":[-162,60,-98,6]},{"name":"Ithaca Chasma","bounds":[-26,5,9,-39]}]}
+}

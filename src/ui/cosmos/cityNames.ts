@@ -1,0 +1,21 @@
+/** Autres noms d'une ville : la recherche et le fuseau horaire connaissent souvent le nom anglais. */
+export const otherCityNames: Record<string, string> = {
+  'Abou Dhabi': 'Abu Dhabi', Achgabat: 'Ashgabat', 'Addis-Abeba': 'Addis Ababa', Alep: 'Aleppo',
+  Alexandrie: 'Alexandria', Alger: 'Algiers', 'Andorre-la-Vieille': 'Andorra la Vella', Athènes: 'Athens',
+  Bagdad: 'Baghdad', Bakou: 'Baku', Barcelone: 'Barcelona', Bassora: 'Basrah', Berne: 'Bern', Beyrouth: 'Beirut',
+  Bichkek: 'Bishkek', Bruxelles: 'Brussels', Bucarest: 'Bucharest', Cologne: 'Köln', Copenhague: 'Copenhagen',
+  Dacca: 'Dhaka', Damas: 'Damascus', Djeddah: 'Jeddah', Douchanbé: 'Dushanbe', Dunkerque: 'Dunkirk',
+  Erevan: 'Yerevan', Genève: 'Geneva', Gizeh: 'Giza', Guatemala: 'Guatemala City', Hambourg: 'Hamburg',
+  'Hô-Chi-Minh-Ville': 'Ho Chi Minh City', Iekaterinbourg: 'Yekaterinburg', Ispahan: 'Isfahan', Kaboul: 'Kabul',
+  Katmandou: 'Kathmandu', Kerbala: 'Karbala', 'Khartoum Nord': 'Khartoum North', Koweït: 'Kuwait City',
+  Krasnoïarsk: 'Krasnoyarsk', 'La Havane': 'Havana', 'La Mecque': 'Mecca, Makkah', 'La Valette': 'Valletta',
+  'Le Bronx': 'The Bronx', 'Le Caire': 'Cairo', 'Le Vatican': 'Vatican City', Lisbonne: 'Lisbon', Londres: 'London',
+  Macao: 'Macau', Manille: 'Manila', Mascate: 'Muscat', Médine: 'Medina, Madinah', Mexico: 'Mexico City',
+  Mogadiscio: 'Mogadishu', Moscou: 'Moscow', Mossoul: 'Mosul', Naypyidaw: 'Nay Pyi Taw', Nicosie: 'Nicosia',
+  'Nijni Novgorod': 'Nizhniy Novgorod', Novossibirsk: 'Novosibirsk', Oufa: 'Ufa',
+  'Oulan-Bator': 'Ulaanbaatar, Ulan Bator', Panama: 'Panama City', Pékin: 'Beijing', Philadelphie: 'Philadelphia',
+  'Port-d’Espagne': 'Port of Spain', Rangoun: 'Yangon', Riyad: 'Riyadh', 'Rostov-sur-le-Don': 'Rostov-on-Don',
+  'Saint-Domingue': 'Santo Domingo', 'Saint-Marin': 'San Marino', 'Saint-Pétersbourg': 'Saint Petersburg',
+  Singapour: 'Singapore', Tachkent: 'Tashkent', Tanger: 'Tangier', Tbilissi: 'Tbilisi', Tcheliabinsk: 'Chelyabinsk',
+  Téhéran: 'Tehran', Thimphou: 'Thimphu', Varsovie: 'Warsaw', Vienne: 'Vienna', Voronej: 'Voronezh',
+};

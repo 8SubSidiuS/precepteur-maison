@@ -1,0 +1,51 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { PasskeyGate } from '@/ui/agent/PasskeyGate';
+import { ButtonLink } from '@/ui/kit';
+import { familyFetch } from '@/ui/famille/shared-client';
+import { ParentReminders } from '@/ui/rappels/Parents';
+import type { FamilyDirectory } from '@/shared/family-homework';
+
+// Le téléphone d’un parent peut n’avoir aucun profil local. Lire les accès actuels,
+// sans changer le profil actif ni ouvrir la session de travail de l’enfant.
+export default function NotificationsFamille() {
+  const [directory, set] = useState<FamilyDirectory | null>();
+  useEffect(() => {
+    const controller = new AbortController();
+    familyFetch<FamilyDirectory>('cartable', undefined, controller.signal)
+      .then((data) => {
+        if (!controller.signal.aborted) set(data);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) set(null);
+      });
+    return () => controller.abort();
+  }, []);
+  const adult = directory?.role === 'parent' || directory?.role === 'responsible';
+  const cards =
+    adult &&
+    directory.children.map((c, i) => <ParentReminders key={c.key} opened selected={c.key} showAccount={i === 0} />);
+  return (
+    <div className="mx-auto max-w-xl space-y-4">
+      <h1 className="text-2xl font-bold">Ce soir en famille</h1>
+      {directory === undefined ? (
+        <p role="status">Vérification de votre accès…</p>
+      ) : adult && !directory.children.length ? (
+        <p>Aucun enfant n’est encore relié à votre compte.</p>
+      ) : !adult ? (
+        <div className="space-y-3">
+          <p>Connectez-vous avec votre compte Précepteur pour voir les demandes d’aide de vos enfants. Déjà connecté ? Vérifiez votre connexion à Internet, puis rechargez la page.</p>
+          <ButtonLink href="/auth/connexion?suite=%2Fparents%2Frappels">Me connecter</ButtonLink>
+        </div>
+      ) : directory.role === 'responsible' ? (
+        <PasskeyGate purpose="family">{cards}</PasskeyGate>
+      ) : (
+        cards
+      )}
+      <ButtonLink variant="ghost" href={directory?.role === 'parent' ? '/famille' : '/parents'}>
+        {directory?.role === 'parent' ? 'Espace Parents partagé' : 'Espace Parents'}
+      </ButtonLink>
+    </div>
+  );
+}

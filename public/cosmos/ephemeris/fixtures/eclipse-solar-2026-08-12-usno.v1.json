@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "cosmos-solar-eclipse-reference/1.0",
+  "version": "2026.08.de441.v1",
+  "eventDate": "2026-08-12",
+  "source": "U.S. Naval Observatory Astronomical Applications Department (API v4.0.1)",
+  "timeScaleConvention": "UT1 (USNO eclipse local_data times are reported in UT1 using ΔT = 74.0 s)",
+  "usnoDeltaTSec": 74,
+  "iersDeltaTSecAtEvent": 69.1725540929634,
+  "radiusConventionsNote": "USNO solar eclipse calculations use IAU solar radius (~696000 km) and lunar k = 0.2725076 (mean limb) / 0.272281 (Watts minimum limb for totality); engine uses IAU 2015 nominal R_sun = 695700 km and mean R_moon = 1737.4 km with IERS Bulletin B ΔT (~69.18 s).",
+  "sites": {
+    "leon": {
+      "site": {
+        "id": "leon",
+        "nameFr": "León",
+        "latitudeDeg": 42.6,
+        "longitudeDeg": -5.57,
+        "altitudeMeters": 840
+      },
+      "queryUrl": "https://aa.usno.navy.mil/api/eclipses/solar/date?date=2026-08-12&coords=42.60,-5.57&height=840",
+      "rawResponse": {
+        "apiversion": "4.0.1",
+        "geometry": {
+          "coordinates": [
+            -5.57,
+            42.6
+          ],
+          "height": "840m",
+          "type": "Point"
+        },
+        "properties": {
+          "day": 12,
+          "delta_t": "74.0s",
+          "description": "Sun in Total Eclipse at this Location",
+          "duration": "1h 49m 21.6s",
+          "duration_of_totality": "1m 47.5s",
+          "event": "Solar Eclipse of 2026 Aug. 12",
+          "local_data": [
+            {
+              "altitude": "19.9",
+              "azimuth": "272.1",
+              "day": "12",
+              "phenomenon": "Eclipse Begins",
+              "position_angle": "299.6",
+              "time": "17:32:41.7",
+              "vertex_angle": "250.0"
+            },
+            {
+              "altitude": "9.8",
+              "azimuth": "281.2",
+              "day": "12",
+              "phenomenon": "Totality Begins",
+              "position_angle": "131.9",
+              "time": "18:28:15.5",
+              "vertex_angle": "83.6"
+            },
+            {
+              "altitude": "9.6",
+              "azimuth": "281.3",
+              "day": "12",
+              "phenomenon": "Maximum Eclipse",
+              "time": "18:29:08.3"
+            },
+            {
+              "altitude": "9.5",
+              "azimuth": "281.4",
+              "day": "12",
+              "phenomenon": "Totality Ends",
+              "position_angle": "284.5",
+              "time": "18:30:02.9",
+              "vertex_angle": "236.2"
+            },
+            {
+              "altitude": "0.2",
+              "azimuth": "290.0",
+              "day": "12",
+              "phenomenon": "Eclipse Ends",
+              "position_angle": "117.0",
+              "time": "19:22:03.3",
+              "vertex_angle": "71.3"
+            }
+          ],
+          "magnitude": "1.013",
+          "month": 8,
+          "obscuration": "100.0%",
+          "year": 2026
+        },
+        "type": "Feature"
+      },
+      "parsedTargets": {
+        "kind": "total",
+        "c1Ut1Iso": "2026-08-12T17:32:41.7Z",
+        "c2Ut1Iso": "2026-08-12T18:28:15.5Z",
+        "maxUt1Iso": "2026-08-12T18:29:08.3Z",
+        "c3Ut1Iso": "2026-08-12T18:30:02.9Z",
+        "c4Ut1Iso": "2026-08-12T19:22:03.3Z",
+        "totalityDurationSec": 107.5
+      }
+    },
+    "paris": {
+      "site": {
+        "id": "paris",
+        "nameFr": "Paris",
+        "latitudeDeg": 48.86,
+        "longitudeDeg": 2.35,
+        "altitudeMeters": 35
+      },
+      "queryUrl": "https://aa.usno.navy.mil/api/eclipses/solar/date?date=2026-08-12&coords=48.86,2.35&height=35",
+      "rawResponse": {
+        "apiversion": "4.0.1",
+        "geometry": {
+          "coordinates": [
+            2.35,
+            48.86
+          ],
+          "height": "35m",
+          "type": "Point"
+        },
+        "properties": {
+          "day": 12,
+          "delta_t": "74.0s",
+          "description": "Sun in Partial Eclipse at this Location",
+          "duration": "1h 47m 11.8s",
+          "event": "Solar Eclipse of 2026 Aug. 12",
+          "local_data": [
+            {
+              "altitude": "16.6",
+              "azimuth": "273.7",
+              "day": "12",
+              "phenomenon": "Eclipse Begins",
+              "position_angle": "293.2",
+              "time": "17:22:10.7",
+              "vertex_angle": "250.4"
+            },
+            {
+              "altitude": "7.6",
+              "azimuth": "283.8",
+              "day": "12",
+              "phenomenon": "Maximum Eclipse",
+              "time": "18:17:15.4"
+            },
+            {
+              "altitude": "-0.5",
+              "azimuth": "293.5",
+              "day": "12",
+              "phenomenon": "Eclipse Ends",
+              "position_angle": "121.1",
+              "time": "19:09:22.5",
+              "vertex_angle": "82.4"
+            }
+          ],
+          "magnitude": "0.931",
+          "month": 8,
+          "obscuration": "92.1%",
+          "year": 2026
+        },
+        "type": "Feature"
+      },
+      "parsedTargets": {
+        "kind": "partial",
+        "c1Ut1Iso": "2026-08-12T17:22:10.7Z",
+        "maxUt1Iso": "2026-08-12T18:17:15.4Z",
+        "c4Ut1Iso": "2026-08-12T19:09:22.5Z",
+        "obscurationPercent": 92.1,
+        "magnitude": 0.931
+      }
+    }
+  }
+}

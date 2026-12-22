@@ -1,0 +1,23 @@
+import { AgentScreen } from "@/ui/agent/AgentScreen";
+import { configuredMcpOrigin } from "@/server/agent/service";
+import { AgentError } from "@/server/agent/storage";
+import { claudeEndpointIssue } from "@/shared/agent/claude-connection";
+import { PageHeader } from "@/ui/kit";
+
+// The container receives the family's origin and sync configuration at startup.
+export const dynamic = "force-dynamic";
+
+export default function Page() {
+  if (process.env.PRECEPTEUR_FAMILLE_CLAUDE !== '1')
+    return <PageHeader title="Claude est désactivé" lead="Pour le relier, un adulte peut lancer npm run famille sur le serveur et choisir le connecteur Claude." />;
+  try {
+    const endpoint = `${configuredMcpOrigin()}/mcp`;
+    return <AgentScreen settings addressIssue={claudeEndpointIssue(endpoint)} />;
+  } catch (error) {
+    if (!(error instanceof AgentError) || error.status !== 503) throw error;
+    return <div className="mx-auto max-w-5xl space-y-5">
+      <PageHeader title="Connecter Claude" lead={error.message} />
+      <p>Seule la personne qui a installé Précepteur peut débloquer cette page. Montrez-lui cet écran. Elle doit vérifier deux réglages du serveur : le code famille (<code>PRECEPTEUR_SYNC_CODE</code>) et l’adresse publique du site, qui commence par « https » (<code>PRECEPTEUR_AGENT_ORIGIN</code>). Revenez ensuite ici pour relier votre compte Claude.</p>
+    </div>;
+  }
+}

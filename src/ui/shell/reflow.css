@@ -1,0 +1,230 @@
+/* L’en-tête du menu réunit la recherche et le compagnon sur un portable.
+   Les petits écrans gardent leurs cibles tactiles, même en très gros texte. */
+.rail-head { display:contents; }
+@media screen and (min-width:64rem) {
+  .child-shell[data-labels] .child-rail {padding-inline:10px;}
+  .child-shell[data-labels] .child-rail nav > a {gap:.5rem;padding-inline:.46rem;}
+  .child-shell[data-labels] .child-rail nav > a > span:first-child {flex:none;}
+  .child-shell[data-labels] .child-rail nav > a svg {width:clamp(21px,1.3rem,28px);height:auto;}
+  .child-shell[data-labels] .child-rail > .page-index-trigger {
+    width:100%;
+    font-size:.84rem;
+    padding-inline:6px;
+  }
+  .child-shell .child-rail nav, .family-shell > aside > nav {scroll-padding-block:6px;overscroll-behavior:contain;}
+  .child-shell .child-rail nav a:focus-visible, .family-shell > aside > nav a:focus-visible {outline-offset:-3px;}
+  .family-shell {grid-template-columns:clamp(264px,17rem,316px) minmax(0,1fr);}
+  .family-shell > aside > nav > a {padding-inline:.5rem;gap:.45rem;overflow-wrap:anywhere;}
+  .family-shell > aside > nav a svg {flex:none;}
+  .family-shell > main {padding-inline:clamp(18px,2.4vw,2rem);}
+  .child-shell > main {padding-inline:clamp(20px,3vw,2.5rem);}
+}
+@media screen and (min-width:64rem) and (min-height:34rem) {
+  .family-shell > aside {display:flex;flex-direction:column;}
+  .family-shell > aside > div:first-child {
+    flex:none;
+    padding:12px 14px;
+    margin-bottom:6px;
+  }
+  .family-shell > aside > div:first-child > div:last-child {margin-top:5px;gap:4px;}
+  .family-shell > aside > nav {overflow-y:auto;min-height:0;padding:4px 10px 12px;}
+  .family-shell > aside > nav > a {flex:none;padding-block:.32rem;}
+}
+/* Le rail court réserve une ligne entière par destination. */
+@media screen and (min-width:64rem) and (max-height:52rem) {
+  .child-shell .child-rail {padding-block:7px;}
+  .child-shell[data-labels] .rail-head {
+    display:flex;
+    align-items:center;
+    width:100%;
+    flex:none;
+    gap:6px;
+    margin-bottom:5px;
+  }
+  .child-shell[data-labels] .rail-head .rail-title {display:none;}
+  .child-shell[data-labels] .rail-head .rail-brand {margin:0;}
+  .child-shell[data-labels] .rail-head .finder-open {
+    margin:0;
+    padding-inline:6px;
+    justify-content:center;
+    font-size:.84rem;
+    gap:.3rem;
+    flex:1;
+  }
+  .child-shell[data-labels] .child-rail nav {gap:3px;padding:4px 0;}
+  .child-shell[data-labels] .child-rail nav > a {min-height:var(--target);padding-block:4px;}
+  .child-shell[data-labels] .child-rail nav > a span:last-child {font-size:.88rem;}
+  .child-shell .child-rail > .page-index-trigger {margin-block:4px;}
+  .child-shell .child-rail .rail-actions {padding-top:5px;}
+  .child-shell[data-labels] .rail-actions {grid-template-columns:repeat(4,1fr);gap:0;}
+  .child-shell[data-labels] .rail-actions:has(> :nth-child(5)) {grid-template-columns:repeat(5,1fr);}
+  .child-shell[data-labels]:has(.rail-actions > :nth-child(5)) {--rail-size:max(11.5rem,calc(5 * var(--target) + 22px));}
+  .child-shell[data-labels] .rail-actions > [data-caption]:nth-child(5) {grid-column:auto;}
+  .child-shell[data-labels] .rail-actions > [data-caption]::after {display:none;}
+  .family-shell > aside > div:first-child > div:last-child > .kit-action {flex:1;}
+  .family-shell > aside > div:first-child .page-index-trigger span {display:none;}
+}
+@media screen and (min-width:64rem) and (max-height:30rem) {
+  .child-shell .child-rail {overflow-y:auto;}
+  .child-shell .child-rail nav {min-height:calc(var(--target) * 2);}
+}
+@media screen and (max-width:22.49rem) {
+  /* « Ma base » reste accessible en bas. Le sommaire n’a pas d’équivalent. */
+  .child-shell > header:has(.page-index-trigger) > a:first-child {display:none;}
+}
+@media screen and (max-width:39.99rem) {
+  .child-shell > header .page-index-trigger {padding-inline:.35rem;}
+}
+
+/* La colonne de lecture, pas la largeur de la fenêtre, décide combien
+   d'options tiennent côte à côte. Le rem tient compte du profil de lecture. */
+@media screen {
+  .child-shell > main, .family-shell > main, .family-access {container: page / inline-size;}
+  .family-shell .parent-section:not(.family-tonight) {container: family / inline-size;}
+  .theme-options {container: palette / inline-size;}
+  .theme-options > [role=radio] {overflow-wrap:anywhere;min-width:0;}
+  .theme-options {grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));}
+}
+@container palette (width < 16rem) {
+  .theme-options > [role=radio] {padding:.52rem .45rem;gap:.45rem;}
+  .theme-options > [role=radio] > span:first-child {width:1.75rem;height:1.75rem;}
+}
+@container page (width < 34rem) {
+  .parent-guide .parent-anchors > button {display:flex;}
+  .parent-guide .parent-anchors button[aria-expanded=false] + div {display:none;}
+  .parent-guide .parent-anchors button[aria-expanded=true] + div {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));
+    margin-top:.5rem;
+  }
+  .child-shell[data-room="moi"] main .grid.grid-cols-1 {grid-template-columns:minmax(0,1fr);}
+  .child-shell[data-room="hors-piste"] main :is(ul,section).grid.grid-cols-1 {grid-template-columns:minmax(0,1fr);}
+}
+@container page (width < 45rem) {
+  .activity-doors > ul {grid-template-columns:minmax(0,1fr);}
+  .activity-doors > ul > li > a {
+    display:grid;
+    grid-template-columns:min(24%,7rem) minmax(0,1fr);
+    gap:.55rem;
+    padding:.48rem;
+    align-items:center;
+  }
+  .activity-doors a > div:first-child {height:100%;min-height:3.25rem;}
+  .activity-doors a > div:nth-child(2) {padding:0;gap:.22rem;}
+  .activity-doors a h2 {font-size:1.04rem;}
+  .activity-doors a [id$="-action"] {padding-top:.12rem;}
+  .activity-doors a h2 + span {display:none;}
+  .child-shell[data-room="hors-piste"] main .page-heading > div[aria-hidden] {display:none;}
+}
+@container page (width < 15rem) {
+  .child-shell[data-room="moi"] main [aria-labelledby="suivi-actif"] > span,
+  .child-shell[data-room="moi"] main [aria-labelledby="ils-voient"] li > span,
+  .family-shell .parent-section .press-surface > svg {display:none;}
+  .family-shell .parent-section .press-surface {gap:.4rem;}
+  .child-shell[data-room="moi"] main .self-hub a {gap:.45rem;padding-inline:.45rem;}
+}
+@container family (width < 41rem) {
+  .parent-section .grid.grid-cols-1:is(.sm\:grid-cols-3,.md\:grid-cols-3,.lg\:grid-cols-3) {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));
+  }
+}
+@container family (width < 30rem) {
+  .parent-section .grid.grid-cols-1 {grid-template-columns:minmax(0,1fr);}
+}
+@container page (width < 18rem) {
+  .child-shell .lesson-shortcuts {grid-template-columns:minmax(0,1fr);}
+  .child-shell .lesson-shortcuts > :is(a,button) {gap:.4rem;padding-inline:.35rem;}
+  .child-shell .lesson-library article[data-card] {padding:.6rem;}
+  .outils-observatoire {padding-inline:.6rem;gap:.35rem;}
+  .outils-observatoire svg:first-child {display:none;}
+  .family-shell .parent-section {padding:.65rem;}
+  .family-shell :is(.parent-empty,.parent-callout,.parent-disclosure summary,.parent-disclosure > div) {
+    padding-inline:.55rem;
+    gap:.4rem;
+  }
+  .family-shell .parent-section > header h2 {text-wrap:balance;}
+  .family-shell .parent-section .kit-action, .child-shell main .kit-action {padding-inline:.58rem;gap:.32rem;}
+  .family-shell main .parent-section :is([role=radio],[role=switch]) {gap:.4rem;padding-inline:.5rem;}
+}
+@container page (width < 13rem) {
+  .family-shell .parent-section {padding-inline:.38rem;}
+  .family-shell .parent-empty, .family-shell .parent-callout {display:block;}
+  .family-shell .parent-callout > svg {margin-bottom:.28rem;}
+  .family-shell .parent-empty > svg {display:none;}
+  .family-shell main :is([data-card] [data-card], .parent-section .rounded-card, .parent-section .rounded-btn) {padding-inline:.35rem;}
+  .family-shell .parent-section .parent-disclosure :is(summary,summary + div) {padding-inline:.18rem;}
+  .family-shell main .parent-section :is([role=radio],[role=switch]) {flex-wrap:wrap;}
+  .family-shell .parent-section :is(.grid,.flex) > .kit-action, .child-shell main .kit-action {
+    padding-inline:.4rem;
+  }
+  :is(.family-shell,.child-shell) main .kit-action:has(> span.break-words) > span.shrink-0 {display:none;}
+  .family-shell .tonight-order > li {padding:.5rem;grid-template-columns:1fr;}
+  .family-shell .tonight-order > li > :is(div,:last-child) {grid-column:1;}
+  .child-shell .evening-priority .first-task {
+    grid-template-columns:minmax(0,1fr);
+    padding:.5rem;
+    gap:.35rem;
+  }
+  .child-shell .evening-priority .first-task > span[aria-hidden] {display:none;}
+  .child-shell .evening-priority .first-task > div {grid-column:1;}
+  .child-shell .evening-priority > :is(.evening-head,.evening-action,.evening-note) {padding-inline:.5rem;}
+  .child-shell .evening-trail {padding-inline:0;margin-inline:.5rem;}
+  .evening-trail li > a {flex-wrap:wrap;gap:.25rem;}
+  .evening-trail li > a > .flex-1 {flex-basis:100%;}
+  .child-shell .lesson-library article[data-card] {padding-inline:.38rem;}
+  .child-shell .lesson-library article section {padding-inline:.35rem;}
+  .outils-observatoire svg {display:none;}
+  .child-shell[data-room="moi"] main [data-card] {padding:.6rem;}
+}
+@media screen and (min-width:64rem) and (min-height:52.01rem) {
+  .child-shell[data-labels] .child-rail nav {gap:min(.45rem,.8vh);padding-block:5px;}
+  .child-shell[data-labels] .child-rail nav > a {min-height:max(var(--target),min(2.7rem,6.5vh));padding-block:min(.55rem,1vh);}
+}
+@media screen and (min-width:64rem) and (max-height:52rem) {
+  .child-shell[data-labels] {--rail-size:max(11rem,calc(4 * var(--target) + 22px));}
+}
+@container page (width < 44rem) {
+  .studio-scenes {grid-template-columns:minmax(0,1fr);}
+  .studio-scenes > section {gap:.6rem;padding:.85rem;}
+  .studio-scenes > section .kit-action {align-self:start;}
+}
+@container lesson (width < 18rem) {
+  [data-fiche-key-point] {padding-inline:.3rem;}
+}
+@container page (width < 18rem) {
+  .family-access > [data-card] {padding-inline:.6rem;}
+  .family-access .kit-action {padding-inline:.45rem;}
+  .child-shell main [aria-labelledby="studio-projets"] li a {padding:.6rem;gap:.45rem;}
+  .child-shell main [aria-labelledby="studio-projets"] li a > svg:last-child {display:none;}
+  .child-shell[data-room="dojo"] main [data-skill] [data-card] {padding:.6rem;gap:.5rem;}
+  .child-shell[data-room="dojo"] main [data-skill] [data-card] > div.flex-1 {flex-basis:100%;}
+  .family-shell main > div > [data-card]:not(.parent-section) {padding-inline:.6rem;}
+  .family-shell main .kit-action {padding-inline:.45rem;}
+}
+@container page (width < 14rem) {
+  /* La case et les premiers mots partagent la première ligne. Le texte
+     retrouve toute la largeur de la carte dès la ligne suivante. */
+  .family-shell main button[role="checkbox"].rounded-card {
+    display:block;
+    padding-inline:.32rem;
+  }
+  .family-shell main button[role="checkbox"].rounded-card > span[aria-hidden] {
+    float:inline-start;
+    width:1.15rem;
+    height:1.15rem;
+    margin-inline-end:.4rem;
+  }
+  .family-shell main .rounded-2xl.border-2.space-y-2 {padding-inline:.52rem;}
+  .child-shell .self-hub section li a {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem;}
+  .child-shell .self-hub section li a .moi-vignette {display:none;}
+  .child-shell .self-hub section li a > span {overflow-wrap:anywhere;}
+  .child-shell .self-hub section li a > svg {width:18px;}
+  .child-shell[data-room="dojo"] main section:has(> div > #programmer-titre) {padding-inline:.4rem;}
+  .child-shell[data-room="dojo"] #programmer-titre {font-size:1.13rem;}
+  .child-shell[data-room="dojo"] .dojo-next {flex-wrap:wrap;gap:.3rem;}
+  .child-shell main [aria-labelledby="studio-projets"] li a > svg {display:none;}
+  .hp-tamis figcaption {grid-template-columns:minmax(0,1fr);text-align:left;}
+  .family-shell .parent-section .flex.flex-wrap > .flex-1 {flex-basis:100%;}
+  .family-shell .parent-section .grid button[aria-pressed] {flex-wrap:wrap;}
+  .family-shell .parent-section li:has(> p.min-w-0) {flex-wrap:wrap;gap:.3rem;}
+}

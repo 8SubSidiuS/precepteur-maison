@@ -1,0 +1,128 @@
+'use client';
+
+import { ParentReminders } from '@/ui/rappels/Parents';
+
+/**
+ * Espace Parents · Réglages.
+ * En tête, la seule section qui sert souvent : les enfants de l’appareil (profils, ajout, bascule). Le reste se range en listes
+ * groupées de lignes repliables, comme les réglages d’un téléphone : chaque ligne dit ce qu’elle contient, et s’ouvre au doigt,
+ * au clavier ou par l’ancre de l’adresse (« …/reglages#sauvegarde »).
+ * - Pour l’enfant suivi : profil, style de l’interface, besoins de confort (sans diagnostic), pointeur.
+ * - Accès et appareils : code parent, appareils de la famille (synchronisation), adultes de la famille (si le site transmet le
+ *   compte connecté), installation sur l’appareil.
+ * - Claude et Codex : connexion de Claude, accès des enfants à l’Atelier Codex.
+ * - Accueil et démonstration : nouvelle rencontre, profil de démonstration.
+ * - Sauvegarde et données : sauvegarde (stockage protégé, fichier, coffre de la famille), où sont conservées les données, et
+ *   effacement des données de l’appareil, en dernier.
+ */
+
+import { ButtonLink, PageHeader } from '@/ui/kit';
+import { de } from '@/ui/text';
+import { SETTINGS as SECTIONS } from '@/ui/parents/sections';
+import { AnchorNav, FoldGroup, Section } from '@/ui/parents/blocks';
+import { AgeStyleSection } from '@/ui/parents/reglages/AgeStyleSection';
+import { ComfortNeedsSection } from '@/ui/parents/reglages/ComfortNeedsSection';
+import { ParentCodeSection, PointerSection, WelcomeSection } from '@/ui/parents/reglages/DeviceSections';
+import { BackupSection } from '@/ui/parents/reglages/BackupSection';
+import { ErasePanel } from '@/ui/parents/reglages/ErasePanel';
+import { FamilySharingSection } from '@/ui/famille/FamilySharingSection';
+import { InstallSection } from '@/ui/parents/reglages/InstallSection';
+import { ProfileSection } from '@/ui/parents/reglages/ProfileSection';
+import { DemoSection, ProfilesSection } from '@/ui/parents/reglages/ProfilesSection';
+import { SyncSection } from '@/ui/parents/reglages/SyncSection';
+import { useChildLabel } from '@/ui/childLabel';
+
+/** La phrase courte de chaque ligne, par `id` de section : ce qu’on y trouve, pour choisir la bonne sans l’ouvrir. */
+const CHILD_HINTS = {
+  profil: 'Prénom, âge, classe et comment l’enfant vous appelle',
+  style: 'Taille des textes et des boutons, ton, compagnon',
+  confort: 'Ce qui aide au quotidien, sans diagnostic',
+  pointeur: 'Taille des zones à cliquer',
+};
+
+const ACCESS_HINTS = {
+  code: 'Le code à 4 chiffres de cet espace',
+  appareils: 'Relier vos appareils avec le code famille',
+  adultes: 'Inviter un autre parent, voir ou retirer les accès',
+  installation: 'Comme une application, sans barre d’adresse',
+};
+
+const ASSISTANT_HINTS = {
+  claude: 'Préparer leçons et devoirs avec Claude, une IA',
+  'atelier-codex': 'Les enfants qui peuvent demander un programme à Codex, une IA',
+};
+
+const WELCOME_HINTS = {
+  rencontre: 'Rejouer l’accueil, sans rien effacer',
+  demo: 'Un profil fictif, séparé de ceux de vos enfants',
+};
+
+const DATA_HINTS = {
+  sauvegarde: 'Un fichier par enfant, et le coffre familial en ligne',
+  donnees: 'Ce qui reste sur cet appareil, ce qui va en ligne',
+  effacer: 'Tout supprimer de cet appareil, pour de bon',
+};
+
+export default function ParentsSettingsPage() {
+  const childName = useChildLabel();
+
+  return (
+    <div className="parent-guide space-y-5">
+      <PageHeader
+        title="Réglages"
+        action={<ButtonLink href="/parents/guide" size="sm">Ouvrir le guide des parents</ButtonLink>}
+        lead={`Le profil ${de(childName)}, les préférences de lecture et les appareils de la famille.`}
+      />
+      <AnchorNav items={SECTIONS} label="Sommaire des réglages" />
+      <div className="min-w-0 space-y-7">
+        <ProfilesSection />
+        <div id="rappels" className="scroll-mt-24"><ParentReminders settings /></div>
+        <FoldGroup title={`Pour ${childName}`} hints={CHILD_HINTS}>
+          <ProfileSection />
+          <AgeStyleSection />
+          <ComfortNeedsSection />
+          <PointerSection />
+        </FoldGroup>
+        <FoldGroup title="Accès et appareils" hints={ACCESS_HINTS}>
+          <ParentCodeSection />
+          <SyncSection />
+          {/* Affichée seulement quand le serveur a reconnu un compte connecté au site : sinon, aucune ligne. */}
+          <FamilySharingSection />
+          <InstallSection />
+        </FoldGroup>
+        <FoldGroup title="Claude et Codex" hints={ASSISTANT_HINTS}>
+          <Section
+            id="claude"
+            title="Connecter Claude"
+            lead="Claude est une IA qui peut préparer des leçons et des devoirs. Vous relisez ses brouillons dans Précepteur avant l’envoi, sauf si vous l’autorisez à envoyer sans votre relecture."
+          >
+            <p className="text-[0.9rem] text-ink-soft">Il faut d’abord relier Claude à Précepteur. La page suivante vous guide et vous laisse choisir ce que vous partagez.</p>
+            <ButtonLink href="/parents/reglages/agent" variant="secondary">Connecter Claude</ButtonLink>
+          </Section>
+          <Section id="atelier-codex" title="Atelier Codex" lead="Codex est une IA qui écrit des programmes. Choisissez les enfants qui peuvent lui en demander, dans l’Atelier Codex ou sur l’île de Piko, un jeu où l’on programme un petit axolotl.">
+            <ButtonLink href="/parents/reglages/atelier-codex" variant="secondary">Choisir les enfants</ButtonLink>
+          </Section>
+        </FoldGroup>
+        <FoldGroup title="Accueil et démonstration" hints={WELCOME_HINTS}>
+          <WelcomeSection />
+          <DemoSection />
+        </FoldGroup>
+        <FoldGroup title="Sauvegarde et données" hints={DATA_HINTS}>
+          <BackupSection />
+          <Section id="donnees" title="Où sont conservées les données ?">
+            <div className="reading space-y-2 text-ink-soft">
+              <p>Le travail de votre enfant est gardé sur cet appareil. Si vos appareils sont reliés, le serveur de votre famille (l’ordinateur en ligne où Précepteur est installé) le garde aussi : profil, devoirs, leçons, journal et réglages. Votre enfant retrouve ainsi son travail sur tous ses appareils.</p>
+              <p>Les PDF du cartable et les projets restent sur l’appareil où ils ont été ajoutés. Si vous allumez le coffre familial, il garde aussi une copie des PDF sur ce serveur.</p>
+              <p>Votre compte Précepteur sert à vous connecter et, si vous le choisissez, à partager le suivi des enfants avec un autre adulte.</p>
+              <p>Claude (de la société Anthropic) ne reçoit rien tant que vous ne le connectez pas. Une fois connecté, il voit le prénom de vos enfants, leurs leçons, et les devoirs et brouillons préparés avec lui. Il voit aussi ce que vous partagez sur la page « Connecter Claude » : classe, matières, style des textes, passions. Il ne voit ni le journal, ni les réponses, ni les notes.</p>
+              <p>Codex (de la société OpenAI) peut corriger des réponses. Pour les devoirs et les leçons de votre famille, il reçoit des textes ou des photos seulement si vous l’autorisez. Dans les leçons d’exemple livrées avec Précepteur, il peut lire la phrase que votre enfant corrige sans vous demander d’accord : un message prévient l’enfant, sur l’exercice.</p>
+              <p>Les voix des leçons sont fabriquées par ElevenLabs, un service en ligne. Il reçoit le texte à lire, jamais une phrase avec le prénom d’un enfant.</p>
+              <p>Quand votre enfant dicte, sa voix peut être envoyée à la société qui fait le navigateur (Apple, Google…). Pour l’éviter, n’utilisez pas la dictée.</p>
+            </div>
+          </Section>
+          <ErasePanel />
+        </FoldGroup>
+      </div>
+    </div>
+  );
+}

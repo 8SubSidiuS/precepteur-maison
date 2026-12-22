@@ -1,0 +1,114 @@
+/* Le paysage reste immobile. Seul le cercle accompagne le souffle. */
+.breath-guide {
+  display:grid;
+  justify-items:center;
+  text-align:center;
+  gap:1rem;
+}
+.breath-view {
+  display:grid;
+  width:100%;
+  justify-items:center;
+  align-items:center;
+  background:var(--journey-view) center / cover no-repeat;
+  border-radius:var(--r-card);
+  padding:.55rem;
+}
+.breath-circle {width:clamp(120px,27dvh,230px);}
+.breath-circle > div:first-child {
+  background:color-mix(in srgb,var(--page-sheet) 94%,transparent);
+  box-shadow:0 0 0 3px var(--page-sheet);
+}
+.breath-circle > div:nth-child(2) {inset:9%;border-color:var(--c-accent);}
+.breath-guide[data-still] .breath-view {background:var(--page-paper);}
+.breath-cue {display:grid;justify-items:center;gap:.45rem;min-width:0;}
+.breath-cue .font-display {
+  display:grid;
+  place-items:center;
+  min-height:2.35em;
+  font-size:clamp(1.25rem,5vw,1.58rem);
+  line-height:1.16;
+  text-wrap:balance;
+}
+.breath-steps {display:flex;gap:.4rem;}
+.breath-steps > span {
+  display:grid;
+  place-items:center;
+  width:19px;
+  height:19px;
+  border-radius:50%;
+  border:1px solid var(--c-ink-faint);
+}
+.breath-steps > [data-step="now"] {border:5px solid var(--c-accent);}
+.breath-steps > [data-step="done"] {color:var(--c-on-accent);background:var(--c-accent);border-color:var(--c-accent);}
+.breath-actions {display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center;}
+.sound-picker {display:grid;grid-template-columns:minmax(0,1fr);gap:.85rem;}
+.sound-speed {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;}
+.sound-speed [data-options] {flex:1 1 11rem;}
+.sound-picker .voice-modes[data-options] {grid-template-columns:repeat(3,minmax(0,1fr));}
+.sound-picker [data-options].sound-background {grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));}
+.sound-picker .sound-background[data-options] button {flex-direction:row;}
+.sound-picker .sound-background[data-options] svg {height:1.15em;width:1.15em;}
+.sound-picker [data-options] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;}
+.sound-picker [data-options] button {
+  justify-content:center;
+  padding:.45rem .35rem;
+  flex-direction:column;
+  gap:.35rem;
+  line-height:1.22;
+  font-weight:550;
+  background:var(--page-paper);
+  border:1px solid var(--c-line);
+}
+.sound-picker [data-options] button[aria-checked=true] {
+  background:var(--c-accent-soft);
+  color:var(--c-ink);
+  border-color:var(--c-accent);
+  box-shadow:inset 0 0 0 1px var(--c-accent);
+}
+.sound-picker [data-options] button:hover {border-color:var(--c-accent);}
+.sound-picker [data-options] svg {width:1.6em;height:1.6em;}
+@container sheet (width < 16rem) {
+  .breath-view {padding:8px;}
+  .breath-cue .font-display {font-size:1.1rem;}
+  .breath-guide,.sound-picker {gap:.6rem;}
+  .sound-picker [data-options] {gap:.46rem;}
+  .sound-picker [data-options] button {font-size:.87rem;padding:.45rem .1rem;}
+}
+@media screen and (max-height:46rem) {
+  .sheet-panel:has(.breath-guide,.sound-picker) .sheet-content {padding-block:.5rem;}
+  .breath-guide,.sound-picker {gap:.55rem;}
+  .breath-view {padding:6px;}
+  .breath-cue {gap:.3rem;}
+  .breath-circle {width:clamp(120px,24dvh,190px);}
+  .sound-picker [data-options] button {padding:.37rem;}
+  .sound-picker p {font-size:.87rem;line-height:1.35;}
+}
+/* En petit portrait les noms des quatre ambiances tiennent sur deux lignes.
+   La fermeture reste disponible au-dessus et sous les choix. */
+@media screen and (max-height:42rem) and (max-width:23rem) {
+  .sound-picker [data-options] button {padding-block:.27rem;gap:.12rem;}
+  .sound-picker [data-options] svg {width:1.15em;height:1.15em;}
+  .sound-picker {gap:.4rem;}
+  .sheet-panel:has(.sound-picker) .sheet-heading {padding-block:.3rem;}
+}
+@media (max-height:34rem) {
+  .sheet-panel:has(.sound-picker) .sheet-heading {padding-block:.2rem;}
+  .sound-picker {gap:.38rem;}
+  .sound-picker p {font-size:.78rem;}
+  .sound-picker [data-options] {gap:.34rem;}
+  .sheet-panel:has(.sound-picker) .sheet-content {padding-block:.3rem;}
+  .breath-guide {gap:.45rem;}
+  .breath-cue {gap:.2rem;}
+  .sound-picker [data-options] button {flex-direction:row; padding:.25rem;}
+  .sound-picker [data-options] svg {width:1em;height:1em;}
+  @container sheet (width >= 17rem) {
+    .breath-guide {grid-template-columns: minmax(0,2fr) minmax(0,3fr);align-items:center;}
+    .breath-view {grid-row:1/3;height:100%;padding:5px;}
+    .breath-circle {width:min(37dvh,158px);}
+    .breath-cue .font-display {font-size:1.1rem;}
+    .breath-cue p:last-child {font-size:.83rem;}
+    .breath-actions {grid-column:2;}
+    .breath-actions .kit-action {font-size:.93rem;}
+  }
+}

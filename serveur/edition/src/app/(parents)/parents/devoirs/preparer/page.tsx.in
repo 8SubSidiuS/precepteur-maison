@@ -1,0 +1,3 @@
+import { ParentPreparation } from '@/ui/parents/preparation/ParentPreparation';
+
+export default function ParentPreparationPage() { return <ParentPreparation />; }

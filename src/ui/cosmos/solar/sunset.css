@@ -1,0 +1,346 @@
+.sky-story.sunset-story {
+  background: #0c1725;
+  border: 1px solid #334358;
+  gap: 0.9rem;
+}
+.sunset-story header p {
+  margin-top: 0.3rem;
+  color: #cfdae6;
+}
+.sunset-place,
+.sunset-controls,
+.sunset-stops,
+.earth-compare > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+}
+.sunset-place label {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  color: #cbd5df;
+}
+.sunset-place input {
+  border: 1px solid #657386;
+  border-radius: 0.55rem;
+  padding: 0.42rem;
+  color-scheme: dark;
+  background: #101c2b;
+}
+.earth-explorer {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #364758;
+  border-radius: 1rem;
+  background: #0d1928;
+}
+.earth-view-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.68rem 1rem;
+  border-bottom: 1px solid #293848;
+}
+.earth-view-title > div {
+  display: grid;
+  gap: 0.14rem;
+}
+.earth-view-title strong,
+.sunset-clock time {
+  font:
+    normal clamp(1.15rem, 2.7vw, 1.7rem)/1.1 Georgia,
+    serif;
+  color: #ffebd0;
+}
+.earth-view-title span,
+.earth-help {
+  color: #bbcbdc;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+.sunset-clock {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.earth-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  background: radial-gradient(ellipse at 50% 75%, #0b1520, #03080e 72%);
+}
+.earth-viewport:focus-visible {
+  outline: 2px solid #f4c489;
+  outline-offset: -2px;
+}
+.earth-viewport:active {
+  cursor: grabbing;
+}
+.earth-orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.earth-orbit[hidden] {
+  display: none;
+}
+.earth-orbit .earth-render,
+.earth-orbit .earth-disc {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.earth-city {
+  position: absolute;
+  transform: translate(-5px, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: white;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-shadow:
+    0 0 3px #07101a,
+    0 1px 4px #07101a;
+}
+.earth-city i {
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+  border: 2px solid #fff2cf;
+  background: #e9af62;
+  box-shadow: 0 0 0 3px #131b237d;
+}
+.earth-scale {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 1rem;
+  width: 15%;
+  border-bottom: 1px solid #e3edf0;
+  text-align: center;
+  color: #e9eff1;
+  font-size: 0.72rem;
+  text-shadow: 0 1px 3px black;
+}
+.earth-scale::before,
+.earth-scale::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  height: 4px;
+  border-left: 1px solid currentColor;
+}
+.earth-scale::before {
+  left: 0;
+}
+.earth-scale::after {
+  right: 0;
+}
+.earth-zoombar {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.25rem 0.8rem;
+  border-block: 1px solid #2b3d50;
+}
+.earth-zoombar button,
+.earth-destinations button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #dce6ef;
+}
+.earth-zoombar button {
+  min-width: 44px;
+}
+.earth-zoombar label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.65rem;
+  color: #d4e1ed;
+  font-size: 0.86rem;
+  min-width: 0;
+}
+.earth-zoombar input {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+}
+.sunset-story input[type='range'],
+.sunset-story input[type='checkbox'] {
+  accent-color: #e9bd86;
+  cursor: pointer;
+}
+.earth-zoombar button:disabled,
+.earth-zoombar input:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.earth-destinations {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.3rem;
+  padding: 0.45rem 0.5rem 0;
+}
+.earth-destinations button {
+  gap: 0.42rem;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  font-size: 0.84rem;
+  line-height: 1.2;
+}
+.earth-destinations svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+}
+.earth-destinations button[aria-pressed='true'] {
+  color: #ffdeb0;
+  background: #253141;
+  border-color: #776650;
+}
+.earth-destinations button:hover,
+.earth-zoombar button:enabled:hover {
+  background: #223244;
+}
+.sunset-story .earth-help {
+  margin: 0;
+  padding: 0.35rem 1rem 0.7rem;
+}
+.earth-sky {
+  display: grid;
+  align-items: center;
+  cursor: default;
+  touch-action: pan-y;
+}
+.sunset-horizon {
+  margin: 0;
+}
+.sunset-horizon canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #07101e;
+}
+.sunset-horizon figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.sunset-bearings {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #98a5b3;
+  padding: 0 0.4rem;
+  font-size: 0.7rem;
+  color: #c5d1df;
+}
+.sunset-controls {
+  justify-content: space-between;
+}
+.sunset-controls > label {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 10rem;
+  flex: 1;
+  max-width: 24rem;
+  font-size: 0.85rem;
+}
+.sunset-controls input {
+  width: 100%;
+  height: 1.8rem;
+}
+.sunset-stops {
+  gap: 0.45rem;
+}
+.sunset-stops button,
+.sunset-caption button {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.78rem;
+  border: 1px solid #59697c;
+  border-radius: 0.65rem;
+  font-size: 0.84rem;
+}
+.sunset-stops button[aria-pressed='true'] {
+  color: #172333;
+  background: #efe0c6;
+}
+.sunset-caption {
+  border-left: 2px solid #dda96d;
+  padding-left: 0.85rem;
+}
+.sunset-caption h3 {
+  color: #f9d49d;
+  font-size: 1.12rem;
+  font-weight: 650;
+}
+.sunset-caption p {
+  margin-top: 0.15rem;
+}
+.sunset-story details,
+.sunset-place,
+.sunset-shadow-control {
+  color: #ced9e5;
+  font-size: 0.86rem;
+}
+.sunset-story details p,
+.earth-compare > div,
+.sunset-caption button {
+  margin-top: 0.5rem;
+}
+.sunset-shadow-control {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+@media (max-width: 580px) {
+  .sunset-story {
+    padding: 0.72rem;
+  }
+  .earth-destinations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .earth-view-title {
+    padding: 0.6rem 0.7rem;
+  }
+  .earth-view-title span {
+    font-size: 0.73rem;
+  }
+  .earth-zoombar {
+    padding-inline: 0.3rem;
+    gap: 0.3rem;
+  }
+  .sunset-controls {
+    align-items: start;
+  }
+}
+.earth-scale {white-space:nowrap}
+.earth-view-reading {display:grid;gap:.65rem;padding:.65rem .8rem}
+.sunset-space-action {justify-self:start;min-height:44px;padding:.4rem .8rem;color:#ffdfaa;border:1px solid #82694e;border-radius:.55rem}
+.sunset-horizon-line {text-align:center;border-top:2px solid #d3a580;background:#17232d;color:#f5dfc7;font-size:.75rem}
+.sunset-discovery {display:grid;gap:.4rem}
+.sunset-discovery .sunset-panorama {display:block;width:100%;height:auto;overflow:hidden;border-radius:.45rem;background:#06101a}
+.cloud-cross-section text {font-weight:600;paint-order:stroke;stroke:#283849;stroke-width:1.8px;stroke-linejoin:round}
+@media(max-width:60rem) {
+  .cosmos-anchor:has(> .sunset-story) > .guided-next-action {
+    position:sticky;bottom:calc(var(--focus-dock-h,0px) + .5rem);z-index:3;width:fit-content;margin-inline-start:auto;
+  }
+}
+
+.sunset-sky-frame {position:relative}
+.sunset-sun-label,.sunset-high-sun {position:absolute;padding:.1rem .35rem;border-radius:.25rem;background:#11202bd9;color:#fff0d1;font-size:.75rem}
+.sunset-sun-label {left:calc(50% + 9px)}
+.sunset-sun-label::before {content:'';position:absolute;left:-9px;bottom:1px;width:9px;border-top:1px solid #fff0d1;transform:rotate(-25deg);transform-origin:right}
+.sunset-high-sun {top:.25rem;left:.5rem}

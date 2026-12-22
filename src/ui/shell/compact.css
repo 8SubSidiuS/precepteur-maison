@@ -1,0 +1,201 @@
+/* Le menu reste à portée sans réserver une deuxième barre sur les écrans bas. */
+.landscape-open { display:none; }
+@media screen and (min-width:30rem) and (max-width:63.99rem) and (max-height:32rem) {
+  .child-shell > nav[data-barre="bas"] { display:none; }
+  .child-shell > header[data-barre] { padding:3px 8px; gap:4px; }
+  .child-shell > header > a:first-child {display:none;}
+  .child-shell > header > .landscape-open {
+    display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+    padding:.25rem .65rem;
+    border-radius:var(--r-btn);
+    color:var(--c-on-accent);
+    background:var(--c-accent);
+    font-size:.92rem;font-weight:650;
+  }
+  .child-shell > header > .finder-open {
+    display:inline-flex;
+    margin:0;
+    padding-inline:6px;
+  }
+  .child-shell > header .page-index-trigger {padding-inline:6px;}
+  .child-shell > header > div:last-child {flex:none;}
+  .landscape-links {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.35rem;}
+  .landscape-links > a {
+    min-height:var(--target);
+    padding:.35rem .5rem;
+    gap:.45rem;
+    font-size:.9rem;
+    line-height:1.2;
+    border:1px solid var(--page-rule);
+  }
+  .landscape-links > a[aria-current] {border-color:var(--c-accent);}
+  .child-shell > main#contenu {padding: .6rem max(12px,3vw) max(1.5rem, env(safe-area-inset-bottom));}
+  .family-shell > main {padding: .45rem max(12px,3vw) 1.5rem;}
+  .family-shell > aside > div:first-child {padding:.25rem .75rem;}
+  .family-shell .parent-guide > .page-heading, .family-shell .page-heading {padding-bottom:.5rem;}
+  .child-shell main .page-heading, .family-shell main .page-heading {gap:.4rem .8rem;}
+  .child-shell main .page-heading h1, .family-shell main .page-heading h1 {font-size:1.5rem;}
+  .child-shell main .page-heading > div:first-child {flex-basis:10rem;}
+  .child-shell main .page-heading, .child-shell .evening-home > section:first-child {margin-bottom:.55rem;}
+  .child-shell:is([data-room="missions"],[data-room="dojo"],[data-room="copie"]) main .page-heading,
+  .welcome-view {
+    min-height:0;
+    padding:.4rem .65rem;
+    background:none;
+    border:none;
+  }
+  .child-shell:is([data-room="missions"],[data-room="dojo"],[data-room="copie"]) main .page-heading::before,
+  .welcome-view::before {content:none;}
+  .welcome-view {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.25rem;padding:0;}
+  .welcome-view > h1 {font-size:1.4rem;}
+  .welcome-view > section {margin:0;gap:4px;}
+  .welcome-view > :first-child {flex-basis:100%;font-size:.76rem;}
+  .child-shell .evening-priority .evening-head {gap:.35rem;padding:.45rem .7rem;}
+  .child-shell .evening-priority .evening-action {padding-inline:.7rem;}
+  .child-shell .evening-priority .first-task {padding:.5rem;}
+  .child-shell .lesson-shortcuts {display:flex;width:auto;gap:.35rem;}
+  .lesson-shortcuts > :is(button,a) {padding-inline:.45rem;font-size:.86rem;}
+  .lesson-library [aria-controls="lesson-filters"]:not([hidden]) {display:flex; margin-bottom:.45rem;}
+  .lesson-library [aria-controls="lesson-filters"][aria-expanded="false"]:not([hidden]) + #lesson-filters {display:none;}
+  .first-step-paper {grid-template-columns:24% minmax(0,1fr); min-height:0;}
+  .first-step-image {height:auto;}
+  .first-step-content {gap:.45rem;padding:.65rem;}
+  .first-step-content :is(h1,h2) {font-size:1.25rem;}
+}
+@media screen and (min-width:30rem) and (max-width:39.99rem) and (max-height:32rem) {
+  .child-shell > header .landscape-open {padding-inline:6px;}
+  .child-shell > header .landscape-open span {display:none;}
+}
+@media screen and (min-width:48rem) and (max-width:63.99rem) {
+  .child-shell > header:not([data-shared]) .page-index-trigger span {display:inline;}
+}
+/* Le raccourci de recherche est également disponible sans ouvrir « Plus ».
+   Réserver les 4 commandes permanentes et la taille tactile du profil. */
+@media screen and (min-width:22.5rem) and (max-width:39.99rem) and (min-height:32.01rem) {
+  .child-shell > header:not([data-shared]) > .finder-open {display:inline-flex;}
+  .child-shell > header:not([data-shared]) > a:first-child {display:none;}
+  .child-shell > header[data-barre] {padding-inline:5px;}
+  .child-shell > header .page-index-trigger {padding-inline:4px;}
+  .child-shell > header[data-barre] > .finder-open {padding:0;}
+
+}
+@media screen and (min-width:28rem) and (max-width:39.99rem) and (min-height:32.01rem) {
+  .child-shell > header:not([data-shared]) > .finder-open {gap:.3rem;padding-inline:.5rem;}
+  .child-shell > header:not([data-shared]) > .finder-open span {display:inline;}
+}
+
+@media screen and (min-width:23rem) and (max-width:39.99rem) and (min-height:32.01rem) {
+  .child-shell > header:not([data-shared]) {container: toolbar / inline-size;}
+  @container toolbar (width >= 19rem) {
+    .child-shell > header:not([data-shared]) > a:first-child {display:flex;justify-content:center;}
+  }
+}
+@media screen and (min-width:40rem) and (max-width:63.99rem) {
+  .child-shell > header[data-barre] {container: toolbar / inline-size;}
+  @container toolbar (width < 35rem) {
+    .child-shell > header[data-barre] :is(.finder-open,.page-index-trigger) span {display:none;}
+  }
+  @container toolbar (width < 28rem) {
+    .child-shell > header[data-barre] > a:first-child span.truncate:not(:only-child) { display:none; }
+  }
+}
+
+/* Une carte du Dojo ou de mission peut avoir moins de place que l'écran
+   (rail, panneau latéral, taille de lecture). */
+@container page (width < 40rem) {
+  .child-shell [aria-labelledby="carte-titre"] .grid:has(> .dojo-next) {
+    grid-template-columns:minmax(0,1fr);
+    gap:.55rem;
+  }
+  .child-shell .dojo-next ~ .reading {grid-column:1;}
+  .child-shell .dojo-next + .kit-action {max-width:100%;padding-inline:.5rem;}
+  .child-shell .dojo-next {gap:.6rem;}
+  .child-shell .dojo-next > p {min-width:0;}
+  .child-shell .mission-entry {flex-direction:column;align-items:stretch;}
+  .child-shell .mission-entry > a {flex:auto;}
+  .child-shell .mission-entry > button {align-self:flex-end;}
+  .child-shell .mission-entry > a > [data-card] {
+    grid-template-columns:auto minmax(0,1fr);
+    gap:.45rem .7rem;
+    padding:.75rem;
+  }
+  .mission-entry > a > [data-card] > span:last-of-type {grid-column:2;justify-self:start;}
+  .mission-entry > a > [data-card] > svg {display:none;}
+  .child-shell .welcome-view {
+    grid-template-columns:minmax(0,1fr);
+    padding-inline-end:min(28%, 8rem);
+  }
+  .child-shell .welcome-view > * {grid-column:1;grid-row:auto;}
+  .child-shell .welcome-view::before {left:72%;}
+}
+@container page (width < 34rem) {
+  .child-shell .welcome-view {padding-inline-end:0;}
+  .child-shell .welcome-view::before {content:none;}
+}
+@media screen and (max-width:63.99rem) {
+  /* Ne jamais réduire le sélecteur au point de mettre une lettre par ligne.
+     Le nom complet permet de reconnaître deux enfants sur le même appareil. */
+  .child-shell > header[data-shared] > button:first-child {
+    min-width:min(100%, 8.5rem);
+    flex:1 1 8.5rem;
+    line-height:1.15;
+  }
+  .child-shell > header[data-shared] #profil-en-cours {font-size:.92rem;}
+  .child-shell > header[data-shared] > button:first-child > span:first-child:not([id]) {display:none;}
+  .child-shell > header[data-shared] > div:last-child {flex:1 0 auto;justify-content:space-around;}
+}
+@media screen and (max-width:39.99rem) and (min-height:32.01rem) {
+  .child-shell > header[data-shared] > button:first-child {flex-basis:calc(100% - var(--target));}
+  .child-shell > header[data-shared] .page-index-trigger {width:var(--target);}
+  .child-shell > header[data-shared] > .finder-open {display:inline-flex;order:1;}
+  .child-shell > header[data-shared] > div:last-child {order:2;}
+}
+@media screen and (min-width:30rem) and (max-width:45.99rem) and (max-height:32rem) {
+  .child-shell > header[data-shared] .landscape-open span {display:none;}
+  .child-shell > header[data-shared] > button:first-child {min-width:7rem;flex-basis:7rem;}
+}
+@media screen and (min-width:30rem) and (max-width:63.99rem) and (max-height:32rem) {
+  .child-shell > header[data-shared] > div:last-child {flex:0 0 auto;}
+  .child-shell > header[data-shared] > button:first-child {font-size:.95rem;}
+}
+
+@media screen and (min-height:32.01rem) {
+  @container page (23rem <= width < 40rem) {
+    .child-shell .welcome-view {min-height:0;}
+    .child-shell .welcome-view > h1 {font-size:1.85rem;}
+    .child-shell .welcome-view > section {gap:4px;}
+    .child-shell .evening-home > section:first-child {margin-bottom:.85rem;}
+    .child-shell .evening-head {gap:.4rem;}
+  }
+}
+
+@container (width < 27rem) {
+  .focus-shell > header > div:has(.level-trail) {padding:4px 6px;gap:4px;}
+  .focus-shell > header > div:has(.level-trail) > a {
+    padding-inline:4px;font-size:.84rem;gap:2px;max-width:calc(100% - var(--target)*2 - 6px);
+  }
+  .focus-shell > header > div:has(.level-trail) > a span {white-space:normal;overflow-wrap:anywhere;line-height:1.15;}
+  .level-trail {gap:4px;}
+  .level-trail li {padding-inline:6px;line-height:1.1;letter-spacing:normal;}
+}
+
+/* Petit téléphone et grands caractères : réserver la largeur au titre et au départ. */
+@container page (width < 18rem) {
+  .child-shell .welcome-view > h1 {font-size:1.55rem;}
+  .child-shell .welcome-view > section {gap:0;margin-top:0;}
+  .child-shell .welcome-view > section > :is(span,button) {
+    font-size:max(.7rem,15px);padding-inline:.25rem;letter-spacing:normal;word-spacing:normal;
+  }
+  .child-shell .welcome-view > section > span > span[aria-hidden] {display:none;}
+  .child-shell .evening-home > section:first-child {margin-bottom:.55rem;}
+  .child-shell .evening-priority .evening-head {gap:.22rem;padding-block:.5rem;}
+  .child-shell .evening-head > span {font-size:.77rem;line-height:1.2;padding:.25rem .4rem;letter-spacing:normal;word-spacing:normal;}
+  .child-shell .evening-head h2 {font-size:1.09rem;}
+  .child-shell .evening-priority .first-task {gap:.4rem;padding:.44rem;}
+  .child-shell .evening-priority .first-task .next-name {font-size:1.06rem;}
+  .child-shell .evening-priority .first-task > .kit-action {min-height:var(--target);}
+  .task-invitation {gap:.45rem;padding:.6rem;}
+  .task-invitation > .subject-object {display:none;}
+  .task-invitation > svg:last-child {width:1rem;}
+  .task-invitation > svg:first-child {max-width:1.6rem;}
+}

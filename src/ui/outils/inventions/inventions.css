@@ -1,0 +1,96 @@
+.invention-panneau {
+  overflow:hidden; border:1px solid var(--c-line); border-radius:var(--radius-card,1rem);
+  background:var(--c-surface); color:var(--c-ink); container-type:inline-size;
+}
+.invention-panneau > svg { display:block; width:100%; height:auto; }
+.invention-legende {
+  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.25rem 1rem;
+  margin:0; padding:.6rem .9rem; font-size:.95rem; border-top:1px solid var(--c-line); background:var(--c-raised);
+}
+.invention-legende span { color:var(--c-ink-soft); }
+.invention-panneau[data-invention="ascenseur"] {
+  --coupe:url('/illustrations/gouache-v1/invention-ascenseur.webp');
+  --hauteur-pont:clamp(2.4rem,5.8cqw,3.35rem);
+}
+[data-theme="soir"] .invention-panneau[data-invention="ascenseur"] { --coupe:url('/illustrations/gouache-v1/invention-ascenseur-soir.webp'); }
+.invention-ponts { position:relative; isolation:isolate; overflow:hidden; }
+.invention-ponts::before,.invention-ponts::after {
+  content:''; position:absolute; left:0; right:0; z-index:-1; pointer-events:none;
+  background-image:var(--coupe); background-repeat:no-repeat;
+}
+/* Les deux moitiés se rejoignent au quai zéro, même pour une autre plage de niveaux. */
+.invention-ponts::before { inset-block:0 auto; height:var(--flottaison); background-size:100% 193%; background-position:center top; }
+.invention-ponts::after { inset-block:var(--flottaison) 0; background-size:100% 208%; background-position:center bottom; }
+.invention-pont {
+  display:flex; width:100%; height:var(--hauteur-pont); align-items:center; justify-content:space-between;
+  padding:0 .6rem; cursor:pointer; text-align:left; position:relative;
+}
+.invention-pont::after {
+  content:''; position:absolute; pointer-events:none; bottom:0; left:9%; width:42%; height:3px;
+  background:linear-gradient(90deg,transparent,#dabd88 75%,#9d855c); border-bottom:1px solid #3d4038;
+}
+.invention-pont[data-mer]::after { width:91%; background:linear-gradient(90deg,#aee9de88,#dff5e2 70%,#cdeae1); }
+.invention-pont > span {
+  line-height:1.12; border-radius:.25rem; padding:.12rem .35rem; background:#203c3de8; color:white;
+  font-weight:650; font-size:.9rem; box-shadow:0 1px 2px #162e36;
+}
+.invention-pont[aria-pressed="true"] > span:first-child { background:#ffe49d; color:#372d21; box-shadow:inset 3px 0 #a85829; }
+.invention-pont .invention-but { display:inline-flex; gap:.25rem; align-items:center; background:#f5e1b9; color:#463723; font-size:.8rem; }
+.invention-pont:focus-visible { outline:3px solid var(--c-focus); outline-offset:-3px; }
+.invention-glissiere,.invention-cabine { position:absolute; pointer-events:none; width:calc(var(--hauteur-pont) * .91); left:calc(50% - var(--hauteur-pont) * .455); }
+.invention-glissiere { top:0; bottom:0; border-inline:2px solid #9d8c6b; box-shadow:inset 2px 0 #363e37,inset -2px 0 #363e37; }
+.invention-cabine { top:0; height:var(--hauteur-pont); transition:transform .48s cubic-bezier(.35,0,.2,1); }
+.invention-cabine::before { content:''; position:absolute; bottom:100%; left:calc(50% - 2px); width:4px; height:150vmax; background:repeating-linear-gradient(65deg,#d8b782 0 2px,#4b4940 2px 4px); }
+.invention-cabine img { width:100%; height:100%; object-fit:fill; }
+.invention-zero-court { display:none; }
+.invention-paroi { background:url('/illustrations/gouache-v1/invention-paroi.webp') center/100% 100%; }
+.invention-passerelle { background:url('/illustrations/gouache-v1/invention-passerelle.webp') center/100% 100%; }
+[data-theme="soir"] .invention-paroi { background-image:url('/illustrations/gouache-v1/invention-paroi-soir.webp'); }
+[data-theme="soir"] .invention-passerelle { background-image:url('/illustrations/gouache-v1/invention-passerelle-soir.webp'); }
+.invention-corde-ombre,.invention-corde,.invention-corde-parcourue { fill:none; stroke-linecap:round; }
+.invention-corde-ombre { stroke:#453931; stroke-width:11; }
+.invention-corde { stroke:#f2d79f; stroke-width:7; }
+.invention-corde-parcourue { stroke:#a34523; stroke-width:5; transition:stroke-dasharray .28s ease-out; }
+.invention-altitude { font-size:23px; font-weight:750; paint-order:stroke; stroke-linejoin:round; stroke:#faeac9; stroke-width:5px; fill:#3e392d; }
+.invention-mobile { transition:transform .28s ease-out; pointer-events:none; }
+.invention-rail-tactile { cursor:grab; touch-action:none; pointer-events:stroke; }
+.invention-panneau:is([data-invention="paroi"],[data-invention="passerelle"]) > svg { touch-action:none; }
+.invention-rail-tactile:active { cursor:grabbing; }
+.invention-rail-tactile:focus { outline:none; }
+.invention-focus-curseur { opacity:0; pointer-events:none; }
+.invention-rail-tactile:focus-visible + .invention-focus-curseur { opacity:1; }
+@media (forced-colors:active) { .invention-focus-curseur circle:last-child { stroke:Highlight; } }
+.invention-passerelle text { fill:#fff3cf; font-size:20px; font-weight:650; paint-order:stroke; stroke:#294644; stroke-width:3px; }
+.invention-passerelle .invention-unite { font-size:20px; }
+.invention-jauge { transition:width .28s ease-out; }
+.invention-carte { --mer-carte:#b4d9ce; }
+.invention-atlas { display:grid; align-items:start; gap:.75rem; }
+@media (min-width:60rem) {
+  .invention-atlas { grid-template-columns:minmax(0,2fr) minmax(12rem,1fr); }
+}
+[data-theme="soir"] .invention-carte { --mer-carte:#82b6b5; }
+.invention-nom-carte { font:600 21px Georgia,serif; fill:#2b413b; stroke:#fff2d4; stroke-width:4px; paint-order:stroke; stroke-linejoin:round; }
+.invention-calque { opacity:0; transition:opacity .32s ease-in-out; }
+.invention-calque[data-pose="true"] { opacity:1; }
+.invention-traversee { stroke-dashoffset:1; transition:stroke-dashoffset .48s ease-out; }
+.invention-calque[data-pose="true"] .invention-traversee { stroke-dashoffset:0; }
+.invention-profondeurs { flex-basis:100%; display:flex; gap:.45rem .9rem; flex-wrap:wrap; font-size:.84rem; padding-top:.2rem; }
+.invention-pastille-fond { display:inline-flex; align-items:center; gap:.45rem; padding:.2rem .55rem .2rem .25rem; border:1px solid var(--c-line); border-radius:999px; background:var(--c-surface); }
+.invention-couleur-fond { display:inline-grid; place-items:center; width:1.45rem; height:1.45rem; border:2px solid #427880; border-radius:999px; font-size:.76rem; font-weight:800; color:#183238; text-shadow:0 0 3px #fff2d4; flex-shrink:0; }
+.invention-bouton-calque { min-height:2.75rem; text-align:left; padding:.65rem .8rem; border:2px solid var(--c-line); border-radius:var(--radius-btn,.6rem); background:var(--c-raised); cursor:pointer; }
+.invention-bouton-calque[aria-pressed="true"] { border-color:var(--c-kelp); background:var(--c-kelp-soft); }
+.invention-etat-calque { display:flex; align-items:center; gap:.4rem; color:var(--c-ink-soft); font-size:.82rem; font-weight:650; }
+.invention-etat-calque i { display:inline-block; width:1.5rem; border-top:3px dashed #af632f; }
+.invention-etat-calque [data-signe="fonds"] { border:3px double #407c88; border-radius:50%; height:.58rem; }
+.invention-etat-calque [data-signe="vents"] { border:0; }
+.invention-etat-calque [data-signe="vents"]::after { content:'↗'; color:var(--c-lilac); }
+@media (max-width:35rem) {
+  .invention-panneau { margin-inline:-.4rem; }
+  .invention-panneau[data-invention="ascenseur"] { --hauteur-pont:max(44px,1.8rem); }
+}
+@container (max-width:26rem) {
+  .invention-zero-long { display:none; }
+  .invention-zero-court { display:inline; }
+  .invention-altitude,.invention-passerelle text,.invention-passerelle .invention-unite { font-size:32px; }
+  .invention-nom-carte { font-size:29px; }
+}

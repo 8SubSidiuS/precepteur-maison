@@ -1,0 +1,129 @@
+.rotation-story {grid-template-columns:minmax(0,1fr)}
+.rotation-story .sky-playback {margin-block:0}
+.rotation-story :is(h3, .halo-heading, .rotation-stops, .halo-actions, .halo-tune, .telescope-tools) {
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  justify-content:space-between;
+}
+.halo-heading button, .halo-tune button {flex:none;min-width:44px;padding:.3rem;display:grid;place-items:center}
+.rotation-story .halo-open, .halo-actions button:first-child {background:#ffd28a;border-color:#ffd28a;color:#10243a;font-weight:700}
+.rotation-story .halo-open {font-size:.9rem;padding-inline:.85rem}
+.rotation-story h3 small, .rotation-telescope figcaption small {
+  color:#bed4e8;
+  font:500 clamp(14px,1.3vw,17px)/1.35 system-ui;
+}
+.rotation-bench {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(.65rem,2vw,1.25rem)}
+.rotation-telescope,.rotation-race {display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.rotation-telescope .observation-zoom {
+  display:block;
+  position:relative;
+  overflow:hidden;
+  width:100%;
+  padding:0;
+  flex:1;
+  background:#080d18;
+  border-radius:.8rem;
+  border:1px solid #495d73;
+  cursor:zoom-in;
+}
+.rotation-telescope .observation-zoom img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rotation-telescope .observation-zoom svg {padding:6px;bottom:.4rem;right:.4rem;width:38px;height:38px}
+.rotation-telescope .observation-zoom:focus-visible {outline:3px solid #ffd28a;outline-offset:3px}
+.rotation-telescope figcaption {line-height:1.35;font-size:.88rem}
+.rotation-telescope figcaption small {display:block;font-size:13px;margin-top:.18rem}
+.observation-photo[data-telescope] .observation-image {max-width:min(100%,60dvh);overflow:hidden}
+.observation-photo[data-telescope] .observation-image img {height:auto;aspect-ratio:1600/1255}
+.observation-photo[data-telescope] .telescope-tools {margin-top:.65rem;flex-wrap:wrap}
+.telescope-tools small {color:#b6cada;font-size:14px}
+.telescope-tools a {text-decoration:underline;white-space:nowrap}
+.telescope-tools button {flex:none}
+.rotation-race .rotation-evidence {padding:0 0 .45rem;gap:.4rem}
+.rotation-race .cosmos-lengths {padding:0 .7rem;gap:.32rem}
+.rotation-race .cosmos-lengths figcaption {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.rotation-race .cosmos-lengths .cosmos-reading > div:first-child {display:flex;flex-wrap:wrap;justify-content:space-between}
+.rotation-race .cosmos-lengths > div, .rotation-time, .halo-values {font-variant-numeric:tabular-nums}
+.rotation-stops button, .halo-actions button {flex:1;min-width:0;padding:.3rem .1rem;font-size:clamp(15px,1.4vw,19px);font-weight:650}
+.rotation-time {font-size:clamp(14px,1.4vw,18px);color:#d8e6f4;line-height:1.4;text-align:center}
+.rotation-story > [role=status] {min-height:3em;line-height:1.5}
+@media (max-width:740px) {
+  .rotation-bench {grid-template-columns:minmax(0,1fr)}
+  .rotation-story .halo-heading {flex-wrap:wrap}
+  .rotation-story .halo-heading .halo-open {font-size:16px}
+  .rotation-telescope .observation-zoom {flex:auto;height:clamp(168px,51vw,290px)}
+  .rotation-telescope figcaption {font-size:15px}
+  .rotation-race .cosmos-lengths {padding-inline:.5rem}
+  .rotation-race .cosmos-reading > div {font-size:16px}
+  .rotation-race .cosmos-scale {font-size:14px}
+  .rotation-race .rotation-stops {gap:.22rem}
+  .rotation-stops button {font-size:15px;padding-inline:0}
+  .rotation-story > [role=status] {font-size:.9rem}
+}
+@media (max-width:365px) {
+  .rotation-race .cosmos-reading > div {font-size:14px}
+  .rotation-stops button, .rotation-time {font-size:13px}
+}
+dialog.halo-dialog {
+  font-size:clamp(16px,4.2vw,20px);
+  line-height:1.35;
+  padding:clamp(.75rem,2vw,1.2rem);
+  margin:auto;
+  width:min(34rem,96vw);
+  max-width:none;
+  max-height:96dvh;
+  overscroll-behavior:contain;
+  color:#f1f8ff;
+  background:#0b1c31;
+  border:1px solid #7693aa;
+  border-radius:1rem;
+}
+.halo-dialog[open] {display:grid;gap:.6em;grid-template-columns:minmax(0,1fr)}
+.halo-dialog::backdrop {background:#010a18ce}
+.halo-goals {background:#142d44;padding:.75em;border-radius:.65rem}
+.halo-target + .halo-target {margin-top:.7em;padding-top:.7em;border-top:1px solid #486174}
+.halo-target h4, .halo-values {display:flex;justify-content:space-between;align-items:center;gap:.15em .6em;flex-wrap:wrap}
+.halo-target h4 {font-weight:700}
+.halo-target h4 span {color:#a1efe6;display:inline-flex;align-items:center;gap:.2rem;font-size:.88em}
+.halo-track {height:.45em;background:#435c74;border-radius:.5em;position:relative;margin:1.25em 0 .65em}
+.halo-track span {position:absolute;top:-.32em;bottom:-.32em;background:#ffcd77;border-radius:.15em}
+.halo-track i {position:absolute;bottom:.08em;width:0;height:0;transform:translateX(-50%);border:.6em solid transparent;border-top:.9em solid #88faf2;border-bottom:none;filter:drop-shadow(0 1px 2px #001c29)}
+.halo-values {font-size:.92em;color:#acf2f3}
+.halo-values span:last-child {color:#ffdc98}
+.halo-dialog label {font-weight:650;text-align:center}
+.halo-dialog input {margin:0;min-width:0;cursor:ew-resize}
+.halo-note {min-height:4.2em;color:#d9e8f4;font-size:.92em}
+@media(max-width:500px) {
+  .halo-dialog[open] {padding:.6rem;gap:.4em;font-size:16px}
+  .halo-goals {padding:.6em}
+  .halo-actions button {font-size:14px}
+  .halo-note {min-height:5.5em}
+}
+@media(min-width:660px) and (max-height:590px) {
+  dialog.halo-dialog[open] {grid-template-columns:1fr 1fr;width:min(48rem,97vw);gap:.33rem .65rem;font-size:15px;padding:.45rem .7rem}
+  .halo-dialog .halo-heading {grid-column:span 2}
+  .halo-dialog .halo-goals {grid-row:3/6;grid-column:1}
+  .halo-dialog .halo-actions {grid-column:2}
+  .halo-dialog > p:first-of-type {grid-column:span 2}
+  .halo-dialog .halo-note {min-height:0}
+}
+.observation-photo[data-telescope] p {min-height:4.2em;line-height:1.4}
+@media (max-width:640px), (max-height:740px) {
+  dialog.observation-photo[data-telescope] {font-size:16px;padding:.1rem .6rem .65rem}
+  .observation-photo[data-telescope] .observation-bar {padding:.25rem 0}
+  .observation-photo[data-telescope] button, .observation-photo[data-telescope] p {font-size:16px}
+  .observation-photo[data-telescope] .observation-choices {padding:.45rem 0}
+  .observation-photo[data-telescope] .telescope-tools {margin-top:.25rem}
+  .observation-photo[data-telescope] small {font-size:13px}
+}
+@media (min-width:620px) and (max-height:590px) {
+  dialog.observation-photo[data-telescope][open] {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    column-gap:.7rem;
+    align-items:center;
+    padding:.3rem .6rem;
+  }
+  .observation-photo[data-telescope] .observation-bar {grid-column:span 2;padding:0 0 .25rem}
+  .observation-photo[data-telescope] .observation-image {grid-row:2/5;max-width:min(100%,90dvh)}
+  .observation-photo[data-telescope] .telescope-tools {gap:.22rem}
+}

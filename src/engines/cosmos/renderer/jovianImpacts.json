@@ -1,0 +1,22 @@
+{
+  "ganymede": [
+    {"id": "osiris", "name": "Osiris", "east": -166.3, "north": -38.0, "diameter": 107, "pixel": 775, "form": "dôme", "method": "PC"},
+    {"id": "achelous", "name": "Achelous", "east": -11.8, "north": 61.9, "diameter": 40, "pixel": 180, "form": "fosse", "method": "PC"},
+    {"id": "neith", "name": "Neith", "east": -7.0, "north": 29.5, "diameter": 170, "pixel": 140, "form": "dôme", "method": "PC"},
+    {"id": "melkart", "name": "Melkart", "east": 173.9, "north": -9.9, "diameter": 104, "pixel": 185, "form": "dôme", "method": "PC"},
+    {"id": "lugalmeslam", "name": "Lugalmeslam", "east": 166.1, "north": 23.7, "diameter": 64, "pixel": 150, "form": "fosse", "method": "PC"},
+    {"id": "isis", "name": "Isis", "east": 158.8, "north": -67.3, "diameter": 75, "pixel": 1000, "form": "fosse", "method": "PC-PG"},
+    {"id": "eshmun", "name": "Eshmun", "east": 167.9, "north": -17.5, "diameter": 101, "pixel": 500, "form": "dôme", "method": "PG"},
+    {"id": "anzu", "name": "Anzu", "east": -62.7, "north": 63.5, "diameter": 193, "pixel": 2000, "form": "dôme", "method": "PC"},
+    {"id": "buto", "name": "Buto", "east": 156.5, "north": 13.2, "diameter": 235, "pixel": 190, "form": "pénépalimpseste", "method": "PC"},
+    {"id": "serapis", "name": "Serapis", "east": -44.1, "north": -12.4, "diameter": 253, "pixel": 2000, "form": "dôme", "method": "PC"},
+    {"id": "nidaba", "name": "Nidaba", "east": -123.4, "north": 17.8, "diameter": 265, "pixel": 800, "form": "pénépalimpseste", "method": "PC"},
+    {"id": "hathor", "name": "Hathor", "east": 91.3, "north": -66.9, "diameter": 173, "pixel": 500, "form": "pénépalimpseste", "method": "PC-PG"},
+    {"id": "teshub", "name": "Teshub", "east": 80.7, "north": -68.3, "diameter": 188, "pixel": 500, "form": "palimpseste", "method": "PC-PG"}
+  ],
+  "callisto": [
+    {"id": "har", "name": "Har", "east": 2.0, "north": -3.5, "diameter": 110, "pixel": 140, "form": "dôme", "method": "PC"},
+    {"id": "tindr", "name": "Tindr", "east": 4.5, "north": -2.3, "diameter": 76, "pixel": 140, "form": "fosse", "method": "PC"},
+    {"id": "doh", "name": "Doh", "east": -141.4, "north": 30.6, "diameter": 128, "pixel": 85, "form": "dôme", "method": "PC"}
+  ]
+}

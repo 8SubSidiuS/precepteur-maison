@@ -1,0 +1,155 @@
+/* Make all three release marks legible together, even on a narrow phone. */
+.gravity-open,
+.gravity-lab button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.45rem;
+  min-height:44px;
+  min-width:0;
+  padding:.45rem .7rem;
+  border:1px solid #536e82;
+  color:#e4f1fa;
+  background:#192c40;
+  border-radius:.6rem;
+  font-weight:600;
+  line-height:1.26;
+}
+.gravity-open {color:#b4f2e7;border-color:#528481;font-size:.9rem}
+.gravity-open svg {flex:none}
+.gravity-open:hover,.gravity-lab button:hover {border-color:#9ae8df}
+html:has(dialog.gravity-lab[open]) {overflow:hidden}
+dialog.gravity-lab {
+  position:fixed;
+  inset:0;
+  margin:auto;
+  width:min(96vw, 38rem, max(25rem, calc(150dvh - 36rem)));
+  max-width:96vw;
+  max-height:96dvh;
+  overscroll-behavior:contain;
+  padding:clamp(.65rem,2.4vw,1.1rem);
+  background:#0b1828;
+  color:#f0f7fc;
+  border:1px solid #51637a;
+  border-radius:1rem;
+  box-shadow:0 12px 64px #01061380;
+  font-size:1rem;
+  line-height:1.38;
+}
+.gravity-lab::backdrop {background:#020a15d9}
+.gravity-lab[open] {display:flex;flex-direction:column;gap:.45rem}
+.gravity-lab > * {flex:none;min-width:0}
+.gravity-lab .gravity-top {
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+  justify-content:space-between;
+}
+.gravity-lab h3 {font-size:clamp(1rem,3vw,1.12rem);font-weight:650;line-height:1.21;text-wrap:balance}
+.gravity-lab h3:focus {outline:none}
+.gravity-top button {flex:none;width:44px;padding:0}
+.gravity-start,.gravity-orbit small {color:#c5d5e5;font-size:.88rem}
+.gravity-columns {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;text-align:center}
+.gravity-lab .gravity-columns button {padding:.25rem;font-size:.96rem}
+.gravity-lab button[aria-pressed=true] {
+  color:#0d2525;
+  background:#96e6dc;
+  border-color:#96e6dc;
+  box-shadow:inset 0 0 0 2px #0c2e34;
+}
+.gravity-lab button[aria-disabled=true] {cursor:default}
+.gravity-lab button[aria-disabled=true][aria-pressed=false] {background:transparent;border-color:transparent}
+.gravity-plate {position:relative;overflow:hidden;border-radius:.75rem;isolation:isolate}
+.gravity-plate svg {width:100%;display:block}
+.gravity-plate canvas {
+  display:block;
+  position:absolute;
+  transform:translate(-50%,-50%);
+  height:auto;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#ffb35d,#cc581a 65%,#632204);
+  box-shadow:0 1px 3px #10182490;
+}
+.gravity-courts figcaption {
+  font-variant-numeric:tabular-nums;
+  font-size:.96rem;
+  font-weight:650;
+  padding:.45rem 0 0;
+  color:#ffe0a6;
+}
+.gravity-controls {display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.gravity-controls input {
+  flex:1 1 11rem;
+  margin:0;
+  min-width:0;
+  height:44px;
+  accent-color:#87e8da;
+}
+.gravity-lab button.gravity-play {background:#ffdb9c;color:#142332;min-width:min(10rem,100%)}
+.gravity-controls output {font-weight:600;min-width:3.3rem;font-variant-numeric:tabular-nums}
+.gravity-answer {display:flex;gap:.45rem;align-items:center;min-height:5.2rem}
+.gravity-lab .gravity-hint {font-size:.92em;line-height:1.35}
+.gravity-answer button {flex:none;max-width:38%}
+.gravity-lab strong {color:#a7ece1}
+.gravity-lab .gravity-why {color:#b4f2e7;border-color:#528481}
+.gravity-open:focus-visible,.gravity-lab :is(input,button):focus-visible {
+  outline:3px solid #ffd499;
+  outline-offset:2px;
+}
+.gravity-orbit {display:grid;gap:.55rem}
+.gravity-explanation {display:grid;gap:.32rem}
+.gravity-orbit svg[role=img] {
+  width:100%;
+  max-height:min(29dvh,16rem);
+  border-radius:.75rem;
+  background:#050b14;
+  font-size:14px;
+  font-weight:650;
+}
+@media (max-width:31rem) {
+  .gravity-lab[open] {gap:.4rem;font-size:.95rem}
+  .gravity-controls {justify-content:space-between;gap:.15rem}
+  .gravity-controls input {flex-basis:100%}
+  .gravity-courts figcaption,.gravity-lab .gravity-columns button {font-size:.87rem}
+  .gravity-controls .gravity-play {min-width:0;padding-inline:.5rem}
+  .gravity-answer {flex-direction:column;justify-content:start;min-height:7.1rem;gap:.35rem}
+  .gravity-answer button {max-width:100%;width:100%}
+  .gravity-orbit p {font-size:.92em;line-height:1.32}
+  .gravity-lab button {font-size:.9em}
+  .gravity-top button {padding:0}
+  .gravity-orbit {gap:.45rem}
+}
+@media (max-width:23rem), (max-height:44rem) {
+  .gravity-lab[open] {gap:.28rem;padding:.5rem;font-size:.88rem}
+  .gravity-lab .gravity-start {line-height:1.27}
+  .gravity-answer {min-height:5.7rem}
+  .gravity-lab .gravity-columns button {font-size:.87em;gap:.22rem}
+  .gravity-controls .gravity-play {padding:.25rem .4rem;gap:.25rem}
+  .gravity-controls output {min-width:0}
+  .gravity-lab .gravity-start {font-size:.87em}
+  .gravity-courts figcaption {padding-top:.25rem}
+  .gravity-orbit svg[role=img] {max-height:25dvh}
+}
+@media (max-height:33rem) and (orientation:landscape) {
+  .gravity-lab[open] {width:96vw;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start}
+  .gravity-top,.gravity-start,.gravity-columns,.gravity-courts {grid-column:1}
+  .gravity-controls,.gravity-answer {grid-column:2}
+  .gravity-answer {grid-row:3/5;flex-direction:column;align-self:start;min-height:0}
+  .gravity-lab .gravity-answer button {max-width:100%}
+  .gravity-lab .gravity-top h3 {font-size:.94rem}
+  .gravity-lab .gravity-start {display:none}
+  .gravity-lab[open] {grid-template-rows:auto auto 1fr}
+  .gravity-controls {grid-row:1/3;align-self:start}
+  .gravity-lab .gravity-courts {max-width:57dvh;justify-self:center;width:100%}
+  .gravity-courts figcaption {font-size:.7rem;white-space:nowrap;gap:0}
+  .gravity-lab:has(.gravity-orbit) {grid-template-rows:auto auto auto}
+  .gravity-lab .gravity-orbit {display:contents}
+  .gravity-lab .gravity-orbit svg[role=img] {grid-area:2/1;max-height:49dvh;align-self:center}
+  .gravity-lab .gravity-orbit .gravity-columns {grid-area:3/1}
+  .gravity-orbit > p {grid-area:1/2;align-self:start}
+  .gravity-orbit p {line-height:1.24;font-size:.94em}
+  .gravity-lab:has(.gravity-orbit) > button {grid-area:3/2;align-self:center}
+  .gravity-explanation {grid-area:2/2}
+  .gravity-orbit small {display:block;font-size:.75em}
+}

@@ -1,0 +1,5 @@
+import { ParentSelectedReview } from '@/ui/delegation/ParentSelectedReview';
+
+export default function ParentSelectedReviewPage() {
+  return <ParentSelectedReview />;
+}

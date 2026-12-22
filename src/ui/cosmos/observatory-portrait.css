@@ -1,0 +1,208 @@
+.observatory-plate {
+  --night: #080d16;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  min-height: 14.5rem;
+  overflow: hidden;
+  border: 1px solid #394556;
+  border-radius: 1.15rem;
+  background: var(--night);
+  color: #fff8ed;
+}
+
+.observatory-plate::before, .observatory-plate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.observatory-plate::before {
+  left: 20%;
+  mix-blend-mode: lighten;
+  background-image: var(--photograph);
+  background-position: var(--placement);
+  background-size: var(--size);
+  background-repeat: no-repeat;
+}
+
+.observatory-plate::after {
+  background: linear-gradient(90deg, var(--night) 8%, #080d16f2 30%, #080d1680 48%, transparent 69%),
+    linear-gradient(0deg, #040710b8, transparent 22%);
+}
+
+.observatory-moon {
+  --photograph: url('/cosmos/portraits/galileo-lune.webp');
+  --placement: 92% 46%;
+  --size: auto 215%;
+}
+
+.observatory-earth-globe {
+  position: absolute;
+  inset: 0 4% 0 auto;
+  width: 46%;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.observatory-earth-globe > canvas { width: min(95cqw, 99cqh); }
+
+.observatory-halley {
+  --photograph: url('/cosmos/portraits/giotto-halley.webp');
+  --placement: 74% 48%;
+  --size: auto 176%;
+}
+
+.observatory-saturn {
+  --photograph: url('/cosmos/portraits/cassini-saturne.webp');
+  --placement: 66% 49%;
+  --size: cover;
+}
+
+.observatory-andromeda {
+  --photograph: url('/cosmos/portraits/swift-andromede.webp');
+  --placement: 68% 52%;
+  --size: cover;
+}
+
+.observatory-content {
+  position: relative;
+  padding: clamp(1.1rem, 3.7vw, 3rem);
+  max-width: 64%;
+}
+
+.observatory-title {
+  margin: 0;
+  color: #fffaf2;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 4.15vw, 3.7rem);
+  line-height: 1.03;
+  letter-spacing: -.036em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 18px #030608;
+}
+
+.observatory-description {
+  max-width: 41ch;
+  margin: .7rem 0 0;
+  color: #e1e6ed;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.observatory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  margin-top: 1.15rem;
+}
+
+.observatory-actions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: .5rem .9rem;
+  border: 1px solid #91a1b580;
+  border-radius: .65rem;
+  background: #101824ed;
+  color: #f4f2ec;
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: start;
+}
+
+.observatory-actions > :first-child {
+  background: #f0d3a9;
+  border-color: #f0d3a9;
+  color: #211c17;
+}
+
+.observatory-actions :is(a, button):hover { border-color: #f6d9ad; text-decoration: underline; }
+.observatory-actions button:disabled { opacity: .65; }
+.observatory-plate :is(a, button):focus-visible { outline: 3px solid #ffe2a1; outline-offset: 3px; }
+
+.observatory-caption {
+  position: absolute;
+  right: .75rem;
+  bottom: .45rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: .35rem .65rem;
+  border-radius: .45rem;
+  background: #050a11da;
+  color: #e0e7f0;
+  font-size: .74rem;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-color: #8693a7;
+  text-underline-offset: .18em;
+}
+.observatory-compact { min-height: 10.5rem; }
+.observatory-compact .observatory-content { padding-block: 1.4rem; }
+.observatory-compact .observatory-title { font-size: clamp(1.9rem, 3.5vw, 3rem); }
+
+@media (max-width: 44rem) {
+  .observatory-plate { min-height: 0; }
+  .observatory-earth-globe { width: 100%; height: 9rem; top: 0; right: 0; }
+  .observatory-earth .observatory-caption { left: .45rem; right: auto; }
+  .observatory-plate::before { left: 0; height: 9rem; }
+  .observatory-plate::after {
+    background: linear-gradient(0deg, var(--night) calc(100% - 9rem), transparent calc(100% - 4rem)),
+      linear-gradient(90deg, #080d16a8, transparent 70%);
+  }
+  .observatory-content, .observatory-compact .observatory-content { max-width: none; padding: 7.4rem 1rem 1.1rem; }
+  .observatory-caption { inset: .45rem .45rem auto auto; }
+  .observatory-moon { --size: auto 215%; --placement: 86% 40%; }
+  .observatory-saturn { --placement: 64% 51%; }
+  .observatory-actions { margin-top: .9rem; }
+}
+
+@media (forced-colors: active) {
+  .observatory-plate { border-color: CanvasText; }
+  .observatory-title { text-shadow: none; }
+  .observatory-actions :is(a, button), .observatory-caption { border: 1px solid LinkText; }
+}
+
+:root:is([data-font="atkinson"], [data-font="andika"]) .observatory-title {
+  font-family: var(--font-body-active);
+  letter-spacing: normal;
+}
+
+/* The same synchronized canvas is remeasured by the renderer as the eyepiece grows. */
+.observatory-sky-enlarged .observatory-eyepiece canvas {
+  height: auto;
+  aspect-ratio: 1;
+  max-height: 68svh;
+}
+.observatory-sky:fullscreen {
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+  color: var(--c-ink);
+  background: var(--c-bg);
+}
+.observatory-sky:fullscreen .observatory-eyepiece {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 8rem;
+}
+.observatory-sky:fullscreen .observatory-eyepiece canvas {
+  flex: 1;
+  min-height: 0;
+  height: 0;
+  max-height: none;
+}
